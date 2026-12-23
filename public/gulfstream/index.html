@@ -95,6 +95,17 @@ a{color:inherit}
 .flight-line::before,.flight-line::after{content:"";flex:1;height:1px;background:rgba(175,192,214,.35);order:1}
 .flight-line span{order:2}
 
+/* ---------- Showroom ---------- */
+.showroom{padding:96px 0;background:var(--ivory)}
+.showroom[hidden]{display:none}
+.showroom .band-head{margin-bottom:44px}
+.showroom .band-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(36px,5vw,58px);margin-top:14px}
+.showroom .band-head p{color:var(--steel);max-width:560px;margin:14px auto 0}
+.showroom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.frame{margin:0}
+.frame-ph{aspect-ratio:4/3;border:1px dashed rgba(14,15,18,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--steel);font-size:14px;letter-spacing:.14em;text-transform:uppercase;background:var(--paper)}
+.frame-ph small{text-transform:none;letter-spacing:0;font-size:13px;margin-top:6px}
+
 /* ---------- Registration ---------- */
 .register{padding:96px 0;background:var(--paper)}
 .register-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
@@ -123,6 +134,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .register-grid{grid-template-columns:1fr;gap:40px}
   .exp-grid{grid-template-columns:1fr}
   .exp:nth-child(odd){border-right:0}
+  .showroom-grid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -234,6 +246,22 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </section>
 
+<!-- Showroom: Beverly Hills only. Photos held until written permission is on file. -->
+<section class="showroom" id="showroom">
+  <div class="wrap">
+    <div class="band-head">
+      <div class="caps eyebrow" style="color:var(--steel)">The venue</div>
+      <h3>The Beverly Hills showroom</h3>
+      <p>Hosted in the showroom. Venue details are shared on confirmation.</p>
+    </div>
+    <div class="showroom-grid">
+      <figure class="frame"><div class="frame-ph">Showroom photo 1<br><small>Pending written permission</small></div></figure>
+      <figure class="frame"><div class="frame-ph">Showroom photo 2<br><small>Pending written permission</small></div></figure>
+      <figure class="frame"><div class="frame-ph">Showroom photo 3<br><small>Pending written permission</small></div></figure>
+    </div>
+  </div>
+</section>
+
 <!-- Registration -->
 <section class="register" id="register">
   <div class="wrap register-grid">
@@ -335,6 +363,7 @@ function paint(key){
   document.getElementById('sNote').textContent = s.note;
   document.getElementById('fCityLabel').textContent = s.city;
   experiences.hidden = !s.experiences;
+  document.getElementById('showroom').hidden = !s.experiences;
   fStop.value = key;
   if (video) { s.theme === 'inflight' && !reduceMotion ? video.play().catch(()=>{}) : video.pause(); }
   stopButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stop === key)));
