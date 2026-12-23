@@ -191,9 +191,8 @@ em{font-style:italic}
 .aircraft{background:var(--paper);padding:40px 0}
 .air-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);gap:4px;background:#FFFFFF;padding:4px;height:clamp(340px,58vh,520px);position:relative}
-.mosaic .tile{position:relative;display:block;width:100%;height:100%;min-width:0;min-height:0;margin:0;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s var(--ease) var(--d,0s),transform 2.2s var(--ease) var(--d,0s),filter .9s var(--ease),outline-color .9s var(--ease)}
+.mosaic .tile{position:relative;display:block;width:100%;height:100%;min-width:0;min-height:0;margin:0;object-fit:cover;opacity:1;transform:scale(1.08);clip-path:inset(0 0 0 0);transition:filter .9s var(--ease),outline-color .9s var(--ease)}
 .mosaic img.tile{animation:kenburns 16s ease-in-out infinite alternate}
-.air-grid.in .mosaic .tile{opacity:1;transform:none}
 .mosaic .tile:hover{filter:brightness(1.06)}
 .mosaic .t1{grid-column:1 / span 3;grid-row:1 / span 2}
 .mosaic .t2{grid-column:4 / span 3;grid-row:1}
@@ -730,6 +729,31 @@ expNav.classList.toggle('paused', true);
       if (en.isIntersecting) timer = setInterval(step, 3200);
     });
   }, { threshold: .3 }).observe(collage);
+})();
+
+// ---------- Aircraft mosaic: photos open like curtains as you scroll ----------
+(function aircraftScroll(){
+  const sec = document.querySelector('.aircraft');
+  const tiles = [...document.querySelectorAll('.mosaic .tile')];
+  if (!sec || !tiles.length || reduceMotion) return;
+  let ticking = false;
+  function paint(){
+    ticking = false;
+    const r = sec.getBoundingClientRect();
+    const vh = innerHeight;
+    // 0 when the section first enters the lower screen, 1 once it has settled
+    const p = Math.min(1, Math.max(0, (vh * 0.95 - r.top) / (vh * 0.55)));
+    tiles.forEach((t, i) => {
+      const start = 0.04 + i * 0.07;
+      const k = Math.min(1, Math.max(0, (p - start) / 0.28));
+      const e = 1 - Math.pow(1 - k, 3);
+      t.style.clipPath = `inset(${((1 - e) * 100).toFixed(2)}% 0 0 0)`;
+    });
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
+  addEventListener('scroll', req, { passive: true });
+  addEventListener('resize', req);
+  paint();
 })();
 
 // ---------- Scroll: progress, header, parallax, statement ----------
