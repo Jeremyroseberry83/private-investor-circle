@@ -186,48 +186,40 @@ em{font-style:italic}
   .exp-media img{transition:opacity .2s;transform:none!important}
 }
 
-/* aircraft split */
-.aircraft{background:var(--paper);padding:0 0 160px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;min-height:640px}
-.split-img{position:relative;overflow:hidden;background:var(--navy)}
-.split-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 2.2s var(--ease)}
-.split.in .split-img img{transform:scale(1)}
-.split-text{padding:120px 90px;display:flex;flex-direction:column;justify-content:center}
-.split-text h2{font-size:clamp(44px,4.6vw,70px);margin:18px 0 22px}
-.split-text p{color:var(--steel);max-width:460px}
-.split-text .btn{align-self:flex-start;margin-top:36px}
-.split-text .btn-dark{color:var(--cloud)}
-
-/* collage (aircraft) */
-.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.25fr 1fr 1fr 1fr;gap:6px;background:#FFFFFF;padding:6px}
-.collage .tile:first-child,.collage .tile-wide{grid-column:span 2}
-.collage .tile{position:relative;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s var(--ease) var(--d,0s),transform 2.2s var(--ease) var(--d,0s),filter .6s}
-.split.in .collage .tile{opacity:1;transform:none}
-.collage .tile:hover{filter:brightness(1.08)}
-@media (max-width:1020px){.collage{grid-template-rows:none;grid-auto-rows:260px}}
-@media (max-width:760px){.collage{grid-auto-rows:200px}.collage .tile:first-child,.collage .tile-wide{grid-column:span 2}}
-
-/* collage: automatic motion (no interaction needed) */
+/* aircraft: half-width mosaic, text beside it */
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
-.collage .tile:not(.tile-note){animation:kenburns 16s ease-in-out infinite alternate}
-.collage .tile{transition:opacity 1.2s var(--ease) var(--d,0s),filter 1.2s var(--ease),outline-color 1.2s var(--ease)}
-.collage .tile.spot{filter:brightness(1.06) saturate(1.04);outline:2px solid rgba(13,14,17,.85);outline-offset:-2px;z-index:2}
-.collage .tile-note{display:flex;align-items:center;justify-content:center;background:var(--ivory);border:1px dashed rgba(14,15,18,.35);color:var(--steel);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
-@media (prefers-reduced-motion:reduce){.collage .tile:not(.tile-note){animation:none}}
-
-/* aircraft: compact strip, no taller than the intro */
-.aircraft{padding:56px 0 56px}
-.aircraft .split-text{padding:0 0 34px}
-.aircraft .split-text h2{font-size:clamp(38px,4vw,54px);margin:12px 0 22px}
-.aircraft .split{display:flex;flex-direction:column;min-height:0}
-.aircraft .split-text{order:-1;padding:0 0 56px;align-items:center;text-align:center}
-.aircraft .split-text p{margin-left:auto;margin-right:auto}
-.aircraft .split-text .btn{align-self:center}
-.collage{height:280px;width:100%;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr;grid-auto-rows:auto;padding:6px}
-.collage .tile:first-child,.collage .tile-wide{grid-column:auto}
-@media (max-width:1020px){.collage{height:auto;grid-template-columns:repeat(3,1fr);grid-template-rows:none;grid-auto-rows:200px}}
-@media (max-width:760px){.collage{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}}
-
+.aircraft{background:var(--paper);padding:40px 0}
+.air-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(3,1fr);gap:4px;background:#FFFFFF;padding:4px;height:clamp(340px,58vh,520px);position:relative}
+.mosaic .tile{position:relative;display:block;width:100%;height:100%;min-width:0;min-height:0;margin:0;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s var(--ease) var(--d,0s),transform 2.2s var(--ease) var(--d,0s),filter .9s var(--ease),outline-color .9s var(--ease)}
+.mosaic img.tile{animation:kenburns 16s ease-in-out infinite alternate}
+.air-grid.in .mosaic .tile{opacity:1;transform:none}
+.mosaic .tile:hover{filter:brightness(1.06)}
+.mosaic .t1{grid-column:1 / span 3;grid-row:1 / span 2}
+.mosaic .t2{grid-column:4 / span 3;grid-row:1}
+.mosaic .t3{grid-column:4 / span 2;grid-row:2}
+.mosaic .t4{grid-column:6;grid-row:2}
+.mosaic .t5{grid-column:1 / span 2;grid-row:3}
+.mosaic .t6{grid-column:3 / span 4;grid-row:3}
+.mosaic .tile.spot{filter:brightness(1.06) saturate(1.04);outline:2px solid rgba(13,14,17,.85);outline-offset:-2px;z-index:2}
+.mosaic .tile-note{display:flex;align-items:center;justify-content:center;background:var(--ivory);border:1px dashed rgba(14,15,18,.35);color:var(--steel);font-size:12px;letter-spacing:.24em;text-transform:uppercase;opacity:1;transform:none}
+.air-text h2{font-size:clamp(40px,4.2vw,60px);margin:16px 0 28px}
+.air-text .btn{align-self:flex-start}
+.air-text .btn-dark{color:var(--cloud)}
+@media (max-width:1020px){
+  .air-grid{grid-template-columns:1fr;gap:44px}
+  .mosaic{height:auto;aspect-ratio:16/10}
+}
+@media (max-width:760px){
+  .aircraft{padding:16px 0 24px}
+  .mosaic{height:auto;aspect-ratio:auto;grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:150px}
+  .mosaic .tile{grid-column:auto!important;grid-row:auto!important}
+  .mosaic .t1,.mosaic .t6{grid-column:span 2!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .mosaic img.tile{animation:none}
+  .mosaic .tile{opacity:1;transform:none;transition:none}
+}
 
 /* blue call to action (gathering) */
 .btn-blue{background:#1E4FBF;color:#FFFFFF;border-color:#1E4FBF;margin-top:40px}
@@ -377,19 +369,18 @@ footer .legal p+p{margin-top:12px}
   </div>
 </section>
 
-<!-- Aircraft split -->
+<!-- Aircraft mosaic: half-width collage, text beside it -->
 <section class="aircraft">
-  <div class="split reveal-split" id="aircraftSplit">
-    <div class="split-img collage" aria-label="Gulfstream aircraft">
-      <div class="tile tile-note" style="--d:0s" role="img" aria-label="Photo to come">Photo to come</div>
-      <img class="tile" style="--d:.08s" src="images/aircraft-2.jpg" alt="Cabin with wood trim and cream seating">
-      <img class="tile" style="--d:.16s" src="images/aircraft-3.jpg" alt="Cabin with walnut panelling and a wide sofa">
-      <img class="tile" style="--d:.24s" src="images/aircraft-4.jpg" alt="Cabin with tan leather seats">
-      <img class="tile" style="--d:.32s" src="images/aircraft-5.jpg" alt="Aircraft exterior at dusk with airstair down">
-    
-      <img class="tile tile-wide" style="--d:.4s" src="images/aircraft-6.jpg" alt="Walnut-panelled cabin with a peony arrangement">
+  <div class="wrap air-grid split" id="aircraftSplit">
+    <div class="mosaic collage" role="group" aria-label="Gulfstream aircraft">
+      <img class="tile t1" style="--d:0s" src="images/aircraft-6.jpg" alt="Walnut-panelled cabin with a peony arrangement">
+      <img class="tile t2" style="--d:.1s" src="images/aircraft-2.jpg" alt="Cabin with wood trim and cream seating">
+      <img class="tile t3" style="--d:.2s" src="images/aircraft-3.jpg" alt="Cabin with walnut panelling and a wide sofa">
+      <img class="tile t4" style="--d:.3s" src="images/aircraft-4.jpg" alt="Cabin with tan leather seats">
+      <div class="tile tile-note t5" style="--d:.4s" role="img" aria-label="Photo to come">Photo to come</div>
+      <img class="tile t6" style="--d:.5s" src="images/aircraft-5.jpg" alt="Aircraft exterior at dusk with airstair down">
     </div>
-    <div class="split-text">
+    <div class="air-text">
       <p class="kicker reveal">The aircraft</p>
       <h2 class="reveal" style="--d:.1s">See the aircraft in person</h2>
       <a class="btn btn-dark magnetic reveal" style="--d:.3s" href="#reserve">Reserve your seat <span class="arrow">→</span></a>
