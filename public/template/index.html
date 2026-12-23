@@ -227,6 +227,8 @@ h2 em { font-style: italic; color: var(--gold); }
 .portrait img { width: 100%; height: auto; filter: saturate(.7) contrast(1.02); }
 .team h2 { text-align: left; margin-top: 14px; }
 .team .lede { margin: 0; text-align: left; }
+.who { font-family: var(--font-display); font-weight: 400; font-size: 44px; line-height: 1.1; margin: 0 0 22px; color: var(--ivory); }
+.who span { color: var(--gold); font-style: italic; font-size: .7em; }
 
 /* Podcasts */
 .video { padding: 18px; }
@@ -540,6 +542,21 @@ const EVENT = {
   </div>
 </section>
 
+<section id="team">
+  <div class="wrap team">
+    <div class="reveal">
+      <p class="who">Mike Kron <span>/ Principal</span></p>
+      <div class="portrait"><img id="team-photo" alt="Michael Kron" loading="lazy"></div>
+    </div>
+    <div class="reveal">
+      <p class="label">Leadership</p>
+      <h2>Dual legal and <em>real estate</em> expertise</h2>
+      <p class="lede" id="team-bio">[Bio]</p>
+      <ul class="ticks" id="team-points"></ul>
+    </div>
+  </div>
+</section>
+
 <section id="strategy">
   <div class="wrap">
     <div class="head">
@@ -558,18 +575,6 @@ const EVENT = {
     <div class="box reveal" style="margin-top:28px">
       <p class="label">Examples from the portfolio</p>
       <ul class="ticks" id="acq-list"></ul>
-    </div>
-  </div>
-</section>
-
-<section id="team">
-  <div class="wrap team">
-    <div class="portrait reveal"><img id="team-photo" alt="Michael Kron" loading="lazy"></div>
-    <div class="reveal">
-      <p class="label">Leadership</p>
-      <h2>Dual legal and <em>real estate</em> expertise</h2>
-      <p class="lede" id="team-bio">[Bio]</p>
-      <ul class="ticks" id="team-points"></ul>
     </div>
   </div>
 </section>
