@@ -360,6 +360,21 @@ html.js .reveal.in { opacity: 1; transform: none; }
   h1 .w { opacity: 1; transform: none; }
   html.js .reveal { opacity: 1; transform: none; }
 }
+/* Readability pass: nothing on the page sits below these sizes */
+:root { --muted: #DCD5C6; }
+body .label, body .label.role, body .label.kicker { font-size: 16px; letter-spacing: .18em; }
+body .partner .role, body .partner.feature .role { font-size: 16px; }
+body .presented > span { font-size: 16px; }
+body .pill, body .pick { font-size: 16px; letter-spacing: .12em; }
+body .btn, body .btn.solid, body .more, body .partner .more, body .partner.feature .more { font-size: 16px; letter-spacing: .14em; }
+body .by, body .video .by { font-size: 17px; letter-spacing: .04em; }
+body .note-line, body .reserve-note, body .cap, body .comply p, body .choice-note { font-size: 19px; }
+body .stat p, body .trust .stat p { font-size: 19px; }
+body .cell .k { font-size: 15px; }
+body .cell .n { font-size: 17px; }
+body #m-date, body #m-time, body #m-venue { font-size: 17px; }
+body .lede, body .room-copy { font-size: 20px; }
+body footer p { font-size: 17px; letter-spacing: .12em; }
 </style>
 </head>
 <body>
@@ -501,27 +516,6 @@ const EVENT = {
   </div>
 </header>
 
-<section id="room">
-  <div class="wrap">
-    <div class="head">
-      <p class="label reveal">The room</p>
-      <h2 class="reveal">Who is <em>in the room</em></h2>
-    </div>
-    <div class="pills reveal" role="group" aria-label="Choose a seat">
-      <button class="pill" aria-pressed="true" data-copy="Family office principals and investment staff, chosen for the mandate they hold.">Family offices</button>
-      <button class="pill" aria-pressed="false" data-copy="Principals and owners who decide, not just attend.">Principals</button>
-      <button class="pill" aria-pressed="false" data-copy="Allocators from private wealth and institutional desks, with capital to deploy.">Allocators</button>
-      <button class="pill" aria-pressed="false" data-copy="Wealth managers and RIAs who place capital for their own clients.">Wealth managers &amp; RIAs</button>
-    </div>
-    <p class="room-copy reveal" id="room-copy">Family office principals and investment staff, chosen for the mandate they hold.</p>
-    <div class="stats reveal">
-      <div class="stat"><span class="num gold"><span class="count" data-to="100" data-prefix="$" data-suffix="M">0</span></span><p>target fund size, triple net lease retail</p></div>
-      <div class="stat"><span class="num gold"><span class="count" data-to="5" data-suffix=" years">0</span></span><p>target hold period</p></div>
-      <div class="stat"><span class="num gold"><span class="count" data-to="80">0</span></span><p>target portfolio, assets</p></div>
-    </div>
-  </div>
-</section>
-
 <section id="partners">
   <div class="wrap">
     <div class="head">
@@ -556,6 +550,27 @@ const EVENT = {
       <h2>Dual legal and <em>real estate</em> expertise</h2>
       <p class="lede" id="team-bio">[Bio]</p>
       <ul class="ticks" id="team-points"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="room">
+  <div class="wrap">
+    <div class="head">
+      <p class="label reveal">The room</p>
+      <h2 class="reveal">Who is <em>in the room</em></h2>
+    </div>
+    <div class="pills reveal" role="group" aria-label="Choose a seat">
+      <button class="pill" aria-pressed="true" data-copy="Family office principals and investment staff, chosen for the mandate they hold.">Family offices</button>
+      <button class="pill" aria-pressed="false" data-copy="Principals and owners who decide, not just attend.">Principals</button>
+      <button class="pill" aria-pressed="false" data-copy="Allocators from private wealth and institutional desks, with capital to deploy.">Allocators</button>
+      <button class="pill" aria-pressed="false" data-copy="Wealth managers and RIAs who place capital for their own clients.">Wealth managers &amp; RIAs</button>
+    </div>
+    <p class="room-copy reveal" id="room-copy">Family office principals and investment staff, chosen for the mandate they hold.</p>
+    <div class="stats reveal">
+      <div class="stat"><span class="num gold"><span class="count" data-to="100" data-prefix="$" data-suffix="M">0</span></span><p>target fund size, triple net lease retail</p></div>
+      <div class="stat"><span class="num gold"><span class="count" data-to="5" data-suffix=" years">0</span></span><p>target hold period</p></div>
+      <div class="stat"><span class="num gold"><span class="count" data-to="80">0</span></span><p>target portfolio, assets</p></div>
     </div>
   </div>
 </section>
