@@ -502,7 +502,6 @@ const EVENT = {
     <div class="head">
       <p class="label reveal">The room</p>
       <h2 class="reveal">Who is <em>in the room</em></h2>
-      <p class="lede reveal">Choose a seat to see who it is for.</p>
     </div>
     <div class="pills reveal" role="group" aria-label="Choose a seat">
       <button class="pill" aria-pressed="true" data-copy="Family office principals and investment staff, chosen for the mandate they hold.">Family offices</button>
@@ -825,14 +824,18 @@ const EVENT = {
 
   // Room selector
   const copy = $('room-copy');
-  document.querySelectorAll('.pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.pill').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-      btn.setAttribute('aria-pressed', 'true');
-      copy.classList.add('swap');
-      setTimeout(() => { copy.textContent = btn.dataset.copy; copy.classList.remove('swap'); }, reduce ? 0 : 300);
-    });
-  });
+  const pills = [...document.querySelectorAll('.pill')];
+  let cur = 0, timer = null;
+  const show = (i) => {
+    cur = i;
+    pills.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    copy.classList.add('swap');
+    setTimeout(() => { copy.textContent = pills[i].dataset.copy; copy.classList.remove('swap'); }, reduce ? 0 : 300);
+  };
+  // Cycle through the audiences on their own; a click takes over and stops the cycle.
+  const stop = () => { clearInterval(timer); timer = null; };
+  pills.forEach((btn, i) => btn.addEventListener('click', () => { stop(); show(i); }));
+  if (!reduce) timer = setInterval(() => show((cur + 1) % pills.length), 4500);
 
   // Count-ups and reveals
   const fmt = (v, n) => (n.dataset.prefix || '') + v.toLocaleString('en-US') + (n.dataset.suffix || '');
