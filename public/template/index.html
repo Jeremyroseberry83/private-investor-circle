@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private gathering invitation</title>
+<meta name="claude:search" content="Private invitation template for a bespoke gathering of family offices, principals and allocators. A dark navy page with champagne type, a headline that rises on load, a rotating line, a count-up row, a room selector and a slide-to-reserve control that opens the RSVP link. Other names: private dinner invitation, VIP gathering page, bespoke event landing page.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: a private members' salon at night. Navy ground, champagne type, one
+   orchestrated entrance, and two small controls that reward a touch instead
+   of a score. Layout is a single column with a two-column type split on wide
+   screens. Single theme, dark, by choice. */
+:root {
+  --ground: #0F1B33;
+  --ground-deep: #0A1426;
+  --navy: #172645;
+  --champ: #D8C3A5;
+  --champ-mid: #C2A986;
+  --ivory: #FAF7F2;
+  --muted: #A9A195;
+  --line: rgba(216, 195, 165, .22);
+  --font-display: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--ground-deep);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body { min-height: 100%; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 1px solid var(--champ); outline-offset: 4px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.eyebrow {
+  font-size: 12px; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--champ); font-weight: 400;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  padding: 120px 0 96px;
+  background:
+    radial-gradient(1200px 700px at 78% 18%, rgba(216,195,165,.10), transparent 60%),
+    linear-gradient(180deg, var(--navy) 0%, var(--ground) 55%, var(--ground-deep) 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: ""; position: absolute; inset: -20%;
+  background: radial-gradient(600px 400px at 30% 60%, rgba(216,195,165,.07), transparent 70%);
+  animation: drift 26s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes drift {
+  from { transform: translate3d(-3%, 0, 0); }
+  to   { transform: translate3d(4%, -3%, 0); }
+}
+.hero .wrap { position: relative; }
+.hero .eyebrow { margin-bottom: 28px; }
+
+h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(44px, 7.4vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  max-width: 14ch;
+}
+h1 .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.45em);
+  animation: rise 1s cubic-bezier(.2,.7,.2,1) forwards;
+  animation-delay: calc(var(--i) * 120ms + 200ms);
+}
+h1 em { font-style: italic; color: var(--champ); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+
+.rot {
+  margin-top: 28px;
+  font-size: 19px;
+  color: var(--muted);
+  max-width: 46ch;
+}
+.rot .lead { color: var(--ivory); }
+#rot {
+  display: inline-block;
+  color: var(--champ);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.12em;
+  transition: opacity .45s ease, transform .45s ease;
+}
+#rot.out { opacity: 0; transform: translateY(6px); }
+
+.facts {
+  margin-top: 56px;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.facts > div { padding: 22px 24px 22px 0; }
+.facts > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.facts dt { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--champ); font-weight: 400; margin-bottom: 8px; }
+.facts dd { font-size: 17px; color: var(--ivory); }
+
+.cta {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-top: 44px;
+  padding: 16px 30px;
+  border: 1px solid var(--champ);
+  color: var(--champ);
+  text-decoration: none;
+  font-size: 13px; letter-spacing: .22em; text-transform: uppercase; font-weight: 400;
+  transition: background .35s ease, color .35s ease;
+}
+.cta:hover { background: var(--champ); color: var(--ground-deep); }
+
+/* ---------- Sections ---------- */
+section { padding: 104px 0; }
+section + section { border-top: 1px solid var(--line); }
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.08;
+  margin: 18px 0 18px;
+  text-wrap: balance;
+}
+h2 em { font-style: italic; color: var(--champ); }
+.lede { color: var(--muted); max-width: 52ch; font-size: 17px; }
+
+/* Room selector */
+.pills { display: flex; flex-wrap: wrap; gap: 10px; margin: 40px 0 28px; }
+.pill {
+  font: inherit; font-size: 14px; letter-spacing: .04em;
+  padding: 11px 20px;
+  background: transparent; color: var(--ivory);
+  border: 1px solid var(--line); border-radius: 999px;
+  cursor: pointer;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+.pill:hover { border-color: var(--champ); }
+.pill[aria-pressed="true"] { background: var(--champ); color: var(--ground-deep); border-color: var(--champ); }
+.room-copy {
+  min-height: 3.2em;
+  font-family: var(--font-display); font-style: italic;
+  font-size: clamp(22px, 2.6vw, 28px);
+  color: var(--ivory);
+  max-width: 34ch;
+  transition: opacity .35s ease;
+}
+.room-copy.swap { opacity: 0; }
+.stats {
+  margin-top: 56px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+}
+.stat { padding: 28px 24px 28px 0; }
+.stat + .stat { padding-left: 24px; border-left: 1px solid var(--line); }
+.num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(48px, 6vw, 76px);
+  line-height: 1;
+  color: var(--ivory);
+  font-variant-numeric: tabular-nums;
+}
+.num small { font-size: .5em; color: var(--champ); margin-right: .15em; }
+.stat p { margin-top: 12px; color: var(--muted); font-size: 15px; max-width: 22ch; }
+
+/* Reserve slider */
+.reserve { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.slide-wrap {
+  position: relative;
+  padding: 26px 0 8px;
+}
+.track {
+  position: relative; height: 2px; background: var(--line); border-radius: 2px;
+}
+.track-fill {
+  position: absolute; left: 0; top: 0; height: 100%;
+  width: calc(var(--p, 0) * 1%);
+  background: linear-gradient(90deg, var(--champ-mid), var(--champ));
+  border-radius: 2px;
+}
+.slide {
+  position: absolute; left: 0; right: 0; top: -14px;
+  width: 100%; height: 30px; margin: 0; opacity: 0; cursor: pointer;
+}
+.seal {
+  position: absolute; top: -20px;
+  left: calc(var(--p, 0) * 1% - 22px);
+  width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--champ);
+  background: radial-gradient(circle at 35% 30%, #EFE3CF, var(--champ-mid));
+  display: grid; place-items: center;
+  color: var(--ground-deep); font-family: var(--font-display); font-style: italic; font-size: 18px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.35);
+  pointer-events: none;
+  transition: transform .25s ease;
+}
+.slide-wrap.open .seal { transform: scale(1.08); }
+.slide-label {
+  margin-top: 26px;
+  font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--muted);
+}
+.reserve-out {
+  margin-top: 32px; min-height: 60px;
+}
+.reserve-out .cta { margin-top: 0; opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity .6s ease, transform .6s ease, background .35s ease, color .35s ease; }
+.reserve-out.open .cta { opacity: 1; transform: none; pointer-events: auto; }
+.reserve-note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+/* Chapters */
+.chapters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 56px; }
+.chapter { padding: 36px 32px 36px 0; border-top: 1px solid var(--line); transition: border-color .4s ease; }
+.chapter + .chapter { padding-left: 32px; border-left: 1px solid var(--line); }
+.chapter:hover { border-top-color: var(--champ); }
+.chapter .n { font-family: var(--font-display); font-style: italic; color: var(--champ); font-size: 22px; }
+.chapter h3 { font-family: var(--font-display); font-weight: 400; font-size: 26px; margin: 10px 0 14px; }
+.chapter p { color: var(--muted); font-size: 16px; }
+
+footer { padding: 72px 0 56px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+footer .name { font-family: var(--font-display); font-size: 22px; }
+footer p { color: var(--muted); font-size: 14px; }
+
+/* Scroll reveal: hidden only once JS has run, and only if motion is allowed */
+html.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+html.js .reveal.in { opacity: 1; transform: none; }
+
+/* Responsive */
+@media (max-width: 760px) {
+  .hero { padding: 88px 0 72px; }
+  .facts { grid-template-columns: 1fr; }
+  .facts > div, .facts > div + div { padding: 18px 0; border-left: 0; }
+  .facts > div + div { border-top: 1px solid var(--line); }
+  .stats, .chapters { grid-template-columns: 1fr; }
+  .stat, .stat + .stat, .chapter, .chapter + .chapter { padding: 24px 0; border-left: 0; }
+  .stat + .stat, .chapter + .chapter { border-top: 1px solid var(--line); }
+  .reserve { grid-template-columns: 1fr; gap: 40px; }
+  section { padding: 80px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  h1 .w { opacity: 1; transform: none; }
+  html.js .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Event details live in this block. Replace every [bracketed] value for each gathering. -->
+<script>
+const EVENT = {
+  title: ['[Event', 'title]'],           // split into words for the entrance
+  rotating: ['family offices', 'principals', 'allocators', 'founders'],
+  date: '[Thursday, Month Day, Year]',
+  time: '[6:00 – 9:00 PM]',
+  venue: '[Venue, City]',
+  luma: 'https://lu.ma/[event-slug]',    // the RSVP link, opened only after the slide
+  host: '[Host firm]'
+};
+</script>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">A private gathering</p>
+    <h1 id="title">
+      <span class="w" style="--i:0">[Event</span>
+      <span class="w" style="--i:1"><em>title]</em></span>
+    </h1>
+    <p class="rot"><span class="lead">Designed for</span> <span id="rot">family offices</span>. Hosted by <span class="lead" id="host">[Host firm]</span>.</p>
+
+    <dl class="facts">
+      <div><dt>Date</dt><dd id="f-date">[Thursday, Month Day, Year]</dd></div>
+      <div><dt>Time</dt><dd id="f-time">[6:00 – 9:00 PM]</dd></div>
+      <div><dt>Place</dt><dd id="f-venue">[Venue, City]</dd></div>
+    </dl>
+
+    <a class="cta" href="#reserve">Reserve your seat</a>
+  </div>
+</header>
+
+<section id="room">
+  <div class="wrap">
+    <p class="eyebrow reveal">The room</p>
+    <h2 class="reveal">Who is <em>in the room</em></h2>
+    <p class="lede reveal">Every gathering is built around one investor type. Choose a seat to see who it is for.</p>
+
+    <div class="pills reveal" role="group" aria-label="Choose a seat">
+      <button class="pill" aria-pressed="true" data-copy="Family office principals and investment staff, chosen for the mandate they hold.">Family offices</button>
+      <button class="pill" aria-pressed="false" data-copy="Principals and owners who decide, not just attend.">Principals</button>
+      <button class="pill" aria-pressed="false" data-copy="Allocators from private wealth and institutional desks, with capital to deploy.">Allocators</button>
+      <button class="pill" aria-pressed="false" data-copy="Wealth managers and RIAs who place capital for their own clients.">Wealth managers &amp; RIAs</button>
+    </div>
+    <p class="room-copy reveal" id="room-copy">Family office principals and investment staff, chosen for the mandate they hold.</p>
+
+    <div class="stats reveal">
+      <div class="stat"><span class="num"><small>up to</small><span class="count" data-to="50">0</span></span><p>principals, family offices, wealth managers and RIAs in one room</p></div>
+      <div class="stat"><span class="num"><span class="count" data-to="1">0</span></span><p>firm presenting, with no competing pitches</p></div>
+      <div class="stat"><span class="num"><span class="count" data-to="0">0</span></span><p>booths, expo halls or panels</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="reserve">
+  <div class="wrap reserve">
+    <div>
+      <p class="eyebrow reveal">Reserve</p>
+      <h2 class="reveal">Hold your <em>seat</em></h2>
+      <p class="lede reveal">Slide the seal across to confirm your interest. Then choose your time on the registration page.</p>
+    </div>
+    <div class="reveal">
+      <div class="slide-wrap" id="slide-wrap">
+        <div class="track"><div class="track-fill"></div></div>
+        <div class="seal" aria-hidden="true">P</div>
+        <input class="slide" id="slide" type="range" min="0" max="100" value="0" aria-label="Slide to reserve your seat">
+      </div>
+      <p class="slide-label">Slide to reserve</p>
+      <div class="reserve-out" id="reserve-out">
+        <a class="cta" id="rsvp" href="#" target="_blank" rel="noopener">Confirm on Luma</a>
+        <p class="reserve-note" id="reserve-note">Your confirmation opens the registration page. The address follows once you are confirmed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow reveal">The evening</p>
+    <h2 class="reveal">Three <em>moments</em>, one room</h2>
+    <div class="chapters">
+      <article class="chapter reveal">
+        <span class="n">i.</span>
+        <h3>Arrival</h3>
+        <p>A private entrance, a quiet elevator and the room already waiting. [Arrival detail for this venue.]</p>
+      </article>
+      <article class="chapter reveal">
+        <span class="n">ii.</span>
+        <h3>The room</h3>
+        <p>A curated room of principals. One firm presents, and the time afterwards belongs to the conversations that matter.</p>
+      </article>
+      <article class="chapter reveal">
+        <span class="n">iii.</span>
+        <h3>After</h3>
+        <p>A contact list of everyone in the room, delivered afterwards for your follow-up.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="name" id="f-host">[Host firm]</span>
+    <p>Private gathering · by invitation</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.documentElement.classList.add('js');
+
+  // Fill the event details from the block at the top.
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('title', '');
+  const t = document.getElementById('title');
+  t.innerHTML = EVENT.title.map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' ');
+  set('host', EVENT.host); set('f-host', EVENT.host);
+  set('f-date', EVENT.date); set('f-time', EVENT.time); set('f-venue', EVENT.venue);
+  document.getElementById('rsvp').href = EVENT.luma;
+
+  // Rotating line.
+  const rot = document.getElementById('rot');
+  if (!reduce) {
+    let i = 0;
+    setInterval(() => {
+      rot.classList.add('out');
+      setTimeout(() => {
+        i = (i + 1) % EVENT.rotating.length;
+        rot.textContent = EVENT.rotating[i];
+        rot.classList.remove('out');
+      }, 450);
+    }, 2800);
+  }
+
+  // Room selector.
+  const copy = document.getElementById('room-copy');
+  document.querySelectorAll('.pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      copy.classList.add('swap');
+      setTimeout(() => { copy.textContent = btn.dataset.copy; copy.classList.remove('swap'); }, reduce ? 0 : 300);
+    });
+  });
+
+  // Count-ups, run once when each number scrolls into view.
+  const counts = document.querySelectorAll('.count');
+  const run = (el) => {
+    const to = +el.dataset.to;
+    if (reduce || to === 0) { el.textContent = to; return; }
+    const start = performance.now(), dur = 1400;
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        if (e.target.classList.contains('count')) { run(e.target); }
+        else { e.target.classList.add('in'); }
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  counts.forEach((c) => io.observe(c));
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  if (reduce) document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+
+  // Slide to reserve.
+  const slide = document.getElementById('slide');
+  const wrap = document.getElementById('slide-wrap');
+  const out = document.getElementById('reserve-out');
+  const update = () => {
+    const v = +slide.value;
+    wrap.style.setProperty('--p', v);
+    const done = v >= 100;
+    wrap.classList.toggle('open', done);
+    out.classList.toggle('open', done);
+  };
+  slide.addEventListener('input', update);
+  update();
+})();
+</script>
+</body>
+</html>
