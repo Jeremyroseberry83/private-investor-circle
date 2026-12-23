@@ -207,6 +207,14 @@ em{font-style:italic}
 @media (max-width:1020px){.collage{grid-template-rows:none;grid-auto-rows:260px}}
 @media (max-width:760px){.collage{grid-auto-rows:200px}.collage .tile:first-child,.collage .tile-wide{grid-column:span 2}}
 
+/* collage: automatic motion (no interaction needed) */
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
+.collage .tile:not(.tile-note){animation:kenburns 16s ease-in-out infinite alternate}
+.collage .tile{transition:opacity 1.2s var(--ease) var(--d,0s),filter 1.2s var(--ease),outline-color 1.2s var(--ease)}
+.collage .tile.spot{filter:brightness(1.14) saturate(1.06);outline:2px solid rgba(233,238,245,.75);outline-offset:-2px;z-index:2}
+.collage .tile-note{display:flex;align-items:center;justify-content:center;background:var(--navy-3);border:1px dashed rgba(185,198,216,.45);color:var(--silver);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){.collage .tile:not(.tile-note){animation:none}}
+
 /* reserve (dark) */
 .reserve{background:var(--navy);color:var(--cloud);padding:160px 0 150px;position:relative;overflow:hidden}
 .reserve::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60vw;height:60vw;background:radial-gradient(circle,rgba(185,198,216,.12),transparent 60%);pointer-events:none}
@@ -400,7 +408,7 @@ footer .legal p+p{margin-top:12px}
 <section class="aircraft">
   <div class="split reveal-split" id="aircraftSplit">
     <div class="split-img collage" aria-label="Gulfstream aircraft">
-      <img class="tile" style="--d:0s" src="images/fleet.jpg" alt="Gulfstream aircraft lined up on a runway">
+      <div class="tile tile-note" style="--d:0s" role="img" aria-label="Photo to come">Photo to come</div>
       <img class="tile" style="--d:.08s" src="images/aircraft-2.jpg" alt="Cabin with wood trim and cream seating">
       <img class="tile" style="--d:.16s" src="images/aircraft-3.jpg" alt="Cabin with walnut panelling and a wide sofa">
       <img class="tile" style="--d:.24s" src="images/aircraft-4.jpg" alt="Cabin with tan leather seats">
@@ -676,10 +684,6 @@ expPlay.addEventListener('click', () => {
   expPlay.setAttribute('aria-pressed', String(eUserPaused));
   restartTimer();
 });
-expBody.addEventListener('mouseenter', () => { eHover = true; restartTimer(); });
-expBody.addEventListener('mouseleave', () => { eHover = false; restartTimer(); });
-expSec.addEventListener('focusin', () => { eFocus = true; restartTimer(); });
-expSec.addEventListener('focusout', e => { if (!expSec.contains(e.relatedTarget)) { eFocus = false; restartTimer(); } });
 document.addEventListener('visibilitychange', restartTimer);
 expSec.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { e.preventDefault(); go(eIdx + 1); }
@@ -700,6 +704,26 @@ new IntersectionObserver(entries => {
 
 paintPanel(0);
 expNav.classList.toggle('paused', true);
+
+// ---------- Aircraft collage: automatic spotlight ----------
+(function collageSpotlight(){
+  const collage = document.querySelector('.collage');
+  if (!collage || reduceMotion) return;
+  const tiles = [...collage.querySelectorAll('.tile:not(.tile-note)')];
+  let k = 0, timer = null;
+  tiles[0].classList.add('spot');
+  const step = () => {
+    tiles[k].classList.remove('spot');
+    k = (k + 1) % tiles.length;
+    tiles[k].classList.add('spot');
+  };
+  new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      clearInterval(timer);
+      if (en.isIntersecting) timer = setInterval(step, 3200);
+    });
+  }, { threshold: .3 }).observe(collage);
+})();
 
 // ---------- Scroll: progress, header, parallax, statement ----------
 const header = $('siteHeader');
