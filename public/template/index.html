@@ -488,7 +488,7 @@ const EVENT = {
       <span id="m-venue">Palm Beach</span>
     </div>
     <div class="actions">
-      <a class="btn solid" href="#reserve">Reserve your seat</a>
+      <button class="btn solid" id="open-reserve" type="button">Reserve your seat</button>
       <a class="btn" href="#partners">The partners</a>
     </div>
   </div>
@@ -606,7 +606,7 @@ const EVENT = {
     </div>
     <p class="choice-note" id="choice-note" aria-live="polite">Choose one to continue.</p>
     <div class="reserve-out" id="reserve-out">
-      <a class="btn solid" id="rsvp" href="#" target="_blank" rel="noopener">Confirm on Luma</a>
+      <a class="btn solid" id="rsvp" href="#">Confirm on Luma</a>
       <a class="btn" id="invest-link" href="#" target="_blank" rel="noopener" hidden>Investor information</a>
       <p class="reserve-note">Confirming opens the registration page, where you choose your time. The address follows once you are confirmed.</p>
     </div>
@@ -619,6 +619,22 @@ const EVENT = {
     <p>Private gathering · by invitation</p>
   </div>
 </footer>
+
+<!-- Reserve pop-up. Luma cannot be shown inside a page, so this confirms the
+     details and then moves to the registration page in the same window. -->
+<dialog id="reserve-dlg" aria-labelledby="rd-title">
+  <button class="dlg-x" data-close aria-label="Close">×</button>
+  <div class="dlg-body">
+    <p class="label">Reserve your seat</p>
+    <h3 id="rd-title">A Family Office Evening</h3>
+    <p class="rd-when" id="rd-when">[Date · time · venue]</p>
+    <p style="margin-top:14px">You will continue to the registration page, where you choose your place. Nothing is reserved until you complete it there.</p>
+    <div class="actions" style="justify-content:flex-start;margin-top:30px">
+      <a class="btn solid" id="rd-luma" href="#">Continue to registration</a>
+      <button class="btn" type="button" data-close>Not now</button>
+    </div>
+  </div>
+</dialog>
 
 <!-- Partner pop-up -->
 <dialog id="partner-dlg" aria-labelledby="pd-name">
@@ -837,6 +853,10 @@ const EVENT = {
   document.querySelectorAll('.reveal').forEach((r) => io.observe(r));
   if (reduce) document.querySelectorAll('.reveal').forEach((r) => r.classList.add('in'));
 
+  // Reserve pop-up; the registration page then opens in this same window
+  $('open-reserve').addEventListener('click', () => $('reserve-dlg').showModal());
+  $('rd-luma').href = EVENT.luma;
+  $('rd-when').textContent = [EVENT.date, EVENT.time, EVENT.venue].join(' · ');
   // Yes / no choice
   const yes = $('yes'), no = $('no'), out = $('reserve-out'), note = $('choice-note');
   const pick = (v) => {
