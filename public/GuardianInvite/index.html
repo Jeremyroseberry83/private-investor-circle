@@ -375,6 +375,22 @@ body .cell .n { font-size: 17px; }
 body #m-date, body #m-time, body #m-venue { font-size: 17px; }
 body .lede, body .room-copy { font-size: 20px; }
 body footer p { font-size: 17px; letter-spacing: .12em; }
+/* Phone: the whole hero, including Reserve, fits on one screen */
+@media (max-width: 640px) {
+  .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 24px 0; }
+  .hero .wrap { width: 100%; }
+  .presented { gap: 6px; }
+  .presented img { height: 56px; }
+  body .presented > span { font-size: 14px; }
+  .hero .kicker { margin: 16px 0 8px; }
+  h1 { font-size: clamp(40px, 11.5vw, 52px); }
+  .subtitle { margin-top: 12px; }
+  .divider { margin: 16px auto; }
+  .rot { font-size: 17px; line-height: 1.5; }
+  .meta { margin-top: 16px; font-size: 14px; }
+  .meta span { line-height: 1.7; }
+  .actions { margin-top: 22px; }
+}
 /* Pop-ups: centred in the window and scrollable when tall */
 dialog[open] { margin: auto; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; }
 /* Phone: keep the subtitle on one line, using the full screen width */
