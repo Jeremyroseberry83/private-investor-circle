@@ -391,6 +391,21 @@ body footer p { font-size: 17px; letter-spacing: .12em; }
   .meta span { line-height: 1.7; }
   .actions { margin-top: 22px; }
 }
+/* Mike Kron: framed photo beside a larger bio, under the hosts heading */
+.kron { display: grid; grid-template-columns: .85fr 1.15fr; gap: 72px; align-items: center; margin: 0 0 90px; }
+.kron .who { margin: 0 0 26px; }
+.kron-frame { position: relative; padding: 14px; border: 1px solid var(--gold-lo); background: var(--ink-2); }
+.kron-frame::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--line); pointer-events: none; }
+.kron-frame img { width: 100%; height: auto; display: block; filter: saturate(.85) contrast(1.02); }
+.kron h2 { text-align: left; margin: 14px 0 26px; }
+.kron-bio { font-family: var(--font-display); font-size: 28px; line-height: 1.5; color: var(--ivory); margin: 0 0 32px; }
+.kron .ticks li { font-size: 19px; }
+@media (max-width: 960px) {
+  .kron { grid-template-columns: 1fr; gap: 48px; }
+  .kron-frame { max-width: 380px; margin: 0 auto; }
+  .kron .who, .kron h2, .kron-bio { text-align: center; }
+}
+@media (max-width: 640px) { .kron-bio { font-size: 23px; } }
 /* Pop-ups: centred in the window and scrollable when tall */
 dialog[open] { margin: auto; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; }
 /* Phone: keep the subtitle on one line, using the full screen width */
@@ -415,7 +430,7 @@ const EVENT = {
   presentedBy: 'Guardian Net Lease Fund',
   presentedLogo: 'images/guardian-logo.png',
   date: 'Tuesday, January 12, 2027',
-  time: '6:00 PM',
+  time: '6:00 – 9:00 PM',
   venue: 'Palm Beach',
   luma: 'https://luma.com/guardianpalmbeach',
 
@@ -528,7 +543,7 @@ const EVENT = {
     <p class="rot">Designed for <span id="rot">family offices</span>, hosted by <span id="host">Guardian Net Lease Fund</span></p>
     <div class="meta">
       <span id="m-date">Tuesday, January 12, 2027</span>
-      <span id="m-time">6:00 PM</span>
+      <span id="m-time">6:00 – 9:00 PM</span>
       <span id="m-venue">Palm Beach</span>
     </div>
     <div class="actions">
@@ -544,6 +559,18 @@ const EVENT = {
       <p class="label reveal">The family office</p>
       <h2 class="reveal">Your <em>hosts</em> for the evening</h2>
     </div>
+    <div class="kron">
+      <div class="kron-photo reveal">
+        <p class="who">Mike Kron <span>/ Principal</span></p>
+        <div class="kron-frame"><img id="team-photo" alt="Michael Kron" loading="lazy"></div>
+      </div>
+      <div class="kron-text reveal">
+        <p class="label">Leadership</p>
+        <h2>Dual legal and <em>real estate</em> expertise</h2>
+        <p class="kron-bio" id="team-bio">[Bio]</p>
+        <ul class="ticks" id="team-points"></ul>
+      </div>
+    </div>
     <div class="grid2" id="partner-grid"></div>
 
     <div class="raise" id="raise" hidden>
@@ -558,21 +585,6 @@ const EVENT = {
     </div>
     <div class="stats trust reveal" id="trust-grid"></div>
     <p class="note-line" style="text-align:center">Track record as stated by the sponsor. Past performance does not guarantee future results.</p>
-  </div>
-</section>
-
-<section id="team">
-  <div class="wrap team">
-    <div class="reveal">
-      <p class="who">Mike Kron <span>/ Principal</span></p>
-      <div class="portrait"><img id="team-photo" alt="Michael Kron" loading="lazy"></div>
-    </div>
-    <div class="reveal">
-      <p class="label">Leadership</p>
-      <h2>Dual legal and <em>real estate</em> expertise</h2>
-      <p class="lede" id="team-bio">[Bio]</p>
-      <ul class="ticks" id="team-points"></ul>
-    </div>
   </div>
 </section>
 
