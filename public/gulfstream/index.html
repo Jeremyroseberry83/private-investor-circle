@@ -160,12 +160,13 @@ em{font-style:italic}
 .split-text .btn-dark{color:var(--cloud)}
 
 /* collage (aircraft) */
-.collage{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:6px;background:var(--navy);padding:6px}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.25fr 1fr 1fr;gap:6px;background:var(--navy);padding:6px}
+.collage .tile:first-child{grid-column:span 2}
 .collage .tile{position:relative;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s var(--ease) var(--d,0s),transform 2.2s var(--ease) var(--d,0s),filter .6s}
 .split.in .collage .tile{opacity:1;transform:none}
 .collage .tile:hover{filter:brightness(1.08)}
-@media (max-width:1020px){.collage{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:260px}}
-@media (max-width:760px){.collage{grid-auto-rows:200px}}
+@media (max-width:1020px){.collage{grid-template-rows:none;grid-auto-rows:260px}}
+@media (max-width:760px){.collage{grid-auto-rows:200px}.collage .tile:first-child{grid-column:span 2}}
 
 /* reserve (dark) */
 .reserve{background:var(--navy);color:var(--cloud);padding:160px 0 150px;position:relative;overflow:hidden}
@@ -359,11 +360,10 @@ footer .legal p+p{margin-top:12px}
   <div class="split reveal-split" id="aircraftSplit">
     <div class="split-img collage" aria-label="Gulfstream aircraft">
       <img class="tile" style="--d:0s" src="images/fleet.jpg" alt="Gulfstream aircraft lined up on a runway">
-      <img class="tile" style="--d:.08s" src="images/aircraft-1.jpg" alt="Cabin with cream leather seating">
-      <img class="tile" style="--d:.16s" src="images/aircraft-2.jpg" alt="Cabin with wood trim and cream seating">
-      <img class="tile" style="--d:.24s" src="images/aircraft-3.jpg" alt="Cabin with walnut panelling and a wide sofa">
-      <img class="tile" style="--d:.32s" src="images/aircraft-4.jpg" alt="Cabin with tan leather seats">
-      <img class="tile" style="--d:.4s" src="images/aircraft-5.jpg" alt="Aircraft exterior at dusk with airstair down">
+      <img class="tile" style="--d:.08s" src="images/aircraft-2.jpg" alt="Cabin with wood trim and cream seating">
+      <img class="tile" style="--d:.16s" src="images/aircraft-3.jpg" alt="Cabin with walnut panelling and a wide sofa">
+      <img class="tile" style="--d:.24s" src="images/aircraft-4.jpg" alt="Cabin with tan leather seats">
+      <img class="tile" style="--d:.32s" src="images/aircraft-5.jpg" alt="Aircraft exterior at dusk with airstair down">
     </div>
     <div class="split-text">
       <p class="kicker reveal">The aircraft</p>
