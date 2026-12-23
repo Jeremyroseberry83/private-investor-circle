@@ -228,6 +228,11 @@ em{font-style:italic}
 @media (max-width:1020px){.collage{height:auto;grid-template-columns:repeat(3,1fr);grid-template-rows:none;grid-auto-rows:200px}}
 @media (max-width:760px){.collage{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}}
 
+
+/* blue call to action (gathering) */
+.btn-blue{background:#1E4FBF;color:#FFFFFF;border-color:#1E4FBF;margin-top:40px}
+.btn-blue:hover{background:#163C97;border-color:#163C97;color:#FFFFFF}
+
 /* reserve (dark) */
 .reserve{background:var(--navy);color:var(--cloud);padding:160px 0 150px;position:relative;overflow:hidden}
 .reserve::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60vw;height:60vw;background:radial-gradient(circle,rgba(185,198,216,.12),transparent 60%);pointer-events:none}
@@ -356,6 +361,7 @@ footer .legal p+p{margin-top:12px}
   <div class="wrap">
     <p class="kicker reveal">The gathering</p>
     <p class="statement" id="statement">A two-hour afternoon in the Beverly Hills showroom: experiences chosen for you, a table prepared by a private chef, and a conversation by the fire.</p>
+      <a class="btn btn-blue reveal" style="--d:.2s" href="#reserve">Reserve your seat <span class="arrow">→</span></a>
   </div>
 </section>
 
@@ -371,13 +377,23 @@ footer .legal p+p{margin-top:12px}
   </div>
 </section>
 
-<!-- Parallax showroom -->
-<section class="band" id="showroom">
-  <img class="band-img" data-parallax="0.14" src="images/showroom-wide.jpg" alt="The Gulfstream showroom in Beverly Hills" loading="lazy">
-  <div class="wrap band-caption">
-    <p class="kicker reveal">The venue</p>
-    <h2 class="reveal" style="--d:.1s">The Beverly Hills showroom</h2>
-    <p class="reveal" style="--d:.2s">Where the afternoon takes place. Arrival details are sent with your confirmation.</p>
+<!-- Aircraft split -->
+<section class="aircraft">
+  <div class="split reveal-split" id="aircraftSplit">
+    <div class="split-img collage" aria-label="Gulfstream aircraft">
+      <div class="tile tile-note" style="--d:0s" role="img" aria-label="Photo to come">Photo to come</div>
+      <img class="tile" style="--d:.08s" src="images/aircraft-2.jpg" alt="Cabin with wood trim and cream seating">
+      <img class="tile" style="--d:.16s" src="images/aircraft-3.jpg" alt="Cabin with walnut panelling and a wide sofa">
+      <img class="tile" style="--d:.24s" src="images/aircraft-4.jpg" alt="Cabin with tan leather seats">
+      <img class="tile" style="--d:.32s" src="images/aircraft-5.jpg" alt="Aircraft exterior at dusk with airstair down">
+    
+      <img class="tile tile-wide" style="--d:.4s" src="images/aircraft-6.jpg" alt="Walnut-panelled cabin with a peony arrangement">
+    </div>
+    <div class="split-text">
+      <p class="kicker reveal">The aircraft</p>
+      <h2 class="reveal" style="--d:.1s">See the aircraft in person</h2>
+      <a class="btn btn-dark magnetic reveal" style="--d:.3s" href="#reserve">Reserve your seat <span class="arrow">→</span></a>
+    </div>
   </div>
 </section>
 
@@ -386,7 +402,7 @@ footer .legal p+p{margin-top:12px}
   <div class="wrap">
     <header class="exp-head">
       <p class="kicker reveal">Experiences</p>
-      <h2 class="reveal" style="--d:.1s">Four ways to spend the afternoon</h2>
+      <h2 class="reveal" style="--d:.1s">The experiences</h2>
       <p class="reveal" style="--d:.2s">The afternoon moves on its own. Choose any experience to see it in full.</p>
     </header>
     <div class="exp-body" id="expBody">
@@ -416,23 +432,13 @@ footer .legal p+p{margin-top:12px}
   </div>
 </section>
 
-<!-- Aircraft split -->
-<section class="aircraft">
-  <div class="split reveal-split" id="aircraftSplit">
-    <div class="split-img collage" aria-label="Gulfstream aircraft">
-      <div class="tile tile-note" style="--d:0s" role="img" aria-label="Photo to come">Photo to come</div>
-      <img class="tile" style="--d:.08s" src="images/aircraft-2.jpg" alt="Cabin with wood trim and cream seating">
-      <img class="tile" style="--d:.16s" src="images/aircraft-3.jpg" alt="Cabin with walnut panelling and a wide sofa">
-      <img class="tile" style="--d:.24s" src="images/aircraft-4.jpg" alt="Cabin with tan leather seats">
-      <img class="tile" style="--d:.32s" src="images/aircraft-5.jpg" alt="Aircraft exterior at dusk with airstair down">
-    
-      <img class="tile tile-wide" style="--d:.4s" src="images/aircraft-6.jpg" alt="Walnut-panelled cabin with a peony arrangement">
-    </div>
-    <div class="split-text">
-      <p class="kicker reveal">The aircraft</p>
-      <h2 class="reveal" style="--d:.1s">See the aircraft in person</h2>
-      <a class="btn btn-dark magnetic reveal" style="--d:.3s" href="#reserve">Reserve your seat <span class="arrow">→</span></a>
-    </div>
+<!-- Parallax showroom -->
+<section class="band" id="showroom">
+  <img class="band-img" data-parallax="0.14" src="images/showroom-wide.jpg" alt="The Gulfstream showroom in Beverly Hills" loading="lazy">
+  <div class="wrap band-caption">
+    <p class="kicker reveal">The venue</p>
+    <h2 class="reveal" style="--d:.1s">The Beverly Hills showroom</h2>
+    <p class="reveal" style="--d:.2s">Where the afternoon takes place. Arrival details are sent with your confirmation.</p>
   </div>
 </section>
 
