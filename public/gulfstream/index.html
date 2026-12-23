@@ -199,7 +199,7 @@ em{font-style:italic}
 .split-text .btn-dark{color:var(--cloud)}
 
 /* collage (aircraft) */
-.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.25fr 1fr 1fr 1fr;gap:6px;background:var(--navy);padding:6px}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.25fr 1fr 1fr 1fr;gap:6px;background:#FFFFFF;padding:6px}
 .collage .tile:first-child,.collage .tile-wide{grid-column:span 2}
 .collage .tile{position:relative;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.2s var(--ease) var(--d,0s),transform 2.2s var(--ease) var(--d,0s),filter .6s}
 .split.in .collage .tile{opacity:1;transform:none}
@@ -211,8 +211,8 @@ em{font-style:italic}
 @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.08)}}
 .collage .tile:not(.tile-note){animation:kenburns 16s ease-in-out infinite alternate}
 .collage .tile{transition:opacity 1.2s var(--ease) var(--d,0s),filter 1.2s var(--ease),outline-color 1.2s var(--ease)}
-.collage .tile.spot{filter:brightness(1.14) saturate(1.06);outline:2px solid rgba(233,238,245,.75);outline-offset:-2px;z-index:2}
-.collage .tile-note{display:flex;align-items:center;justify-content:center;background:var(--navy-3);border:1px dashed rgba(185,198,216,.45);color:var(--silver);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.collage .tile.spot{filter:brightness(1.06) saturate(1.04);outline:2px solid rgba(13,14,17,.85);outline-offset:-2px;z-index:2}
+.collage .tile-note{display:flex;align-items:center;justify-content:center;background:var(--ivory);border:1px dashed rgba(14,15,18,.35);color:var(--steel);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
 @media (prefers-reduced-motion:reduce){.collage .tile:not(.tile-note){animation:none}}
 
 /* reserve (dark) */
