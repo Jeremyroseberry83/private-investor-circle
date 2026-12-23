@@ -189,7 +189,9 @@ h2 em { font-style: italic; color: var(--gold); }
 .num { display: block; font-family: var(--font-display); font-size: clamp(56px, 6.4vw, 84px); line-height: 1; font-variant-numeric: tabular-nums; }
 .num small { font-size: .42em; color: var(--muted); margin-right: .2em; vertical-align: .6em; }
 .stat p { margin-top: 14px; color: var(--muted); font-size: 14px; letter-spacing: .04em; }
-.trust .stat .num { font-size: clamp(48px, 5vw, 68px); }
+.trust { grid-template-columns: repeat(4, 1fr); margin-top: 56px; }
+.trust .stat { padding: 32px 18px; }
+.trust .stat .num { font-size: clamp(44px, 4.6vw, 64px); }
 
 /* Partner cards: open a pop-up */
 .partner { cursor: pointer; text-align: left; width: 100%; color: inherit; }
@@ -298,8 +300,10 @@ html.js .reveal.in { opacity: 1; transform: none; }
 
 @media (max-width: 960px) {
   .grid4 { grid-template-columns: 1fr 1fr; }
-  .stats { grid-template-columns: 1fr; }
-  .stat + .stat { border-left: 0; border-top: 1px solid var(--line); }
+  .stats:not(.trust) { grid-template-columns: 1fr; }
+  .trust { grid-template-columns: 1fr 1fr; }
+  .trust .stat + .stat { border-left: 0; }
+  .stat + .stat { border-top: 1px solid var(--line); }
   .team { grid-template-columns: 1fr; gap: 40px; }
   .team h2, .team .lede { text-align: center; }
 }
@@ -313,6 +317,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
   section { padding: 90px 0; }
   .frame { inset: 12px; }
   .cell, .cell + .cell { padding-left: 0; }
+  .trust { grid-template-columns: 1fr; }
+  .trust .stat + .stat { border-top: 1px solid var(--line); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -505,6 +511,8 @@ const EVENT = {
       <p class="label">Important information</p>
       <p id="disclaimer">[Counsel-approved disclaimer]</p>
     </div>
+    <div class="stats trust reveal" id="trust-grid"></div>
+    <p class="note-line" style="text-align:center">Track record as stated by the sponsor. Past performance does not guarantee future results.</p>
   </div>
 </section>
 
@@ -539,10 +547,6 @@ const EVENT = {
       <p class="lede" id="team-bio">[Bio]</p>
       <ul class="ticks" id="team-points"></ul>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="stats trust reveal" id="trust-grid"></div>
-    <p class="note-line" style="text-align:center">Track record as stated by the sponsor. Past performance does not guarantee future results.</p>
   </div>
 </section>
 
