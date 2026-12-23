@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* Dark gold. Near-black grounds, gold hairlines, Cormorant for display and
+/* Dark gold. Near-black grounds, thin gold frames, Cormorant for display and
    Jost for labels and body. One orchestrated entrance in the hero; boxes and
    photos respond on hover and on tap. Single theme, dark, by choice. */
 :root {
@@ -55,46 +55,46 @@ button { font: inherit; color: inherit; }
 /* ---------- Hero ---------- */
 .hero {
   position: relative; overflow: hidden; text-align: center;
-  padding: 150px 0 120px;
+  padding: 130px 0 120px;
   background: var(--ink);
 }
 .hero-bg {
   position: absolute; inset: 0;
   background-image: var(--hero-img, none);
-  background-size: cover; background-position: center;
-  opacity: .32; filter: saturate(.7);
+  background-size: cover; background-position: center 40%;
+  opacity: .38; filter: saturate(.75);
 }
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
     radial-gradient(900px 500px at 50% 0%, rgba(216,180,108,.12), transparent 70%),
-    linear-gradient(180deg, rgba(10,10,11,.2) 0%, rgba(10,10,11,.65) 60%, var(--ink) 100%);
+    linear-gradient(180deg, rgba(10,10,11,.25) 0%, rgba(10,10,11,.7) 62%, var(--ink) 100%);
 }
-.hero .wrap { position: relative; z-index: 1; }
-.presented {
-  display: inline-block; padding: 14px 26px;
-  border: 1px solid var(--line); position: relative;
-}
-.presented::before { content: ""; position: absolute; inset: 4px; border: 1px solid rgba(216,180,108,.12); }
-.presented span { display: block; font-size: 10px; letter-spacing: .34em; text-transform: uppercase; color: var(--muted); }
-.presented strong { display: block; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 26px; color: var(--gold); line-height: 1.2; }
-.hero .kicker { margin: 56px 0 26px; }
+.frame { position: absolute; inset: 22px; border: 1px solid rgba(216,180,108,.42); pointer-events: none; z-index: 1; }
+.frame i { position: absolute; width: 22px; height: 22px; border: 1px solid var(--gold); }
+.frame i:nth-child(1) { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.frame i:nth-child(2) { top: -1px; right: -1px; border-left: 0; border-bottom: 0; }
+.frame i:nth-child(3) { bottom: -1px; left: -1px; border-right: 0; border-top: 0; }
+.frame i:nth-child(4) { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+.hero .wrap { position: relative; z-index: 2; }
 
+.presented { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
+.presented > span { font-size: 10px; letter-spacing: .34em; text-transform: uppercase; color: var(--muted); }
+.presented img { height: 74px; width: auto; }
+.presented strong { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 26px; color: var(--gold); }
+
+.hero .kicker { margin: 56px 0 26px; }
 h1 {
   font-family: var(--font-display); font-weight: 400;
-  font-size: clamp(60px, 10vw, 128px); line-height: .95;
-  letter-spacing: -.01em;
+  font-size: clamp(52px, 7.8vw, 104px); line-height: .98; max-width: 11em; margin: 0 auto;
+  letter-spacing: -.01em; text-wrap: balance;
 }
 h1 .w {
   display: inline-block; opacity: 0; transform: translateY(.35em);
   animation: rise 1.1s cubic-bezier(.2,.7,.2,1) forwards;
   animation-delay: calc(var(--i) * 140ms + 250ms);
 }
-h1 .w.gold {
-  background-size: 100% 100%;
-  animation: rise 1.1s cubic-bezier(.2,.7,.2,1) forwards, sheen 6s ease-in-out 2s infinite;
-  animation-delay: calc(var(--i) * 140ms + 250ms), 2s;
-}
+h1 .w.gold { animation: rise 1.1s cubic-bezier(.2,.7,.2,1) forwards, sheen 6s ease-in-out 2.5s infinite; animation-delay: calc(var(--i) * 140ms + 250ms), 2.5s; }
 @keyframes rise { to { opacity: 1; transform: none; } }
 @keyframes sheen { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
 
@@ -110,11 +110,11 @@ h1 .w.gold {
 #rot.out { opacity: 0; transform: translateY(6px); }
 
 .meta {
-  margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 0;
+  margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center;
   font-size: 13px; letter-spacing: .22em; text-transform: uppercase; color: var(--ivory);
 }
-.meta span + span { padding-left: 22px; margin-left: 22px; border-left: 1px solid var(--line); }
 .meta span { line-height: 2; }
+.meta span + span { padding-left: 22px; margin-left: 22px; border-left: 1px solid var(--line); }
 
 .actions { margin-top: 48px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 .btn {
@@ -124,10 +124,7 @@ h1 .w.gold {
   border: 1px solid var(--gold); color: var(--gold);
   transition: background .35s ease, color .35s ease, transform .35s ease;
 }
-.btn.solid {
-  background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo));
-  border-color: transparent; color: var(--ink);
-}
+.btn.solid { background: linear-gradient(180deg, var(--gold-hi), var(--gold-lo)); border-color: transparent; color: var(--ink); }
 .btn:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
 .btn.solid:hover { background: linear-gradient(180deg, #FAEFD0, var(--gold)); }
 
@@ -143,7 +140,6 @@ h2 {
 h2 em { font-style: italic; color: var(--gold); }
 .lede { color: var(--muted); max-width: 56ch; font-size: 16px; margin: 0 auto; }
 
-/* Boxes: gold corner brackets that extend on hover */
 .box {
   position: relative; padding: 40px 36px;
   background: linear-gradient(180deg, var(--ink-3), var(--ink-2));
@@ -169,6 +165,7 @@ h2 em { font-style: italic; color: var(--gold); }
 
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
 .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
 
 /* Room selector */
 .pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 30px; }
@@ -192,6 +189,7 @@ h2 em { font-style: italic; color: var(--gold); }
 .num { display: block; font-family: var(--font-display); font-size: clamp(56px, 6.4vw, 84px); line-height: 1; font-variant-numeric: tabular-nums; }
 .num small { font-size: .42em; color: var(--muted); margin-right: .2em; vertical-align: .6em; }
 .stat p { margin-top: 14px; color: var(--muted); font-size: 14px; letter-spacing: .04em; }
+.trust .stat .num { font-size: clamp(48px, 5vw, 68px); }
 
 /* Partner cards: open a pop-up */
 .partner { cursor: pointer; text-align: left; width: 100%; color: inherit; }
@@ -199,24 +197,42 @@ h2 em { font-style: italic; color: var(--gold); }
 .partner .more { margin-top: 26px; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); display: inline-flex; gap: 10px; align-items: center; }
 .partner .more::after { content: "→"; transition: transform .35s ease; }
 .partner:hover .more::after { transform: translateX(6px); }
-.logo-slot {
-  height: 64px; display: flex; align-items: center; justify-content: flex-start; margin-bottom: 22px;
-  font-family: var(--font-display); font-style: italic; color: var(--gold); font-size: 22px;
-}
-.logo-slot img { max-height: 64px; width: auto; }
+.logo-slot { height: 70px; display: flex; align-items: center; margin-bottom: 22px; }
+.logo-slot img { height: 70px; width: auto; }
+
+/* Fund snapshot inside the capital-raise box */
+.snap { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-top: 26px; border-top: 1px solid var(--line); }
+.cell { padding: 22px 18px 22px 0; border-bottom: 1px solid var(--line); }
+.cell + .cell { padding-left: 18px; }
+.cell .k { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.cell .v { display: block; font-family: var(--font-display); font-size: 36px; line-height: 1.1; color: var(--gold); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.cell .n { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* Team */
+.team { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+.portrait { position: relative; border: 1px solid var(--line); padding: 10px; }
+.portrait img { width: 100%; height: auto; filter: saturate(.7) contrast(1.02); }
+.team h2 { text-align: left; margin-top: 14px; }
+.team .lede { margin: 0; text-align: left; }
+
+/* Podcasts */
+.video { padding: 18px; }
+.video .frame-y { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video h3 { font-size: 28px; }
+.video .by { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); margin-top: 6px; }
 
 /* Raise and compliance */
 .raise { margin-top: 28px; }
-.comply {
-  margin-top: 28px; padding: 26px 30px; background: transparent;
-  border: 1px solid var(--line);
-}
+.raise .cta { margin-top: 26px; }
+.comply { margin-top: 28px; padding: 26px 30px; background: transparent; border: 1px solid var(--line); }
 .comply .label { color: var(--muted); }
 .comply p { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.75; }
+.note-line { font-size: 13px; color: var(--muted); margin-top: 18px; }
 [hidden] { display: none !important; }
 
 /* Photo gallery and lightbox */
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
 .tile {
   position: relative; aspect-ratio: 4 / 3; overflow: hidden; cursor: zoom-in; border: 1px solid var(--line);
   background: radial-gradient(120% 120% at 30% 20%, #26231D, var(--ink-2));
@@ -280,19 +296,23 @@ footer p { color: var(--muted); font-size: 12px; letter-spacing: .26em; text-tra
 html.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity 1s ease var(--d, 0ms), transform 1.1s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
 html.js .reveal.in { opacity: 1; transform: none; }
 
-@media (max-width: 900px) {
-  .grid3, .gallery { grid-template-columns: 1fr 1fr; }
+@media (max-width: 960px) {
+  .grid4 { grid-template-columns: 1fr 1fr; }
   .stats { grid-template-columns: 1fr; }
   .stat + .stat { border-left: 0; border-top: 1px solid var(--line); }
+  .team { grid-template-columns: 1fr; gap: 40px; }
+  .team h2, .team .lede { text-align: center; }
 }
 @media (max-width: 640px) {
   .hero { padding: 110px 0 90px; }
-  .grid3, .grid2, .gallery { grid-template-columns: 1fr; }
-  .meta span + span { border-left: 0; margin-left: 0; padding-left: 0; display: block; }
+  .grid3, .grid2, .grid4 { grid-template-columns: 1fr; }
   .meta { flex-direction: column; align-items: center; }
+  .meta span + span { border-left: 0; margin-left: 0; padding-left: 0; }
   .box { padding: 32px 26px; }
   .dlg-body { padding: 36px 26px; }
   section { padding: 90px 0; }
+  .frame { inset: 12px; }
+  .cell, .cell + .cell { padding-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -308,63 +328,130 @@ html.js .reveal.in { opacity: 1; transform: none; }
      Leave raise: null until counsel has approved the capital-raise copy. -->
 <script>
 const EVENT = {
-  heroImage: '',                                  // e.g. '/template/hero.jpg'
+  heroImage: 'images/palm-beach.webp',
   eyebrow: 'A private gathering',
-  title: ['[Event', 'title]'],
-  subtitle: '[One line under the title]',
+  title: ['A', 'Family', 'Office', 'Evening'],
+  subtitle: 'Principals in Palm Beach · Guardian Net Lease Fund',
   rotating: ['family offices', 'principals', 'allocators', 'founders'],
-  host: '[Host firm]',
-  presentedBy: '[Presenting firm]',
-  date: '[Thursday, Month Day, Year]',
-  time: '[6:00 – 9:00 PM]',
-  venue: '[Venue, City]',
-  luma: 'https://lu.ma/[event-slug]',
+  host: 'Guardian Net Lease Fund',
+  presentedBy: 'Guardian Net Lease Fund',
+  presentedLogo: 'images/guardian-logo.png',
+  date: 'Tuesday, January 12, 2027',
+  time: '6:00 PM',
+  venue: 'Palm Beach',
+  luma: 'https://luma.com/guardianpalmbeach',
 
   // Partner highlight cards. Each opens a pop-up with its full detail.
   partners: [
-    { role: '[Presenting partner]', name: '[Partner name]', tagline: '[One line]',
-      logo: '', description: '[Two or three sentences, in the partner’s approved words.]',
-      highlights: ['[Highlight one]', '[Highlight two]', '[Highlight three]'] },
-    { role: '[Co-sponsor]', name: '[Partner name]', tagline: '[One line]',
-      logo: '', description: '[Two or three sentences, in the partner’s approved words.]',
-      highlights: ['[Highlight one]', '[Highlight two]', '[Highlight three]'] }
+    { role: 'Presenting partner', name: 'Guardian Net Lease Fund I LP',
+      tagline: 'Single-tenant net lease retail, with tenants on long-term leases',
+      logo: 'images/guardian-logo.png',
+      description: 'Guardian is the sponsor of a fund that invests in single-tenant retail properties leased to national and regional tenants on long-term leases. Under a net lease, tenants typically pay property taxes, insurance and maintenance. The fund’s terms, risks and eligibility are set out in its offering documents, which the sponsor provides on request.',
+      highlights: [
+        'Single-tenant net lease retail, with tenants on long-term leases',
+        'Tenants typically pay property taxes, insurance and maintenance under a net lease',
+        'Founder Michael Kron is a licensed attorney and real estate broker',
+        'Offering documents, risks and eligibility are available from the sponsor'
+      ] }
   ],
 
-  // Capital raise box. Null hides it. Fill only with counsel-approved wording.
-  raise: null,
-  // e.g. { title: '[Raise name]', summary: '[Approved summary]', terms: ['[Approved term]', '[Approved term]'] }
+  // Capital raise box. Null hides it. DRAFT copy: counsel must approve before publication.
+  raise: null, // Held for counsel sign-off. Move this object into `raise` to show the box.
+  _raiseDraft: {
+    title: 'Guardian Net Lease Fund I LP',
+    summary: 'A single-tenant net lease retail fund. Figures marked projected are the sponsor’s projections, not guarantees. Offering terms, risks and eligibility are set out in the fund’s offering documents.',
+    snapshot: [
+      { k: 'Fund size', v: '$100M', n: 'target' },
+      { k: 'Minimum investment', v: '$250,000', n: 'lower options on inquiry' },
+      { k: 'Target portfolio', v: '80', n: 'assets' },
+      { k: 'Hold period', v: '5 years', n: 'target' },
+      { k: 'Projected IRR', v: '18.2%', n: 'projected' },
+      { k: 'Distributions', v: '5% – 6.5%', n: 'average annual, quarterly, projected' },
+      { k: 'Equity multiple', v: '2.03×', n: 'over 5 years, projected' },
+      { k: 'LP / GP split', v: '90 / 10', n: 'promote paid at sale' }
+    ],
+    terms: [
+      'Investment type: single-tenant net lease retail',
+      'Tenant profile: national and regional credit tenants on leases of ten years or more',
+      'Tax: the sponsor describes bonus depreciation eligibility. Tax outcomes depend on each investor’s situation; consult a tax adviser.'
+    ],
+    cta: { label: 'Register for investor information', href: 'https://guardiannetlease.com/register' }
+  },
 
-  // Shown beneath every partner and raise box. Counsel must approve this text.
-  disclaimer: '[Counsel-approved disclaimer. Describes the nature of the gathering, states that nothing on this page is an offer of securities, and names any restrictions on who may attend.]',
+  // Strategy boxes, in the sponsor's own structure, reworded.
+  strategy: [
+    { t: 'Tenants carry the property costs', p: 'Under a net lease, tenants typically cover property taxes, insurance and maintenance. That protects net operating income and leaves more cash available to distribute.' },
+    { t: 'Long leases with credit tenants', p: 'Leases of ten years or more with national and regional tenants make rent more predictable and reduce the risk of a vacant property.' },
+    { t: 'Quarterly distributions', p: 'The strategy is built around quarterly distributions supported by tenant rent. Distributions are targets, not guarantees.' },
+    { t: 'A portfolio at exit', p: 'The sponsor’s plan is to assemble about 80 net lease properties into one portfolio, which it expects to attract stronger buyer demand at sale.' }
+  ],
+
+  // Investor economics, reworded from the sponsor's benefits.
+  benefits: [
+    { t: 'Investor-first economics', p: 'The sponsor describes 100% of net operating income going to investors during the hold period, with a 10% promote paid only at sale. Terms are set out in the offering documents.' },
+    { t: 'Tenant credit', p: 'Target tenants are national and regional credit names on long leases, with rent escalations where the lease provides for them.' },
+    { t: 'Depreciation', p: 'The sponsor estimates 30–40% accelerated depreciation in years one and two through direct ownership. Actual results depend on each investor’s situation.' }
+  ],
+
+  // Examples from the portfolio, as the sponsor describes them. No prices.
+  acquisitions: [
+    { t: 'Plymouth, Wisconsin', p: 'Single-tenant auto parts store, built 2023' },
+    { t: 'Lexington, North Carolina', p: 'Single-tenant general merchandise store, built 2024' },
+    { t: 'Cedartown, Georgia', p: 'Single-tenant general merchandise store, built 2024' }
+  ],
+
+  // Team and track record, as the sponsor states them.
+  team: {
+    photo: 'images/michael-kron.webp',
+    name: 'Michael Kron',
+    bio: 'Michael Kron is a licensed attorney and real estate broker. He spent six years at a law firm before running a large real estate portfolio for a family office for more than thirty years. He combines legal knowledge with real estate operations.',
+    points: [
+      'Licensed attorney and real estate broker',
+      'Six years in practice before moving into real estate',
+      'More than thirty years running a family office real estate portfolio'
+    ]
+  },
+  trust: [
+    { to: 3, prefix: '$', suffix: 'B+', label: 'in commercial real estate transactions executed by the team' },
+    { to: 14000, suffix: '+', label: 'multifamily units in the founder’s family office portfolio' },
+    { to: 70, suffix: '+', label: 'years of combined commercial real estate experience' },
+    { to: 30, suffix: '+', label: 'years of combined net lease experience' }
+  ],
+
+  // Shown beneath every partner and raise box. DRAFT: counsel must write and approve this text.
+  disclaimer: 'DRAFT, for counsel to approve before publication. This page does not constitute an offer to sell or a solicitation of an offer to buy any security. Any offering is made only through the fund’s offering documents, to persons who meet the eligibility requirements stated in them. Projections, past results and the views of any speaker are not guarantees of future performance.',
 
   // Photo gallery. Empty src shows a placeholder tile.
   photos: [
-    { src: '', caption: '[Caption]' },
-    { src: '', caption: '[Caption]' },
-    { src: '', caption: '[Caption]' },
-    { src: '', caption: '[Caption]' },
-    { src: '', caption: '[Caption]' },
-    { src: '', caption: '[Caption]' }
+    { src: 'images/palm-beach.webp', caption: 'Palm Beach' }
+  ],
+
+  // Podcast embeds. Titles and channels as published on YouTube.
+  videos: [
+    { id: 'B_nc2E3BOQ0', title: 'The Secret to Scaling a Billion-Dollar Real Estate Portfolio', by: 'Seek Your Summit · Jenn Drummond' },
+    { id: 'hnuRHaGx67c', title: 'Operating a Family Office Specializing in Apartment Units', by: 'Orange County Power Players · with Mike Kron' }
   ]
 };
 </script>
 
 <header class="hero">
   <div class="hero-bg" id="hero-bg"></div>
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="presented">
       <span>Presented by</span>
-      <strong id="presented">[Presenting firm]</strong>
+      <img id="presented-logo" alt="Guardian Net Lease Fund" hidden>
+      <strong id="presented" hidden>Guardian Net Lease Fund</strong>
     </div>
     <p class="label kicker" id="eyebrow">A private gathering</p>
-    <h1 id="title" aria-label="[Event title]"></h1>
-    <p class="subtitle" id="subtitle">[One line under the title]</p>
+    <h1 id="title" aria-label="A Family Office Evening"></h1>
+    <p class="subtitle" id="subtitle">Principals in Palm Beach · Guardian Net Lease Fund</p>
     <div class="divider" aria-hidden="true"></div>
-    <p class="rot">Designed for <span id="rot">family offices</span>, hosted by <span id="host">[Host firm]</span></p>
+    <p class="rot">Designed for <span id="rot">family offices</span>, hosted by <span id="host">Guardian Net Lease Fund</span></p>
     <div class="meta">
-      <span id="m-date">[Thursday, Month Day, Year]</span>
-      <span id="m-time">[6:00 – 9:00 PM]</span>
-      <span id="m-venue">[Venue, City]</span>
+      <span id="m-date">Tuesday, January 12, 2027</span>
+      <span id="m-time">6:00 PM</span>
+      <span id="m-venue">Palm Beach</span>
     </div>
     <div class="actions">
       <a class="btn solid" href="#reserve">Reserve your seat</a>
@@ -408,8 +495,10 @@ const EVENT = {
       <div class="box reveal">
         <p class="label">Capital raise</p>
         <h3 id="raise-title">[Raise name]</h3>
-        <p id="raise-summary">[Approved summary]</p>
+        <p id="raise-summary">[Summary]</p>
+        <div class="snap" id="raise-snap"></div>
         <ul class="ticks" id="raise-terms"></ul>
+        <a class="btn solid cta" id="raise-cta" href="#" target="_blank" rel="noopener">Register for investor information</a>
       </div>
     </div>
     <div class="comply reveal" role="note">
@@ -419,11 +508,60 @@ const EVENT = {
   </div>
 </section>
 
+<section id="strategy">
+  <div class="wrap">
+    <div class="head">
+      <p class="label reveal">Why net lease</p>
+      <h2 class="reveal">Built on <em>long leases</em></h2>
+      <p class="lede reveal">The sponsor’s case for the asset class, in four points.</p>
+    </div>
+    <div class="grid2" id="strategy-grid"></div>
+
+    <div class="head" style="margin-top:110px">
+      <p class="label reveal">The economics</p>
+      <h2 class="reveal">What the <em>structure</em> does</h2>
+    </div>
+    <div class="grid3" id="benefit-grid"></div>
+
+    <div class="box reveal" style="margin-top:28px">
+      <p class="label">Examples from the portfolio</p>
+      <ul class="ticks" id="acq-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap team">
+    <div class="portrait reveal"><img id="team-photo" alt="Michael Kron" loading="lazy"></div>
+    <div class="reveal">
+      <p class="label">Leadership</p>
+      <h2>Dual legal and <em>real estate</em> expertise</h2>
+      <p class="lede" id="team-bio">[Bio]</p>
+      <ul class="ticks" id="team-points"></ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats trust reveal" id="trust-grid"></div>
+    <p class="note-line" style="text-align:center">Track record as stated by the sponsor. Past performance does not guarantee future results.</p>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="wrap">
+    <div class="head">
+      <p class="label reveal">In their words</p>
+      <h2 class="reveal">Hear it <em>directly</em></h2>
+      <p class="lede reveal">Conversations recorded by the podcasts that hosted them.</p>
+    </div>
+    <div class="grid2" id="video-grid"></div>
+  </div>
+</section>
+
 <section id="gallery">
   <div class="wrap">
     <div class="head">
-      <p class="label reveal">The evening</p>
-      <h2 class="reveal">Moments <em>from the room</em></h2>
+      <p class="label reveal">The place</p>
+      <h2 class="reveal"><em>Palm Beach</em></h2>
     </div>
     <div class="gallery" id="gallery-grid"></div>
   </div>
@@ -436,7 +574,7 @@ const EVENT = {
     <p class="lede reveal">Slide the seal across to confirm your interest. Then choose your time on the registration page.</p>
     <div class="slide-wrap reveal" id="slide-wrap">
       <div class="track"><div class="track-fill"></div></div>
-      <div class="seal" aria-hidden="true">P</div>
+      <div class="seal" aria-hidden="true">G</div>
       <input class="slide" id="slide" type="range" min="0" max="100" value="0" aria-label="Slide to reserve your seat">
     </div>
     <p class="slide-label label reveal">Slide to reserve</p>
@@ -447,23 +585,9 @@ const EVENT = {
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="head">
-      <p class="label reveal">Arrival</p>
-      <h2 class="reveal">Three <em>moments</em>, one room</h2>
-    </div>
-    <div class="grid3">
-      <article class="box reveal" style="--d:0ms"><div class="roman">i.</div><h3>Arrival</h3><p>A private entrance, a quiet elevator and the room already waiting. [Arrival detail for this venue.]</p></article>
-      <article class="box reveal" style="--d:120ms"><div class="roman">ii.</div><h3>The room</h3><p>A curated room of principals. One firm presents, and the time afterwards belongs to the conversations that matter.</p></article>
-      <article class="box reveal" style="--d:240ms"><div class="roman">iii.</div><h3>After</h3><p>A contact list of everyone in the room, delivered afterwards for your follow-up.</p></article>
-    </div>
-  </div>
-</section>
-
 <footer>
   <div class="wrap">
-    <div class="name" id="f-host">[Host firm]</div>
+    <div class="name" id="f-host">Guardian Net Lease Fund</div>
     <p>Private gathering · by invitation</p>
   </div>
 </footer>
@@ -498,9 +622,11 @@ const EVENT = {
   document.documentElement.classList.add('js');
   const $ = (id) => document.getElementById(id);
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const card = (t, p, extra) => { const c = el('div', 'box reveal'); c.appendChild(el('h3', null, t)); c.appendChild(el('p', null, p)); if (extra) c.appendChild(extra); return c; };
 
   // ---- Fill the event from EVENT ----
-  $('presented').textContent = EVENT.presentedBy;
+  if (EVENT.presentedLogo) { const i = $('presented-logo'); i.src = EVENT.presentedLogo; i.hidden = false; }
+  else { $('presented').textContent = EVENT.presentedBy; $('presented').hidden = false; }
   $('eyebrow').textContent = EVENT.eyebrow;
   $('subtitle').textContent = EVENT.subtitle;
   $('host').textContent = EVENT.host;
@@ -534,14 +660,15 @@ const EVENT = {
   // Partner cards and pop-up
   const pdlg = $('partner-dlg');
   EVENT.partners.forEach((p) => {
-    const card = el('button', 'box partner reveal');
-    card.type = 'button';
-    card.appendChild(el('p', 'label role', p.role));
-    card.appendChild(el('h3', null, p.name));
-    card.appendChild(el('p', null, p.tagline));
-    card.appendChild(el('span', 'more', 'View highlights'));
-    card.addEventListener('click', () => openPartner(p));
-    $('partner-grid').appendChild(card);
+    const c = el('button', 'box partner reveal');
+    c.type = 'button';
+    if (p.logo) { const w = el('div', 'logo-slot'); const im = el('img'); im.src = p.logo; im.alt = p.name; w.appendChild(im); c.appendChild(w); }
+    c.appendChild(el('p', 'label role', p.role));
+    c.appendChild(el('h3', null, p.name));
+    c.appendChild(el('p', null, p.tagline));
+    c.appendChild(el('span', 'more', 'View highlights'));
+    c.addEventListener('click', () => openPartner(p));
+    $('partner-grid').appendChild(c);
   });
   function openPartner(p) {
     $('pd-role').textContent = p.role;
@@ -556,17 +683,68 @@ const EVENT = {
 
   // Capital raise box, only when approved copy is present
   if (EVENT.raise) {
+    const R = EVENT.raise;
     $('raise').hidden = false;
-    $('raise-title').textContent = EVENT.raise.title;
-    $('raise-summary').textContent = EVENT.raise.summary;
+    $('raise-title').textContent = R.title;
+    $('raise-summary').textContent = R.summary;
+    const snap = $('raise-snap');
+    R.snapshot.forEach((s) => {
+      const c = el('div', 'cell');
+      c.appendChild(el('span', 'k', s.k));
+      c.appendChild(el('span', 'v', s.v));
+      c.appendChild(el('span', 'n', s.n));
+      snap.appendChild(c);
+    });
     const ul = $('raise-terms');
-    EVENT.raise.terms.forEach((x) => ul.appendChild(el('li', null, x)));
+    R.terms.forEach((x) => ul.appendChild(el('li', null, x)));
+    const cta = $('raise-cta');
+    cta.textContent = R.cta.label;
+    cta.href = R.cta.href;
   }
+
+  // Strategy and benefits
+  EVENT.strategy.forEach((s) => $('strategy-grid').appendChild(card(s.t, s.p)));
+  EVENT.benefits.forEach((s) => $('benefit-grid').appendChild(card(s.t, s.p)));
+  EVENT.acquisitions.forEach((a) => $('acq-list').appendChild(el('li', null, a.t + ' · ' + a.p)));
+
+  // Team and track record
+  $('team-photo').src = EVENT.team.photo;
+  $('team-photo').alt = EVENT.team.name;
+  $('team-bio').textContent = EVENT.team.bio;
+  EVENT.team.points.forEach((p) => $('team-points').appendChild(el('li', null, p)));
+  EVENT.trust.forEach((s) => {
+    const stat = el('div', 'stat');
+    const num = el('span', 'num gold');
+    const c = el('span', 'count', '0');
+    c.dataset.to = s.to;
+    c.dataset.prefix = s.prefix || '';
+    c.dataset.suffix = s.suffix || '';
+    num.appendChild(c);
+    stat.appendChild(num);
+    stat.appendChild(el('p', null, s.label));
+    $('trust-grid').appendChild(stat);
+  });
+
+  // Podcast embeds, loaded from the privacy-enhanced YouTube domain
+  EVENT.videos.forEach((v) => {
+    const c = el('div', 'box video reveal');
+    const frame = el('div', 'frame-y');
+    const f = el('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + v.id;
+    f.title = v.title;
+    f.loading = 'lazy';
+    f.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.setAttribute('allowfullscreen', '');
+    frame.appendChild(f);
+    c.appendChild(frame);
+    c.appendChild(el('h3', null, v.title));
+    c.appendChild(el('p', 'by', v.by));
+    $('video-grid').appendChild(c);
+  });
 
   // Gallery and lightbox
   const lb = $('lightbox');
   let idx = 0;
-  const shown = EVENT.photos.map((p, i) => i);
   function renderLb() {
     const p = EVENT.photos[idx];
     const stage = $('lb-stage'); stage.innerHTML = '';
@@ -607,11 +785,16 @@ const EVENT = {
   });
 
   // Count-ups and reveals
+  const fmt = (v, n) => (n.dataset.prefix || '') + v.toLocaleString('en-US') + (n.dataset.suffix || '');
   const run = (n) => {
     const to = +n.dataset.to;
-    if (reduce || to === 0) { n.textContent = to; return; }
-    const start = performance.now(), dur = 1400;
-    const f = (now) => { const p = Math.min(1, (now - start) / dur); n.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); };
+    if (reduce || to === 0) { n.textContent = fmt(to, n); return; }
+    const start = performance.now(), dur = 1600;
+    const f = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      n.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3))), n);
+      if (p < 1) requestAnimationFrame(f);
+    };
     requestAnimationFrame(f);
   };
   const io = new IntersectionObserver((entries) => {
@@ -630,8 +813,7 @@ const EVENT = {
   const update = () => {
     const v = +slide.value;
     wrap.style.setProperty('--p', v);
-    const done = v >= 100;
-    out.classList.toggle('open', done);
+    out.classList.toggle('open', v >= 100);
   };
   slide.addEventListener('input', update);
   update();
