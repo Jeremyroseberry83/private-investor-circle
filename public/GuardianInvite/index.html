@@ -856,11 +856,27 @@ const EVENT = {
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
-      if (e.target.classList.contains('count')) run(e.target); else e.target.classList.add('in');
+      if (e.target.classList.contains('count')) run(e.target);
+      else {
+        e.target.classList.add('in');
+        // once the fade ends, drop the stagger so hover responds at once
+        e.target.addEventListener('transitionend', () => e.target.style.removeProperty('--d'), { once: true });
+      }
       io.unobserve(e.target);
     });
   }, { threshold: 0.15 });
   document.querySelectorAll('.count').forEach((c) => io.observe(c));
+  // Stagger the boxes in each group so they fade in one after another as you scroll
+  const groups = new Map();
+  document.querySelectorAll('.reveal').forEach((r) => {
+    const p = r.parentElement;
+    if (!groups.has(p)) groups.set(p, []);
+    groups.get(p).push(r);
+  });
+  groups.forEach((list) => {
+    if (list.length < 2) return;
+    list.forEach((r, i) => r.style.setProperty('--d', Math.min(i * 150, 750) + 'ms'));
+  });
   document.querySelectorAll('.reveal').forEach((r) => io.observe(r));
   if (reduce) document.querySelectorAll('.reveal').forEach((r) => r.classList.add('in'));
 
