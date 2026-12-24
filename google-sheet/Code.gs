@@ -2,6 +2,8 @@
 // Paste this into Extensions → Apps Script on the sheet, then deploy as a Web app.
 
 const SHEET_NAME = 'Reservations';
+// Email address that receives an alert for each new registration. Leave empty for no emails.
+const NOTIFY_EMAIL = '';
 const HEADERS = ['Received', 'Name', 'Email', 'Cell', 'Gathering', 'Guests', 'Notes', 'Invitations opt-in'];
 const GATHERINGS = {
   bh: 'Beverly Hills · Feb 10, 2027',
@@ -36,10 +38,30 @@ function doPost(e) {
       safe(p.notes),
       p.updates === 'yes' ? 'Yes' : 'No'
     ]);
+    // The row is already saved, so an email problem must not fail the submission.
+    try { notify(p); } catch (err) { /* ignored */ }
     return json({ ok: true });
   } catch (err) {
     return json({ ok: false, error: String(err) });
   }
+}
+
+function notify(p) {
+  if (!NOTIFY_EMAIL) return;
+  const gathering = GATHERINGS[p.stop] || p.stop || '';
+  const subject = 'New reservation: ' + (p.name || 'Unnamed') + ' · ' + gathering;
+  const body = [
+    'Name: ' + (p.name || ''),
+    'Email: ' + (p.email || ''),
+    'Cell: ' + (p.phone || ''),
+    'Gathering: ' + gathering,
+    'Guests: ' + (p.guests || ''),
+    'Notes: ' + (p.notes || '-'),
+    'Invitations opt-in: ' + (p.updates === 'yes' ? 'Yes' : 'No'),
+    '',
+    'Full list: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+  ].join('\n');
+  MailApp.sendEmail(NOTIFY_EMAIL, subject, body);
 }
 
 // Opening the Web app URL in a browser should show ok:true, which confirms it is live.
