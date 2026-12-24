@@ -199,6 +199,8 @@ em{font-style:italic}
 .shot{position:relative;margin:0;height:var(--shot-h);flex:0 0 auto;overflow:hidden;background:#FFFFFF}
 /* one shared grade so photos from different sources sit together */
 .shot img{display:block;height:100%;width:auto;max-width:none;filter:contrast(1.05) saturate(.8) sepia(.12) brightness(1.02)}
+.shot:hover img{filter:contrast(1.05) saturate(.9) sepia(.06) brightness(1.06)}
+.shot,.shot img{cursor:pointer}
 .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,17,0) 55%,rgba(13,14,17,.18));pointer-events:none}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (max-width:760px){
@@ -290,7 +292,7 @@ footer .legal p+p{margin-top:12px}
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="site-header" id="siteHeader">
-  <a class="brand" href="#top" aria-label="Back to top"><img src="images/logo.png" alt="Gulfstream" height="38"></a>
+  <a class="brand" href="https://www.gulfstream.com/" target="_blank" rel="noopener" aria-label="Gulfstream website"><img src="images/logo.png" alt="Gulfstream" height="38"></a>
   <nav class="nav" aria-label="Page">
     <a href="#gathering">The gathering</a>
     <a href="#experiences">The experience</a>
@@ -365,12 +367,12 @@ footer .legal p+p{margin-top:12px}
   <div class="marquee" role="region" aria-label="Gulfstream aircraft photos">
     <div class="marquee-track">
       <div class="marquee-set">
-        <figure class="shot"><img src="images/aircraft-6.jpg" alt="Walnut-panelled cabin with a peony arrangement"></figure>
-        <figure class="shot"><img src="images/aircraft-2.jpg" alt="Cabin with wood trim and cream seating"></figure>
-        <figure class="shot"><img src="images/aircraft-3.jpg" alt="Cabin with walnut panelling and a wide sofa"></figure>
-        <figure class="shot"><img src="images/leather-seat.jpg" alt="Tan quilted leather seat beside a cabin window"></figure>
-        <figure class="shot"><img src="images/aircraft-4.jpg" alt="Cabin with tan leather seats"></figure>
-        <figure class="shot"><img src="images/aircraft-5.jpg" alt="Aircraft exterior at dusk with airstair down"></figure>
+        <a class="shot" href="https://www.gulfstream.com/" target="_blank" rel="noopener" aria-label="Gulfstream: opens gulfstream.com"><img src="images/aircraft-6.jpg" alt="Walnut-panelled cabin with a peony arrangement"></a>
+        <a class="shot" href="https://www.gulfstream.com/" target="_blank" rel="noopener" aria-label="Gulfstream: opens gulfstream.com"><img src="images/aircraft-2.jpg" alt="Cabin with wood trim and cream seating"></a>
+        <a class="shot" href="https://www.gulfstream.com/" target="_blank" rel="noopener" aria-label="Gulfstream: opens gulfstream.com"><img src="images/aircraft-3.jpg" alt="Cabin with walnut panelling and a wide sofa"></a>
+        <a class="shot" href="https://www.gulfstream.com/" target="_blank" rel="noopener" aria-label="Gulfstream: opens gulfstream.com"><img src="images/leather-seat.jpg" alt="Tan quilted leather seat beside a cabin window"></a>
+        <a class="shot" href="https://www.gulfstream.com/" target="_blank" rel="noopener" aria-label="Gulfstream: opens gulfstream.com"><img src="images/aircraft-4.jpg" alt="Cabin with tan leather seats"></a>
+        <a class="shot" href="https://www.gulfstream.com/" target="_blank" rel="noopener" aria-label="Gulfstream: opens gulfstream.com"><img src="images/aircraft-5.jpg" alt="Aircraft exterior at dusk with airstair down"></a>
       </div>
     </div>
   </div>
