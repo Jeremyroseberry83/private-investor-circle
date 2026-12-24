@@ -3,7 +3,7 @@
 
 const SHEET_NAME = 'Reservations';
 // Email address that receives an alert for each new registration. Leave empty for no emails.
-const NOTIFY_EMAIL = '';
+const NOTIFY_EMAIL = 'Jeremy@roseberrycapital.net,gigi@vestible.co';
 const HEADERS = ['Received', 'Name', 'Email', 'Cell', 'Gathering', 'Guests', 'Notes', 'Invitations opt-in'];
 const GATHERINGS = {
   bh: 'Beverly Hills · Feb 10, 2027',
