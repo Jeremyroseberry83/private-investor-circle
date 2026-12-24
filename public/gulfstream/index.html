@@ -455,9 +455,6 @@ footer .legal p+p{margin-top:12px}
       <label>Gathering
         <select name="stop" id="fStop">
           <option value="bh">Beverly Hills · Feb 10, 2027</option>
-          <option value="sf">San Francisco · Date TBA</option>
-          <option value="sd">San Diego · Date TBA</option>
-          <option value="mon">Monterey · Date TBA</option>
         </select>
       </label>
       <label>Guests attending
@@ -529,6 +526,8 @@ const heroContent = $('heroContent');
 const stopButtons = [...document.querySelectorAll('.stop-chip')];
 const ind = $('stopInd');
 const fStop = $('fStop');
+// Only gatherings that exist in the dropdown can be selected; others leave it on Beverly Hills.
+function setStop(k){ if (fStop.querySelector(`option[value="${k}"]`)) fStop.value = k; }
 let current = 'bh';
 let swapTimer = null;
 
@@ -573,7 +572,7 @@ function paintHero(key){
     heroVideo.pause();
     heroImg.src = s.img;
   }
-  fStop.value = key;
+  setStop(key);
   stopButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stop === key)));
   moveIndicator(stopButtons.find(b => b.dataset.stop === key));
 }
@@ -766,7 +765,7 @@ if (matchMedia('(pointer:fine)').matches && !reduceMotion) {
 // ---------- Request buttons: preselect the gathering and go to the form ----------
 document.querySelectorAll('[data-req]').forEach(b => b.addEventListener('click', () => {
   const key = b.dataset.req;
-  fStop.value = key;
+  setStop(key);
   setTimeout(() => $('regForm').querySelector('input[name="name"]').focus({ preventScroll: true }), 700);
 }));
 
@@ -794,7 +793,7 @@ $('regForm').addEventListener('submit', async e => {
     const res = await fetch(FORM_ENDPOINT, { method:'POST', headers:{ 'Accept':'application/json' }, body:new FormData(form) });
     if (!res.ok) throw new Error(res.status);
     form.reset();
-    fStop.value = current;
+    setStop(current);
     status.textContent = 'Thank you. We will confirm your seat by email and text message.';
   } catch (err) {
     status.textContent = 'Something went wrong. Please try again.';
