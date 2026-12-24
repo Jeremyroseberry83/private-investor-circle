@@ -492,7 +492,7 @@ footer .legal p+p{margin-top:12px}
 
 <script>
 // Set to the form endpoint before going live. While empty, the form does not send.
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyqoCUnGbn_7ITrrw4EUuPj4tDPaKi8Eg1SJ77BUgd243ocuPomGs-IV2JRM4_zdBwAbg/exec';
 
 const STOPS = {
   bh: {
@@ -791,7 +791,8 @@ $('regForm').addEventListener('submit', async e => {
   status.textContent = 'Sending…';
   try {
     const res = await fetch(FORM_ENDPOINT, { method:'POST', headers:{ 'Accept':'application/json' }, body:new URLSearchParams(new FormData(form)) });
-    if (!res.ok) throw new Error(res.status);
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok) throw new Error(res.status);
     form.reset();
     setStop(current);
     status.textContent = 'Thank you. We will confirm your seat by email and text message.';
