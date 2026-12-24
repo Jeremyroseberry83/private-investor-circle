@@ -1,6 +1,7 @@
 // Reservations → Google Sheet
 // Paste this into Extensions → Apps Script on the sheet, then deploy as a Web app.
 
+const SHEET_ID = '1KUgsavle2x3yo2MRz-Ga6iNH8hC8ZH_AJiUFTjWbYtM'; // Gulfstream Beverly Hills reservations
 const SHEET_NAME = 'Reservations';
 // Email address that receives an alert for each new registration. Leave empty for no emails.
 const NOTIFY_EMAIL = 'Jeremy@roseberrycapital.net,gigi@vestible.co';
@@ -21,7 +22,7 @@ function safe(value) {
 function doPost(e) {
   try {
     const p = (e && e.parameter) || {};
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(SHEET_ID);
     let sheet = ss.getSheetByName(SHEET_NAME);
     if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
     if (sheet.getLastRow() === 0) {
@@ -59,7 +60,7 @@ function notify(p) {
     'Notes: ' + (p.notes || '-'),
     'Invitations opt-in: ' + (p.updates === 'yes' ? 'Yes' : 'No'),
     '',
-    'Full list: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl()
+    'Full list: ' + SpreadsheetApp.openById(SHEET_ID).getUrl()
   ].join('\n');
   MailApp.sendEmail(NOTIFY_EMAIL, subject, body);
 }
