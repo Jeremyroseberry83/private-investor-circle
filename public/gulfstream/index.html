@@ -233,6 +233,8 @@ form.reg input,form.reg select,form.reg textarea{border:0;border-bottom:1px soli
 form.reg select option{background:var(--navy);color:var(--cloud)}
 form.reg input:focus,form.reg select:focus,form.reg textarea:focus{outline:none;border-bottom-color:var(--cloud)}
 form.reg textarea{resize:vertical;min-height:72px}
+form.reg .consent{grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:14px;font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--mist);line-height:1.6}
+form.reg .consent input{width:18px;height:18px;flex:0 0 auto;margin:3px 0 0;padding:0;border:1px solid rgba(233,238,245,.5);border-radius:0;background:transparent;accent-color:var(--cloud)}
 form.reg .submit{grid-column:1/-1;display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:6px}
 form.reg .status{font-size:14px;color:var(--mist)}
 form.reg .status.err{color:#F3C9B5}
@@ -447,6 +449,9 @@ footer .legal p+p{margin-top:12px}
       <label>Email
         <input type="email" name="email" autocomplete="email" required>
       </label>
+      <label>Cell
+        <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required>
+      </label>
       <label>Gathering
         <select name="stop" id="fStop">
           <option value="bh">Beverly Hills · Feb 10, 2027</option>
@@ -460,8 +465,12 @@ footer .legal p+p{margin-top:12px}
           <option>1</option><option>2</option><option>3</option><option>4</option>
         </select>
       </label>
-      <label class="full">Notes (optional)
+      <label>Notes (optional)
         <textarea name="notes" rows="3"></textarea>
+      </label>
+      <label class="consent">
+        <input type="checkbox" name="updates" value="yes">
+        <span>Yes, send me invitations to future gatherings by email and text message. Leave this unchecked and you will still receive your reservation confirmation. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time.</span>
       </label>
       <div class="submit">
         <button class="btn btn-solid magnetic" type="submit">Reserve <span class="arrow">→</span></button>
@@ -769,8 +778,9 @@ $('regForm').addEventListener('submit', async e => {
   status.classList.remove('err');
   const name = form.name.value.trim();
   const email = form.email.value.trim();
-  if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
-    status.textContent = 'Please add your name and a valid email.';
+  const cell = form.phone.value.replace(/\D/g, '');
+  if (!name || !/^\S+@\S+\.\S+$/.test(email) || cell.length < 10) {
+    status.textContent = 'Please add your name, a valid email and a cell number.';
     status.classList.add('err');
     return;
   }
@@ -785,7 +795,7 @@ $('regForm').addEventListener('submit', async e => {
     if (!res.ok) throw new Error(res.status);
     form.reset();
     fStop.value = current;
-    status.textContent = 'Thank you. We will confirm your seat by email.';
+    status.textContent = 'Thank you. We will confirm your seat by email and text message.';
   } catch (err) {
     status.textContent = 'Something went wrong. Please try again.';
     status.classList.add('err');
