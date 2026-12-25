@@ -98,9 +98,9 @@ em{font-style:italic}
 /* gradient fill, about 20% white on average */
 .hero-big .hb-a,.hero-big .hb-b{color:transparent;-webkit-background-clip:text;background-clip:text}
 .hero-big .hb-a{background-image:linear-gradient(90deg,rgba(255,255,255,.32),rgba(255,255,255,.12));animation:hbFade .9s var(--ease) .3s both}
-.hero-big .hb-b{display:inline-block;position:relative;background-image:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,.3));-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--rv) - 25%),transparent var(--rv));mask-image:linear-gradient(90deg,#000 calc(var(--rv) - 25%),transparent var(--rv));--rv:-25%;animation:hbSweep 2.6s cubic-bezier(.3,.6,.2,1) 1s both}
+.hero-big .hb-b{display:inline-block;position:relative;background-image:linear-gradient(90deg,rgba(255,255,255,.32),rgba(255,255,255,.12));-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--rv) - 25%),transparent var(--rv));mask-image:linear-gradient(90deg,#000 calc(var(--rv) - 25%),transparent var(--rv));--rv:-25%;animation:hbSweep 2.6s cubic-bezier(.3,.6,.2,1) 1s both}
 /* soft sunbeam flare behind ORDINARY */
-.hero-big .hb-b::after{content:"";position:absolute;left:-15%;right:-15%;top:10%;bottom:-.4em;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 100% at 50% 0%,rgba(233,238,245,.2),rgba(233,238,245,.06) 50%,transparent 80%);opacity:0;animation:hbGlow 2.6s var(--ease) 1.8s both}
+.hero-big .hb-b::after{content:"";position:absolute;left:-15%;right:-15%;top:10%;bottom:-.4em;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 60% at 50% 30%,rgba(233,238,245,.2),rgba(233,238,245,.06) 50%,transparent 100%);opacity:0;animation:hbGlow 2.6s var(--ease) 1.8s both}
 @property --rv{syntax:'<percentage>';inherits:false;initial-value:0%}
 @keyframes hbFade{from{opacity:0}to{opacity:1}}
 @keyframes hbSweep{from{--rv:-25%}to{--rv:125%}}
