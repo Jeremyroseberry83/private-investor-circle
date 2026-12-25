@@ -90,6 +90,12 @@ em{font-style:italic}
 .loaded .hero .kicker,.loaded .hero-sub,.loaded .hero-lede,.loaded .hero-actions{opacity:1;transform:none}
 .loaded .hero-title .line > span{transform:none}
 .hero-meta{margin-top:0}
+/* hero backdrop: ABOVE THE ORDINARY, near-invisible block letters across the full width */
+.hero-big{position:absolute;left:0;right:0;top:clamp(120px,17vh,190px);z-index:0;pointer-events:none;user-select:none;opacity:0;transition:opacity 1.8s var(--ease) .3s}
+.loaded .hero-big{opacity:1}
+.hero-big svg{display:block;width:100%;height:auto;overflow:visible}
+.hero-big text{fill:rgba(255,255,255,.1);font-family:var(--sans);font-weight:500}
+.hero-big .hb-mob{display:none}
 
 /* stops (chips) */
 .stops{position:absolute;left:0;right:0;bottom:34px;z-index:3;display:flex;justify-content:center;padding:0 24px}
@@ -265,6 +271,9 @@ footer .legal p+p{margin-top:12px}
   .site-header.scrolled{padding:12px 22px}
   .nav a:not(.nav-cta){display:none}
   .hero-content{padding:0 22px 150px}
+  .hero-big{top:74px}
+  .hero-big .hb-desk{display:none}
+  .hero-big .hb-mob{display:block}
   .hero-title{font-size:clamp(60px,21vw,110px)}
   .hero-sub{font-size:12.5px;letter-spacing:.14em}
   .hero-sub .dot{display:none}
@@ -309,6 +318,11 @@ footer .legal p+p{margin-top:12px}
     <img class="hero-img" id="heroImg" src="images/hero-jet.jpg" alt="">
   </div>
   <div class="hero-veil"></div>
+
+  <div class="hero-big" role="img" aria-label="Above the ordinary">
+    <svg class="hb-desk" viewBox="0 0 1000 90" aria-hidden="true" focusable="false"><text x="0" y="80" font-size="87" textLength="1000" lengthAdjust="spacingAndGlyphs">ABOVE THE ORDINARY</text></svg>
+    <svg class="hb-mob" viewBox="0 0 1000 290" aria-hidden="true" focusable="false"><text x="0" y="120" font-size="170" textLength="1000" lengthAdjust="spacingAndGlyphs">ABOVE THE</text><text x="0" y="288" font-size="170" textLength="1000" lengthAdjust="spacingAndGlyphs">ORDINARY</text></svg>
+  </div>
 
   <div class="hero-content" id="heroContent">
     <p class="kicker" style="--d:.2s">Your private invitation</p>
