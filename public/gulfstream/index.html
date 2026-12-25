@@ -43,6 +43,8 @@ em{font-style:italic}
 /* header */
 .site-header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 40px;color:var(--cloud);transition:background .5s var(--ease),padding .5s var(--ease),color .5s,box-shadow .5s}
 .site-header.scrolled{background:rgba(7,16,28,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:14px 40px;box-shadow:0 1px 0 var(--line-dark)}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
+.brand .wordmark{height:28px;width:auto;display:block}
 .brand img{height:38px;width:auto;filter:brightness(0) invert(.95);transition:opacity .4s}
 .brand:hover img{opacity:.7}
 .nav{display:flex;gap:34px;align-items:center}
@@ -294,7 +296,7 @@ footer .legal p+p{margin-top:12px}
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="site-header" id="siteHeader">
-  <a class="brand" href="https://www.gulfstream.com/" target="_blank" rel="noopener" aria-label="Gulfstream website"><img src="images/logo.png" alt="Gulfstream" height="38"></a>
+  <a class="brand" href="https://www.gulfstream.com/" target="_blank" rel="noopener" aria-label="Gulfstream website"><img src="images/logo.png" alt="" height="38"><img class="wordmark" src="images/wordmark.png" alt="Gulfstream"></a>
   <nav class="nav" aria-label="Page">
     <a href="#gathering">The gathering</a>
     <a href="#experiences">The experience</a>
