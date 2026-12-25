@@ -106,13 +106,21 @@ em{font-style:italic}
 @keyframes hbSweep{from{--rv:-25%}to{--rv:125%}}
 @media (prefers-reduced-motion:reduce){.hero-big .hb-a,.hero-big .hb-b{animation:none;--rv:125%}.hero-big .hb-b::after{animation:none;opacity:1}}
 
-/* section divider: hairline, diamond medallion and a soft light flare */
-.sep{position:relative;height:190px;display:flex;align-items:center;justify-content:center;background:var(--paper);overflow:hidden}
-.sep::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(13,14,17,.32) 30%,rgba(13,14,17,.32) 70%,transparent)}
-.sep-glow{position:absolute;left:50%;top:50%;width:460px;height:150px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(185,198,216,.32),transparent 70%);pointer-events:none}
-.sep-sun{position:relative;width:12px;height:12px;background:var(--navy);transform:rotate(45deg)}
-.sep-sun::before{content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);border:1px solid rgba(13,14,17,.3)}
-@media (max-width:760px){.sep{height:150px}}
+/* section seams: a hairline and diamond medallion sitting on each section boundary.
+   The diamond is split at the seam: upper half matches the section above, lower half the section below. */
+.seam{position:relative;height:0;z-index:5;--up:#0D0E11;--dn:#F4F1EA}
+.seam.ll{--up:#0D0E11;--dn:#0D0E11}
+.seam.dd{--up:#F4F1EA;--dn:#F4F1EA}
+.seam.dl{--up:#F4F1EA;--dn:#0D0E11}
+.seam-in{position:absolute;left:0;right:0;top:-60px;height:120px;pointer-events:none}
+.seam-line{position:absolute;left:0;right:0;top:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(91,100,116,.6) 22%,rgba(91,100,116,.6) 78%,transparent)}
+.seam-glow{position:absolute;left:50%;top:60px;width:460px;height:150px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(185,198,216,.3),transparent 70%)}
+.seam-mark{position:absolute;left:50%;top:60px;width:40px;height:40px;transform:translate(-50%,-50%);overflow:visible}
+.seam .ring-up{fill:none;stroke:var(--up);stroke-opacity:.45}
+.seam .ring-dn{fill:none;stroke:var(--dn);stroke-opacity:.45}
+.seam .core-up{fill:var(--up)}
+.seam .core-dn{fill:var(--dn)}
+@media (max-width:760px){.seam-in{top:-50px;height:100px}.seam-line{top:50px}.seam-glow,.seam-mark{top:50px}}
 
 /* stops (chips) */
 .stops{position:absolute;left:0;right:0;bottom:34px;z-index:3;display:flex;justify-content:center;padding:0 24px}
@@ -363,6 +371,8 @@ footer .legal p+p{margin-top:12px}
   </div>
 </section>
 
+<div class="seam dl" aria-hidden="true"><div class="seam-in"><span class="seam-line"></span><span class="seam-glow"></span><svg class="seam-mark" viewBox="0 0 40 40" focusable="false"><polyline class="ring-up" points="2,20 20,2 38,20"/><polyline class="ring-dn" points="2,20 38,20 20,38"/><polygon class="core-up" points="14,20 20,14 26,20"/><polygon class="core-dn" points="14,20 26,20 20,26"/></svg></div></div>
+
 <!-- Aircraft: heading, then a slow photo banner that loops across the page -->
 <section class="aircraft">
   <div class="wrap air-head">
@@ -386,8 +396,7 @@ footer .legal p+p{margin-top:12px}
   </div>
 </section>
 
-<!-- Divider between the aircraft and the gathering -->
-<div class="sep" aria-hidden="true"><span class="sep-glow"></span><span class="sep-sun"></span></div>
+<div class="seam ll" aria-hidden="true"><div class="seam-in"><span class="seam-line"></span><span class="seam-glow"></span><svg class="seam-mark" viewBox="0 0 40 40" focusable="false"><polyline class="ring-up" points="2,20 20,2 38,20"/><polyline class="ring-dn" points="2,20 38,20 20,38"/><polygon class="core-up" points="14,20 20,14 26,20"/><polygon class="core-dn" points="14,20 26,20 20,26"/></svg></div></div>
 
 <!-- Intro statement -->
 <section class="intro" id="gathering">
@@ -408,6 +417,8 @@ footer .legal p+p{margin-top:12px}
     </div>
   </div>
 </section>
+
+<div class="seam " aria-hidden="true"><div class="seam-in"><span class="seam-line"></span><span class="seam-glow"></span><svg class="seam-mark" viewBox="0 0 40 40" focusable="false"><polyline class="ring-up" points="2,20 20,2 38,20"/><polyline class="ring-dn" points="2,20 38,20 20,38"/><polygon class="core-up" points="14,20 20,14 26,20"/><polygon class="core-dn" points="14,20 26,20 20,26"/></svg></div></div>
 
 <!-- Experiences: guided chapters -->
 <section class="exp-sec" id="experiences">
@@ -444,6 +455,8 @@ footer .legal p+p{margin-top:12px}
   </div>
 </section>
 
+<div class="seam dd" aria-hidden="true"><div class="seam-in"><span class="seam-line"></span><span class="seam-glow"></span><svg class="seam-mark" viewBox="0 0 40 40" focusable="false"><polyline class="ring-up" points="2,20 20,2 38,20"/><polyline class="ring-dn" points="2,20 38,20 20,38"/><polygon class="core-up" points="14,20 20,14 26,20"/><polygon class="core-dn" points="14,20 26,20 20,26"/></svg></div></div>
+
 <!-- Parallax showroom -->
 <section class="band" id="showroom">
   <img class="band-img" data-parallax="0.14" src="images/showroom-wide.jpg" alt="The Gulfstream showroom in Beverly Hills" loading="lazy">
@@ -453,6 +466,8 @@ footer .legal p+p{margin-top:12px}
     <p class="reveal" style="--d:.2s">Where the afternoon takes place. Arrival details are sent with your confirmation.</p>
   </div>
 </section>
+
+<div class="seam dd" aria-hidden="true"><div class="seam-in"><span class="seam-line"></span><span class="seam-glow"></span><svg class="seam-mark" viewBox="0 0 40 40" focusable="false"><polyline class="ring-up" points="2,20 20,2 38,20"/><polyline class="ring-dn" points="2,20 38,20 20,38"/><polygon class="core-up" points="14,20 20,14 26,20"/><polygon class="core-dn" points="14,20 26,20 20,26"/></svg></div></div>
 
 <!-- Reserve -->
 <section class="reserve" id="reserve">
@@ -490,6 +505,8 @@ footer .legal p+p{margin-top:12px}
     <iframe src="https://luma.com/embed/event/evt-RaBMHY19BTr6jR4/simple" title="Reserve your seat · Beverly Hills" allow="fullscreen; payment"></iframe>
   </div>
 </div>
+
+<div class="seam dd" aria-hidden="true"><div class="seam-in"><span class="seam-line"></span><span class="seam-glow"></span><svg class="seam-mark" viewBox="0 0 40 40" focusable="false"><polyline class="ring-up" points="2,20 20,2 38,20"/><polyline class="ring-dn" points="2,20 38,20 20,38"/><polygon class="core-up" points="14,20 20,14 26,20"/><polygon class="core-dn" points="14,20 26,20 20,26"/></svg></div></div>
 
 <footer>
   <div class="wrap">
