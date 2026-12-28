@@ -225,6 +225,7 @@ em{font-style:italic}
 .air-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:44px}
 .air-head h2{font-size:clamp(40px,4.2vw,60px);margin:16px 0 0}
 .air-head .btn{flex:0 0 auto}
+.air-sub{margin-top:16px;font-size:18px;color:var(--steel);max-width:460px}
 /* heading words fade in left to right as the section scrolls into view */
 .air-title .w{display:inline-block;opacity:0;transform:translateX(-.22em);transition:opacity .5s var(--ease) calc(var(--i) * .1s),transform .5s var(--ease) calc(var(--i) * .1s)}
 .air-title.in .w{opacity:1;transform:none}
@@ -388,6 +389,7 @@ footer .legal p+p{margin-top:12px}
     <div>
       <p class="kicker reveal">The aircraft</p>
       <h2 class="air-title" aria-label="See the aircraft in person"><span class="w" style="--i:0">See</span> <span class="w" style="--i:1">the</span> <span class="w" style="--i:2">aircraft</span> <span class="w" style="--i:3">in</span> <span class="w" style="--i:4">person</span></h2>
+      <p class="air-sub reveal" style="--d:.2s">See and design your own aircraft in the Gulfstream.</p>
     </div>
     <a class="btn btn-dark magnetic reveal" style="--d:.3s" href="#reserve">Reserve your seat <span class="arrow">→</span></a>
   </div>
