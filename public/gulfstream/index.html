@@ -198,7 +198,8 @@ em{font-style:italic}
 .exp-ctrl .hint{margin-left:auto;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
 .exp-sec:focus-within .exp-ctrl .hint{opacity:.7}
 @media (max-width:1020px){
-  .exp-body{grid-template-columns:1fr;gap:56px}
+  .exp-body{grid-template-columns:minmax(0,1fr);gap:56px}
+  .exp-copy{min-width:0}
   .exp-media{max-height:none;aspect-ratio:4/4.4;width:100%}
 }
 @media (max-width:760px){
