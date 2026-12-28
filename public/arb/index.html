@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>ABRB Consultants · Investor Introduction</title>
+<title>You're invited · ABRB Consultants</title>
 <meta name="description" content="ABRB Consultants and Blount Capital Management: ARB Fund 1 and private gatherings.">
-<meta property="og:title" content="ABRB Consultants · Investor Introduction">
+<meta property="og:title" content="You're invited · ABRB Consultants">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -45,11 +45,14 @@ img{display:block;max-width:100%}
 /* header */
 .site-header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 40px;transition:background .4s,padding .4s}
 .site-header.scrolled{background:rgba(14,42,33,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:12px 40px}
-.brand img{height:112px;width:auto;transition:height .4s var(--ease)}
-.site-header.scrolled .brand img{height:80px}
+.brand img{height:96px;width:auto;transition:height .4s var(--ease)}
+.site-header.scrolled .brand img{height:64px}
 .nav{display:flex;align-items:center}
 .nav a{font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;margin-left:34px;color:var(--mist);transition:color .3s}
 .nav a:hover{color:var(--cream)}
+.header-cta{margin-left:34px;padding:13px 24px;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;background:var(--cream);color:var(--forest);border:1px solid var(--cream);cursor:pointer;transition:background .35s,color .35s}
+.header-cta:hover{background:#fff}
+.header-cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--forest);isolation:isolate}
@@ -72,15 +75,6 @@ img{display:block;max-width:100%}
 /* reveal */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .reveal.in{opacity:1;transform:none}
-
-/* blount */
-.blount-logo{height:50px;width:auto;margin-bottom:56px}
-#blount h2{max-width:16ch}
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);margin-top:90px;border-top:1px solid var(--line)}
-.pillar{padding:44px 40px 0 0}
-.pillar+.pillar{padding-left:40px;border-left:1px solid var(--line)}
-.pillar h3{font-size:30px;margin:16px 0 18px}
-.pillar p{color:var(--mist);font-size:16px}
 
 /* offering */
 .offer-card{display:grid;grid-template-columns:1.1fr .9fr;margin-top:70px;background:var(--forest);color:var(--cream)}
@@ -115,6 +109,8 @@ img{display:block;max-width:100%}
 .luma-modal[hidden]{display:none}
 .luma-box{position:relative;width:min(760px,100%);height:min(680px,90vh);display:flex;flex-direction:column;background:var(--forest);border:1px solid var(--line);overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
 .luma-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.luma-actions{display:flex;align-items:center;gap:18px}
+.luma-actions a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--gold);letter-spacing:.2em}
 .luma-close{appearance:none;background:none;border:0;color:var(--cream);font-size:28px;line-height:1;cursor:pointer;padding:0 4px}
 .luma-box iframe{flex:1;width:100%;min-height:0;border:0;background:var(--forest)}
 .luma-empty{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;color:var(--mist);font-size:18px}
@@ -131,8 +127,8 @@ img{display:block;max-width:100%}
   .wrap{padding:0 22px}
   .site-header,.site-header.scrolled{padding:16px 22px}
   .nav a:not(.nav-cta){display:none}
-  .brand img{height:84px}
-  .site-header.scrolled .brand img{height:64px}
+  .brand img{height:46px}
+  .site-header.scrolled .brand img{height:36px}
   .hero-content{padding-top:140px;padding-bottom:110px}
   .section{padding:100px 0}
   .offer-main,.date-card{padding:40px 28px}
@@ -147,11 +143,9 @@ img{display:block;max-width:100%}
 <body>
 
 <header class="site-header" id="siteHeader">
-  <a class="brand" href="#top" aria-label="ABRB Consultants home"><img src="images/logo-abrb-white.png" alt="ABRB Consultants" height="112"></a>
+  <a class="brand" href="#top" aria-label="ABRB Consultants and Blount Capital Management home"><img src="images/logo-combo-white.png" alt="ABRB Consultants and Blount Capital Management" height="96"></a>
   <nav class="nav" aria-label="Page">
-    <a href="#blount">Blount Capital</a>
-    <a href="#offering">The offering</a>
-    <a class="nav-cta" href="#invitations">Invitations</a>
+    <button class="header-cta" type="button" data-luma="hero">Claim your seat</button>
   </nav>
 </header>
 
@@ -162,37 +156,12 @@ img{display:block;max-width:100%}
   </video>
   <div class="hero-veil"></div>
   <div class="wrap hero-content">
-    <p class="kicker reveal" style="--d:.2s">ABRB Consultants · Investor introduction</p>
-    <h1 class="reveal" style="--d:.35s">You built your business.</h1>
-    <p class="lede reveal" style="--d:.55s">We know how to position your success for investors.</p>
+    <p class="kicker reveal" style="--d:.2s">ABRB Consultants · Private investor gathering</p>
+    <h1 class="reveal" style="--d:.35s">You're invited.</h1>
+    <p class="lede reveal" style="--d:.55s">An invitation-only gathering for investors in ARB Fund 1, hosted by ABRB Consultants and Blount Capital Management.</p>
     <div class="hero-actions reveal" style="--d:.75s">
-      <a class="btn btn-solid" href="#offering">View the offering →</a>
-      <a class="btn btn-ghost" href="#invitations">Private invitations</a>
-    </div>
-  </div>
-</section>
-
-<!-- Blount Capital Management -->
-<section class="section forest" id="blount">
-  <div class="wrap">
-    <img class="blount-logo reveal" src="images/logo-blount-white.png" alt="Blount Capital Management" height="50">
-    <p class="kicker reveal">The manager</p>
-    <h2 class="reveal" style="--d:.1s">Generating On-going Cash Returns</h2>
-    <p class="lede reveal" style="--d:.2s">Permanent ownership of steady, cash-generating businesses for long lasting returns. Self-storage at the core of our portfolio.</p>
-
-    <div class="pillars">
-      <div class="pillar reveal" style="--d:0s">
-        <p class="kicker">High upside investments</p>
-        <p>We buy steady, durable businesses, the kind that compound quietly for decades. We pay disciplined prices and underwrite cash flows we can count on for the long run.</p>
-      </div>
-      <div class="pillar reveal" style="--d:.12s">
-        <p class="kicker">Operational excellence</p>
-        <p>We build the right operating team around every asset. For self-storage, that operating company is already built and running.</p>
-      </div>
-      <div class="pillar reveal" style="--d:.24s">
-        <p class="kicker">Return ready</p>
-        <p>For family offices, the old choice was to settle for someone else's approach or spend millions building an operating company of their own. We are the third option, already built.</p>
-      </div>
+      <button class="btn btn-solid" type="button" data-luma="hero">Claim your seat →</button>
+      <a class="btn btn-ghost" href="#offering">View the offering</a>
     </div>
   </div>
 </section>
@@ -269,7 +238,7 @@ img{display:block;max-width:100%}
   <div class="luma-box">
     <div class="luma-bar">
       <span id="lumaTitle"></span>
-      <button type="button" class="luma-close" id="lumaClose" aria-label="Close">×</button>
+      <span class="luma-actions"><a id="lumaPageLink" href="#" target="_blank" rel="noopener" hidden>Open on Luma</a><button type="button" class="luma-close" id="lumaClose" aria-label="Close">×</button></span>
     </div>
     <iframe id="lumaFrame" title="Invitation registration" allow="fullscreen; payment" hidden></iframe>
     <div class="luma-empty" id="lumaEmpty">Invitation details are coming soon.</div>
@@ -319,13 +288,17 @@ img{display:block;max-width:100%}
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
   // Invitation popup. Luma links go in here once they are ready.
-  const LUMA = { palm: '', calabasas: '' };
-  const titles = { palm: 'Palm Beach · January 26, 2027', calabasas: 'Calabasas · February 9, 2027' };
+  // Luma links go here once the ARB gathering event exists. Leave empty until then.
+  const LUMA = { hero: '', palm: '', calabasas: '' };
+  const LUMA_PAGE = { hero: '', palm: '', calabasas: '' };
+  const titles = { hero: 'Private investor gathering · ARB Fund 1', palm: 'Palm Beach · January 26, 2027', calabasas: 'Calabasas · February 9, 2027' };
   const modal = $('lumaModal'), frame = $('lumaFrame'), empty = $('lumaEmpty');
   let returnFocus = null;
   function openLuma(key) {
     returnFocus = document.activeElement;
     $('lumaTitle').textContent = titles[key] || '';
+    const pageLink = $('lumaPageLink');
+    if (LUMA_PAGE[key]) { pageLink.href = LUMA_PAGE[key]; pageLink.hidden = false; } else { pageLink.hidden = true; }
     if (LUMA[key]) {
       frame.src = LUMA[key]; frame.hidden = false; empty.hidden = true;
     } else {
