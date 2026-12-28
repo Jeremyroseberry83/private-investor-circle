@@ -79,13 +79,17 @@ img{display:block;max-width:100%}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
 .reveal.in{opacity:1;transform:none}
 
-/* principles */
-.principles{display:grid;grid-template-columns:repeat(3,1fr);margin-top:80px;border-top:1px solid rgba(8,64,128,.18)}
-.principle{padding:44px 40px 0 0}
-.principle+.principle{padding-left:40px;border-left:1px solid rgba(8,64,128,.18)}
-.principle .num{font-size:13px;letter-spacing:.2em;color:var(--steel);display:block;margin-bottom:18px}
-.principle h3{font-size:30px;font-weight:300;margin-bottom:16px;color:var(--navy)}
-.principle p{color:#4B5F76;font-size:16px}
+/* key terms */
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px}
+.term{background:var(--navy);color:var(--white);padding:52px 44px;display:flex;flex-direction:column;position:relative;overflow:hidden;min-height:250px;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.term::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 26px,rgba(120,144,168,.12) 26px 27px);opacity:.9;pointer-events:none}
+.term:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(8,64,128,.55)}
+.term > *{position:relative}
+.term-lbl{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--steel-soft)}
+.term-num{margin-top:auto;padding-top:40px;font-size:clamp(54px,5.6vw,80px);font-weight:300;line-height:1;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.term-tbd{letter-spacing:.06em}
+.term-note{margin-top:14px;font-size:14px;color:var(--mist-blue);opacity:.8}
+.disclaimer{margin-top:40px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#4B5F76}
 
 /* investment box */
 .invest{margin-top:70px;display:grid;grid-template-columns:1.15fr .85fr;background:var(--navy);color:var(--white);position:relative;overflow:hidden}
@@ -135,8 +139,7 @@ img{display:block;max-width:100%}
 @media (max-width:900px){
   .invest{grid-template-columns:1fr}
   .invest-side{border-left:0;border-top:1px solid var(--line)}
-  .principles{grid-template-columns:1fr}
-  .principle+.principle{padding-left:0;border-left:0;border-top:1px solid rgba(8,64,128,.18);margin-top:36px;padding-top:36px}
+  .terms{grid-template-columns:1fr}
 }
 @media (max-width:760px){
   .wrap{padding:0 22px}
@@ -183,28 +186,27 @@ img{display:block;max-width:100%}
   <div class="scroll-cue" aria-hidden="true"></div>
 </section>
 
-<!-- Principles -->
+<!-- Key terms -->
 <section class="section paper" id="principles">
   <div class="wrap">
     <p class="kicker reveal">Foundation 8</p>
-    <h2 class="reveal" style="--d:.1s">The constant pursuit<br>to be better.</h2>
-    <div class="principles">
-      <div class="principle reveal" style="--d:0s">
-        <span class="num">01</span>
-        <h3>People</h3>
-        <p>Our people are our strength. They find solutions and create value by working smart.</p>
+    <h2 class="reveal" style="--d:.1s">Fund 1 at a glance.</h2>
+    <div class="terms">
+      <div class="term reveal" style="--d:0s">
+        <span class="term-lbl">Fund 1 raise</span>
+        <span class="term-num" data-to="100" data-prefix="$" data-suffix="M">$0M</span>
       </div>
-      <div class="principle reveal" style="--d:.12s">
-        <span class="num">02</span>
-        <h3>Opportunities</h3>
-        <p>There are no challenges, just opportunities. Careful planning, teamwork and hard work maximize them.</p>
+      <div class="term reveal" style="--d:.12s">
+        <span class="term-lbl">Target IRR</span>
+        <span class="term-num term-tbd">TBD</span>
+        <span class="term-note">To be confirmed</span>
       </div>
-      <div class="principle reveal" style="--d:.24s">
-        <span class="num">03</span>
-        <h3>Relationships</h3>
-        <p>Relationships are our foundation. Success is measured by whether our partners feel valued, appreciated and respected.</p>
+      <div class="term reveal" style="--d:.24s">
+        <span class="term-lbl">Minimum investment</span>
+        <span class="term-num" data-to="100" data-prefix="$" data-suffix="K">$0K</span>
       </div>
     </div>
+    <p class="disclaimer reveal" style="--d:.3s">This page is for Isula only. Not for distribution.</p>
   </div>
 </section>
 
@@ -278,11 +280,28 @@ img{display:block;max-width:100%}
   const video = document.querySelector('.hero-video');
   if (reduce && video) video.pause();
 
+  // Count-up for the two numeric boxes; TBD stays static
+  document.querySelectorAll('.term-num[data-to]').forEach(n => {
+    n.textContent = (n.dataset.prefix || '') + '0' + (n.dataset.suffix || '');
+  });
+  function countUp(n) {
+    const to = +n.dataset.to, pre = n.dataset.prefix || '', suf = n.dataset.suffix || '';
+    if (reduce) { n.textContent = pre + to + suf; return; }
+    const dur = 1700, t0 = performance.now();
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    (function tick(now) {
+      const p = Math.min((now - t0) / dur, 1);
+      n.textContent = pre + Math.round(to * ease(p)) + suf;
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
   // Fade-in on scroll
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in');
     io.unobserve(e.target);
+    const num = e.target.querySelector('.term-num[data-to]');
+    if (num) countUp(num);
   }), { threshold: .2, rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
