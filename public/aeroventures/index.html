@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Your Private Invitation · Beverly Hills</title>
+<meta name="description" content="A private afternoon in Beverly Hills. Wednesday, February 10, 2027, 11:30 AM to 1:30 PM. Hosted by Aero Ventures.">
+<meta property="og:title" content="Your Private Invitation · Beverly Hills">
+<meta property="og:description" content="Wednesday, February 10, 2027 · 11:30 AM – 1:30 PM · Beverly Hills Showroom, California">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://privateinvestorcircle.com/aeroventures/">
+<meta property="og:image" content="https://privateinvestorcircle.com/aeroventures/images/hero-jet.jpg">
+<meta name="theme-color" content="#07101C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#07101C; --navy-2:#0B1626; --navy-3:#101F35;
+  --ivory:#F4F1EA; --paper:#FBFAF6; --ink:#0D0E11; --steel:#5B6474;
+  --silver:#B9C6D8; --cloud:#E9EEF5; --mist:rgba(233,238,245,.74);
+  --line-dark:rgba(185,198,216,.2); --line-light:rgba(13,14,17,.12);
+  --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans:'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+::selection{background:var(--silver);color:var(--navy)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.kicker{font-size:11.5px;font-weight:500;letter-spacing:.32em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:-.01em}
+em{font-style:italic}
+
+/* progress hairline */
+.progress{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--silver);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+
+/* header */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 40px;color:var(--cloud);transition:background .5s var(--ease),padding .5s var(--ease),color .5s,box-shadow .5s}
+.site-header.scrolled{background:rgba(7,16,28,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:14px 40px;box-shadow:0 1px 0 var(--line-dark)}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none}
+.brand img{height:24px;width:auto;filter:brightness(0) invert(.95);transition:opacity .4s}
+.brand:hover img{opacity:.7}
+.nav{display:flex;gap:34px;align-items:center}
+.nav a{text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;position:relative;padding:6px 0}
+.nav a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.nav a:not(.nav-cta):hover::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{white-space:nowrap;border:1px solid currentColor;padding:10px 20px!important;border-radius:999px;transition:background .3s,color .3s}
+.nav-cta:hover{background:var(--cloud);color:var(--navy)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:17px 36px;font-size:12.5px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .35s var(--ease),background .35s,color .35s,border-color .35s,box-shadow .35s;will-change:transform;background:none}
+.btn-solid{background:var(--cloud);color:var(--navy)}
+.btn-solid:hover{box-shadow:0 18px 40px -18px rgba(233,238,245,.55)}
+.btn-ghost{border-color:rgba(233,238,245,.5);color:var(--cloud)}
+.btn-ghost:hover{background:rgba(233,238,245,.08);border-color:var(--cloud)}
+.btn-dark{background:var(--navy);color:var(--cloud)}
+.btn-dark:hover{background:var(--navy-3)}
+.btn .arrow{display:inline-block;transition:transform .4s var(--ease)}
+.btn:hover .arrow{transform:translateX(5px)}
+.btn:focus-visible,.stop-chip:focus-visible,.nav a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--silver);outline-offset:4px}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;color:var(--cloud);background:var(--navy);isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.hero-video,.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1.1s var(--ease),transform 9s linear}
+.hero-video{opacity:0}
+.hero-img{opacity:0}
+.hero.is-video .hero-video{opacity:.5}
+.hero.is-img .hero-img{opacity:.5}
+.hero.is-img .hero-img,.hero.is-video .hero-video{transform:scale(1.06)}
+.hero-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(7,16,28,.45) 0%,rgba(7,16,28,.12) 30%,rgba(7,16,28,.55) 65%,rgba(7,16,28,.96) 100%)}
+.hero-content{padding:0 40px 150px;max-width:1200px;width:100%;margin:0 auto;transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.hero-content.out{opacity:0;transform:translateY(18px)}
+.hero .kicker{color:var(--silver);opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.hero-title{font-size:clamp(64px,11.5vw,176px);font-weight:300;line-height:.9;margin:20px 0 8px -0.04em}
+.hero-title .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero-title .line > span{display:inline-block;transform:translateY(105%);transition:transform 1.4s var(--ease) var(--d,0s)}
+.hero-sub,.hero-lede,.hero-actions{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.hero-sub{font-size:15px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.hero-sub .dot{margin:0 12px;opacity:.6}
+.hero-lede{margin-top:20px;max-width:560px;font-size:18px;color:var(--mist)}
+.hero-actions{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap}
+.loaded .hero .kicker,.loaded .hero-sub,.loaded .hero-lede,.loaded .hero-actions{opacity:1;transform:none}
+.loaded .hero-title .line > span{transform:none}
+.hero-meta{margin-top:0}
+/* "ABOVE THE ORDINARY": near-invisible line sized by script to the width of the title */
+.title-fit{display:inline-block;position:relative;vertical-align:top}
+.hero-big{display:block;width:0;min-width:100%;pointer-events:none;user-select:none;font-family:inherit;font-weight:300;letter-spacing:.02em;line-height:1;color:rgba(255,255,255,.1);white-space:nowrap;margin-bottom:.3em;position:relative;font-size:40px}
+@keyframes hbGlow{from{opacity:0}to{opacity:1}}
+.hero-big > span{display:inline-block}
+/* gradient fill, about 20% white on average */
+.hero-big .hb-a,.hero-big .hb-b{color:transparent;-webkit-background-clip:text;background-clip:text}
+.hero-big .hb-a{background-image:linear-gradient(90deg,rgba(255,255,255,.32),rgba(255,255,255,.12));animation:hbFade .9s var(--ease) .3s both}
+.hero-big .hb-b{display:inline-block;position:relative;background-image:linear-gradient(90deg,rgba(255,255,255,.32),rgba(255,255,255,.12));-webkit-mask-image:linear-gradient(90deg,#000 calc(var(--rv) - 25%),transparent var(--rv));mask-image:linear-gradient(90deg,#000 calc(var(--rv) - 25%),transparent var(--rv));--rv:-25%;animation:hbSweep 2.6s cubic-bezier(.3,.6,.2,1) 1s both}
+/* soft sunbeam flare behind ORDINARY */
+.hero-big .hb-b::after{content:"";position:absolute;left:-15%;right:-15%;top:10%;bottom:-.4em;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 60% at 50% 30%,rgba(233,238,245,.2),rgba(233,238,245,.06) 50%,transparent 100%);opacity:0;animation:hbGlow 2.6s var(--ease) 1.8s both}
+@property --rv{syntax:'<percentage>';inherits:false;initial-value:0%}
+@keyframes hbFade{from{opacity:0}to{opacity:1}}
+@keyframes hbSweep{from{--rv:-25%}to{--rv:125%}}
+@media (prefers-reduced-motion:reduce){.hero-big .hb-a,.hero-big .hb-b{animation:none;--rv:125%}.hero-big .hb-b::after{animation:none;opacity:1}}
+
+/* section seams: a hairline and diamond medallion sitting on each section boundary.
+   The diamond is split at the seam: upper half matches the section above, lower half the section below. */
+.seam{position:relative;height:0;z-index:5;--up:#0D0E11;--dn:#F4F1EA}
+.seam.ll{--up:#0D0E11;--dn:#0D0E11}
+.seam.dd{--up:#F4F1EA;--dn:#F4F1EA}
+.seam.dl{--up:#F4F1EA;--dn:#0D0E11}
+.seam-in{position:absolute;left:0;right:0;top:-60px;height:120px;pointer-events:none}
+.seam-line{position:absolute;left:0;right:0;top:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(91,100,116,.6) 22%,rgba(91,100,116,.6) 78%,transparent)}
+.seam-glow{position:absolute;left:50%;top:60px;width:460px;height:150px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(185,198,216,.3),transparent 70%)}
+.seam-mark{position:absolute;left:50%;top:60px;width:40px;height:40px;transform:translate(-50%,-50%);overflow:visible}
+.seam .ring-up{fill:none;stroke:var(--up);stroke-opacity:.45}
+.seam .ring-dn{fill:none;stroke:var(--dn);stroke-opacity:.45}
+.seam .core-up{fill:var(--up)}
+.seam .core-dn{fill:var(--dn)}
+@media (max-width:760px){.seam-in{top:-50px;height:100px}.seam-line{top:50px}.seam-glow,.seam-mark{top:50px}}
+
+/* stops (chips) */
+.stops{position:absolute;left:0;right:0;bottom:34px;z-index:3;display:flex;justify-content:center;padding:0 24px}
+.stops-bar{position:relative;display:flex;gap:4px;padding:6px;border:1px solid var(--line-dark);border-radius:999px;background:rgba(7,16,28,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);max-width:100%;overflow-x:auto;scrollbar-width:none}
+.stops-bar::-webkit-scrollbar{display:none}
+.stops-ind{position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;background:var(--cloud);transition:transform .6s var(--ease),width .6s var(--ease);z-index:0}
+.stop-chip{position:relative;z-index:1;appearance:none;background:none;border:0;color:var(--cloud);padding:12px 22px;border-radius:999px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;text-align:left;white-space:nowrap;transition:color .5s var(--ease)}
+.stop-chip span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.stop-chip small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-top:2px}
+.stop-chip[aria-pressed="true"]{color:var(--navy)}
+.stop-chip[aria-pressed="true"] small{opacity:.8}
+.scroll-cue{position:absolute;right:40px;bottom:44px;z-index:3;width:1px;height:70px;background:rgba(233,238,245,.25);overflow:hidden;display:none}
+.scroll-cue::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--cloud);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{to{top:100%}}
+
+/* intro statement */
+.intro{background:var(--paper);padding:180px 0 150px;color:var(--ink)}
+.intro .kicker{color:var(--steel);margin-bottom:34px}
+.statement{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.6vw,66px);line-height:1.16;max-width:1040px;letter-spacing:-.005em}
+.statement .w{color:rgba(13,14,17,.16);transition:color .4s linear}
+.statement .w.lit{color:var(--ink)}
+.statement em{font-style:italic}
+
+/* details strip */
+.details{background:var(--paper);padding:0 0 130px}
+.details-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-light)}
+.detail{padding:34px 28px 0 0;opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.detail .kicker{color:var(--steel);font-size:10.5px}
+.detail p{font-family:var(--serif);font-size:26px;line-height:1.18;margin-top:12px;font-weight:400}
+.detail small{display:block;font-family:var(--sans);font-size:14px;color:var(--steel);margin-top:8px;letter-spacing:.02em}
+.details.in .detail{opacity:1;transform:none}
+
+/* parallax band */
+.band{position:relative;height:88vh;min-height:520px;overflow:hidden;color:var(--cloud);background:var(--navy)}
+.band-img{position:absolute;left:0;right:0;top:-10%;height:120%;width:100%;object-fit:cover;will-change:transform}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,16,28,.9) 0%,rgba(7,16,28,.1) 60%)}
+.band-caption{position:absolute;left:0;right:0;bottom:90px;z-index:2}
+.band-caption h2{font-size:clamp(44px,6vw,92px);margin-top:14px}
+.band-caption p:last-child{margin-top:18px;color:var(--mist);max-width:520px}
+
+/* experiences: guided chapters, auto-advancing, click any */
+.exp-sec{background:var(--navy);color:var(--cloud);padding:150px 0 160px;position:relative;overflow:hidden}
+.exp-head{text-align:center;max-width:760px;margin:0 auto 90px}
+.exp-head .kicker{color:var(--silver)}
+.exp-head h2{font-size:clamp(46px,5.4vw,80px);margin:18px 0 20px}
+.exp-head p:last-child{color:var(--mist)}
+.exp-body{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.exp-media{position:relative;aspect-ratio:4/5;max-height:72vh;width:100%;justify-self:center;overflow:hidden;background:var(--navy-3);border:1px solid var(--line-dark)}
+.exp-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.1);transition:opacity 1.1s var(--ease),transform 7s var(--ease)}
+.exp-media img.on{opacity:1;transform:scale(1)}
+.exp-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(7,16,28,.55));pointer-events:none}
+.exp-count{position:absolute;left:22px;bottom:20px;z-index:2;font-size:12px;letter-spacing:.24em;color:var(--cloud)}
+.exp-panel{min-height:250px;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.exp-panel.out{opacity:0;transform:translateY(14px)}
+.exp-n{font-family:var(--serif);font-size:26px;color:var(--silver);display:block;line-height:1}
+.exp-panel h3{font-size:clamp(40px,4vw,60px);margin:16px 0 16px;font-weight:300}
+.exp-panel p{color:var(--mist);font-size:18px;max-width:460px}
+.exp-panel .tba{display:inline-block;margin-top:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--silver)}
+.exp-panel .tba[hidden]{display:none}
+.exp-nav{list-style:none;margin-top:34px;border-top:1px solid var(--line-dark)}
+.exp-nav li{border-bottom:1px solid var(--line-dark)}
+.exp-nav button{appearance:none;background:none;border:0;width:100%;display:grid;grid-template-columns:52px 1fr;align-items:center;gap:14px;padding:18px 4px 20px;text-align:left;cursor:pointer;color:var(--cloud);opacity:.42;position:relative;transition:opacity .5s var(--ease),padding .5s var(--ease)}
+.exp-nav button:hover,.exp-nav button[aria-pressed="true"]{opacity:1}
+.exp-nav button[aria-pressed="true"]{padding-left:14px}
+.exp-nav .nn{font-family:var(--serif);font-size:22px;color:var(--silver)}
+.exp-nav .nt{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.exp-nav .bar{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:transparent}
+.exp-nav .bar i{display:block;height:1px;width:100%;background:var(--cloud);transform:scaleX(0);transform-origin:left}
+.exp-nav button.run .bar i{animation:fillbar var(--dur,6500ms) linear forwards}
+.exp-nav.paused button.run .bar i{animation-play-state:paused}
+@keyframes fillbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.exp-ctrl{display:flex;gap:12px;margin-top:26px;align-items:center}
+.exp-ctrl button{appearance:none;background:none;border:1px solid var(--line-dark);color:var(--cloud);height:46px;min-width:46px;padding:0 18px;border-radius:999px;cursor:pointer;font-size:14px;letter-spacing:.14em;text-transform:uppercase;transition:border-color .3s,background .3s}
+.exp-ctrl button:hover{border-color:var(--cloud);background:rgba(233,238,245,.06)}
+.exp-ctrl .hint{margin-left:auto;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
+.exp-sec:focus-within .exp-ctrl .hint{opacity:.7}
+@media (max-width:1020px){
+  .exp-body{grid-template-columns:minmax(0,1fr);gap:56px}
+  .exp-copy{min-width:0}
+  .exp-media{max-height:none;aspect-ratio:4/4.4;width:100%}
+}
+@media (max-width:760px){
+  .exp-head{margin-bottom:56px}
+  .exp-media{aspect-ratio:4/4.6}
+  .exp-panel{min-height:200px}
+  .exp-nav{display:flex;overflow-x:auto;border-top:0;margin-top:26px;scrollbar-width:none;gap:0}
+  .exp-nav::-webkit-scrollbar{display:none}
+  .exp-nav li{flex:0 0 auto;border-bottom:0}
+  .exp-nav button{grid-template-columns:auto;gap:8px;padding:12px 16px;width:auto;white-space:nowrap;border:1px solid var(--line-dark);border-radius:999px;margin-right:8px}
+  .exp-nav button[aria-pressed="true"]{padding-left:16px;border-color:var(--cloud)}
+  .exp-nav .nn{display:none}
+  .exp-nav .bar{display:none}
+  .exp-ctrl .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .exp-nav .bar{display:none}
+  .exp-media img{transition:opacity .2s;transform:none!important}
+}
+
+/* aircraft: heading, then a slow photo banner */
+.aircraft{background:var(--paper);padding:72px 0 80px}
+.air-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:44px}
+.air-head h2{font-size:clamp(40px,4.2vw,60px);margin:16px 0 0}
+.air-head .btn{flex:0 0 auto}
+.air-sub{margin-top:16px;font-size:18px;color:var(--steel);max-width:460px}
+/* heading words fade in left to right as the section scrolls into view */
+.air-title .w{display:inline-block;opacity:0;transform:translateX(-.22em);transition:opacity .5s var(--ease) calc(var(--i) * .1s),transform .5s var(--ease) calc(var(--i) * .1s)}
+.air-title.in .w{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.air-title .w{opacity:1;transform:none;transition:none}}
+.air-head .btn-dark{color:var(--cloud)}
+.marquee{--shot-h:clamp(240px,40vh,380px);overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marquee 90s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-set{display:flex;gap:16px;padding-right:16px;flex:0 0 auto}
+.shot{position:relative;margin:0;height:var(--shot-h);flex:0 0 auto;overflow:hidden;background:#FFFFFF}
+/* one shared grade so photos from different sources sit together */
+.shot img{display:block;height:100%;width:auto;max-width:none;filter:contrast(1.05) saturate(.8) sepia(.12) brightness(1.02)}
+.shot:hover img{filter:contrast(1.05) saturate(.9) sepia(.06) brightness(1.06)}
+.shot,.shot img{cursor:pointer}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,17,0) 55%,rgba(13,14,17,.18));pointer-events:none}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:760px){
+  .aircraft{padding:56px 0 60px}
+  .air-head{flex-direction:column;align-items:flex-start;gap:28px}
+}
+@media (prefers-reduced-motion:reduce){
+  .marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .marquee-track{animation:none}
+}
+
+/* reserve (dark) */
+.reserve{background:linear-gradient(90deg,#FFFFFF 0%,#FBFAF6 55%,#DDE4EE 72%,#9AAAC0 86%,#101F35 100%);color:var(--ink);padding:160px 0 150px;position:relative;overflow:hidden}
+.reserve::before{content:"";position:absolute;inset:-20% -10% auto auto;width:60vw;height:60vw;background:radial-gradient(circle,rgba(185,198,216,.12),transparent 60%);pointer-events:none}
+.reserve-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:90px;align-items:center;position:relative;max-width:1180px}
+.reserve-art{margin:0;position:relative}
+.reserve-art img{display:block;width:100%;height:auto;border:1px solid rgba(13,14,17,.08);box-shadow:0 40px 80px -30px rgba(7,16,28,.5)}
+@media (max-width:900px){.reserve-grid{grid-template-columns:1fr;gap:56px}.reserve-art{max-width:520px}}
+.reserve h2{font-size:clamp(48px,5.6vw,84px);margin:18px 0 22px}
+.reserve .btn-solid{background:var(--navy);color:var(--cloud)}
+/* fine grain over the section */
+.reserve::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.04  0 0 0 0 0.06  0 0 0 0 0.09  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.reserve .wrap{position:relative;z-index:1}
+.reserve .btn-solid:hover{box-shadow:0 18px 40px -18px rgba(7,16,28,.55)}
+@media (min-width:761px){.reserve h2{white-space:nowrap}}
+.reserve .lede{color:var(--steel);max-width:460px}
+.reserve .fine{margin-top:30px;color:var(--steel);font-size:13px;max-width:460px}
+.others{margin-top:70px;border-top:1px solid rgba(13,14,17,.15)}
+.others .kicker{color:var(--steel);margin:26px 0 18px;display:block}
+.other{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid rgba(13,14,17,.15)}
+.other h3{font-size:28px}
+.other small{display:block;color:var(--steel);font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+.other button{appearance:none;background:none;border:0;border-bottom:1px solid var(--steel);padding:4px 0;cursor:pointer;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);transition:letter-spacing .5s var(--ease),color .3s}
+.other button:hover{letter-spacing:.26em;color:var(--navy)}
+/* reservation popup (Luma) */
+.luma-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(7,16,28,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.luma-modal[hidden]{display:none}
+.luma-box{position:relative;width:min(760px,100%);height:min(680px,90vh);display:flex;flex-direction:column;background:var(--navy-2);border:1px solid var(--line-dark);border-radius:4px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
+.luma-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line-dark);color:var(--silver);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.luma-bar a{color:var(--cloud);text-decoration:none;border-bottom:1px solid var(--silver)}
+.luma-close{appearance:none;background:none;border:0;color:var(--cloud);font-size:28px;line-height:1;cursor:pointer;padding:0 4px}
+.luma-box iframe{flex:1;width:100%;min-height:0;border:0;background:var(--navy-2)}
+
+/* footer */
+footer{background:var(--navy);color:var(--silver);padding:70px 0 56px;border-top:1px solid var(--line-dark)}
+footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:start}
+footer img{height:34px;width:auto;filter:brightness(0) invert(.95);opacity:.9}
+footer .host{font-family:var(--serif);font-size:24px;color:var(--cloud);margin-top:18px}
+footer .legal{font-size:12.5px;line-height:1.7;max-width:820px}
+footer .legal p+p{margin-top:12px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity 1.2s var(--ease) var(--d,0s),transform 1.2s var(--ease) var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media (max-width:1020px){
+  .split{grid-template-columns:1fr}
+  .split-img{height:70vh}
+  .split-text{padding:90px 32px}
+  .details-grid{grid-template-columns:1fr 1fr}
+  .detail{padding:30px 20px 30px 0}
+  footer .wrap{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 22px}
+  .site-header{padding:18px 22px}
+  .site-header.scrolled{padding:12px 22px}
+  .nav a:not(.nav-cta){display:none}
+  .hero-content{padding:0 22px 150px}
+  .hero-title{font-size:clamp(60px,21vw,110px)}
+  .hero-sub{font-size:12.5px;letter-spacing:.14em}
+  .hero-sub .dot{display:none}
+  .hero-sub > span{display:block;margin-top:4px}
+  .hero-lede{font-size:16px}
+  .btn{padding:16px 26px;font-size:11.5px}
+  .stops{bottom:20px;padding:0 14px;justify-content:flex-start}
+  .stop-chip{padding:10px 16px}
+  .intro{padding:120px 0 100px}
+  .band{height:76vh}
+  .band-caption{bottom:60px}
+  .split-text{padding:70px 22px}
+  .details-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation:none!important;scroll-behavior:auto!important}
+  .hero-video{display:none}
+  .band-img{transform:none!important}
+}
+/* about + animated stats (Aero Ventures) */
+.about{background:var(--navy-2);color:var(--cloud);padding:150px 0 140px;position:relative}
+.about-grid{max-width:900px}
+.about h2{font-size:clamp(48px,5.6vw,84px);margin:18px 0 26px}
+.about-lede{font-size:clamp(18px,1.5vw,21px);color:var(--silver);max-width:760px;line-height:1.7}
+.stats-head{margin-top:120px;border-top:1px solid var(--line-dark);padding-top:48px}
+.stats-head h3{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4vw,60px);margin-top:14px;color:var(--cloud)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid var(--line-dark)}
+.stat{padding:44px 28px 0 0}
+.stat+.stat{padding-left:28px;border-left:1px solid var(--line-dark)}
+.num{display:block;font-family:var(--serif);font-size:clamp(46px,5vw,76px);font-weight:300;color:var(--cloud);font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
+.lbl{display:block;margin-top:18px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--silver);line-height:1.6}
+/* reserve: logo panel replaces the Aero Ventures invitation card */
+.logo-panel{background:var(--navy-2);border:1px solid var(--line-dark);padding:90px 60px;display:flex;align-items:center;justify-content:center;box-shadow:0 40px 80px -30px rgba(7,16,28,.5)}
+.logo-panel img{width:100%;max-width:340px;height:auto}
+@media (max-width:900px){.stats{grid-template-columns:1fr 1fr}.stat{padding:36px 20px 0 0}.stat:nth-child(odd){padding-left:0;border-left:0}.stat:nth-child(even){padding-left:24px;border-left:1px solid var(--line-dark)}.stat:nth-child(n+3){border-top:1px solid var(--line-dark);margin-top:36px;padding-top:36px}}
+@media (max-width:520px){.stats{grid-template-columns:1fr}.stat,.stat+.stat,.stat:nth-child(even){padding-left:0;border-left:0}.stat:nth-child(n+2){border-top:1px solid var(--line-dark);margin-top:0;padding-top:36px}}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#top" aria-label="Aero Ventures home"><img src="images/logo-aero-white.png" alt="Aero Ventures" height="30"></a>
+  <nav class="nav" aria-label="Page">
+    <a href="#gathering">The gathering</a>
+    <a href="#experiences">The experience</a>
+    <a href="#showroom">The showroom</a>
+    <a href="https://app.aeroventures.com/login?tab=signup&_gl=1*8nig6p*_gcl_au*MTMwMzY2MzQ0LjE3OTg1Nzc0NzQ.*_ga*MzA5NTQ4NzIxLjE3OTg1Nzc0NzQ.*_ga_DMKXNZZNST*czE3OTg1Nzc0NzMkbzEkZzAkdDE3OTg1Nzc0NzMkajYwJGwwJGgwJGR5M0FkdzBRZ3YxdVk0ZVBZNkFYcUlBckdIb0ZkOE9qNFN3" target="_blank" rel="noopener" class="nav-cta">Get Access Now</a>
+  </nav>
+</header>
+
+<!-- HERO: selected gathering -->
+<section class="hero is-video" id="top">
+  <div class="hero-media" aria-hidden="true">
+    <video class="hero-video" id="heroVideo" muted loop playsinline preload="auto" poster="images/hero-jet.jpg">
+      <source src="background.mp4" type="video/mp4">
+    </video>
+    <img class="hero-img" id="heroImg" src="images/hero-jet.jpg" alt="">
+  </div>
+  <div class="hero-veil"></div>
+
+
+  <div class="hero-content" id="heroContent">
+    <p class="kicker" style="--d:.2s">Your private invitation</p>
+    <h1 class="hero-title">
+      <span class="line"><span class="title-fit" style="--d:.35s"><span class="hero-big" aria-hidden="true"><span id="hBig"><span class="hb-a">ABOVE THE</span> <span class="hb-b">ORDINARY</span></span></span><span id="hTitle">Beverly Hills</span></span></span>
+    </h1>
+    <p class="hero-sub" style="--d:.7s"><span id="hWhen">Wednesday, February 10, 2027</span><span class="dot">·</span><span id="hTime">11:30 AM – 1:30 PM</span></p>
+    <p class="hero-lede" style="--d:.9s" id="hLede">An afternoon of experiences, a chef’s table and a fireside chat, for principals and their guests.</p>
+    <div class="hero-actions" style="--d:1.05s">
+      <a class="btn btn-solid magnetic" href="https://app.aeroventures.com/login?tab=signup&_gl=1*8nig6p*_gcl_au*MTMwMzY2MzQ0LjE3OTg1Nzc0NzQ.*_ga*MzA5NTQ4NzIxLjE3OTg1Nzc0NzQ.*_ga_DMKXNZZNST*czE3OTg1Nzc0NzMkbzEkZzAkdDE3OTg1Nzc0NzMkajYwJGwwJGgwJGR5M0FkdzBRZ3YxdVk0ZVBZNkFYcUlBckdIb0ZkOE9qNFN3" target="_blank" rel="noopener" id="hCta">Get Access Now <span class="arrow">→</span></a>
+      <button class="btn btn-ghost" id="hCal" type="button">Add to calendar</button>
+    </div>
+  </div>
+
+  <div class="stops">
+    <div class="stops-bar" role="group" aria-label="Choose a gathering">
+      <span class="stops-ind" id="stopInd" aria-hidden="true"></span>
+      <button class="stop-chip" type="button" aria-pressed="true" data-stop="bh"><span>Beverly Hills</span><small>Feb 10, 2027</small></button>
+      <button class="stop-chip" type="button" aria-pressed="false" data-stop="sf"><span>San Francisco</span><small>Date TBA</small></button>
+      <button class="stop-chip" type="button" aria-pressed="false" data-stop="sd"><span>San Diego</span><small>Date TBA</small></button>
+      <button class="stop-chip" type="button" aria-pressed="false" data-stop="mon"><span>Monterey</span><small>Date TBA</small></button>
+    </div>
+  </div>
+</section>
+
+<div class="seam dl" aria-hidden="true"><div class="seam-in"><span class="seam-line"></span><span class="seam-glow"></span><svg class="seam-mark" viewBox="0 0 40 40" focusable="false"><polyline class="ring-up" points="2,20 20,2 38,20"/><polyline class="ring-dn" points="2,20 38,20 20,38"/><polygon class="core-up" points="14,20 20,14 26,20"/><polygon class="core-dn" points="14,20 26,20 20,26"/></svg></div></div>
+
+<!-- Aircraft: heading, then a slow photo banner that loops across the page -->
+<section class="aircraft">
+  <div class="wrap air-head">
+    <div>
+      <p class="kicker reveal">The aircraft</p>
+      <h2 class="air-title" aria-label="See the aircraft in person"><span class="w" style="--i:0">See</span> <span class="w" style="--i:1">the</span> <span class="w" style="--i:2">aircraft</span> <span class="w" style="--i:3">in</span> <span class="w" style="--i:4">person</span></h2>
+      <p class="air-sub reveal" style="--d:.2s">See and design your own aircraft in the Aero Ventures.</p>
+    </div>
+    <a class="btn btn-dark magnetic reveal" style="--d:.3s" href="https://app.aeroventures.com/login?tab=signup&_gl=1*8nig6p*_gcl_au*MTMwMzY2MzQ0LjE3OTg1Nzc0NzQ.*_ga*MzA5NTQ4NzIxLjE3OTg1Nzc0NzQ.*_ga_DMKXNZZNST*czE3OTg1Nzc0NzMkbzEkZzAkdDE3OTg1Nzc0NzMkajYwJGwwJGgwJGR5M0FkdzBRZ3YxdVk0ZVBZNkFYcUlBckdIb0ZkOE9qNFN3" target="_blank" rel="noopener">Get Access Now <span class="arrow">→</span></a>
+  </div>
+  <div class="marquee" role="region" aria-label="Aero Ventures aircraft photos">
+    <div class="marquee-track">
+      <div class="marquee-set">
+        <a class="shot" href="#top" aria-label="Aero Ventures aircraft photo"><img src="images/aircraft-6.jpg" alt="Walnut-panelled cabin with a peony arrangement"></a>
+        <a class="shot" href="#top" aria-label="Aero Ventures aircraft photo"><img src="images/aircraft-2.jpg" alt="Cabin with wood trim and cream seating"></a>
+        <a class="shot" href="#top" aria-label="Aero Ventures aircraft photo"><img src="images/aircraft-3.jpg" alt="Cabin with walnut panelling and a wide sofa"></a>
+        <a class="shot" href="#top" aria-label="Aero Ventures aircraft photo"><img src="images/leather-seat.jpg" alt="Tan quilted leather seat beside a cabin window"></a>
+        <a class="shot" href="#top" aria-label="Aero Ventures aircraft photo"><img src="images/aircraft-4.jpg" alt="Cabin with tan leather seats"></a>
+        <a class="shot" href="#top" aria-label="Aero Ventures aircraft photo"><img src="images/aircraft-5.jpg" alt="Aircraft exterior at dusk with airstair down"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="seam ll" aria-hidden="true"><div class="seam-in"><span class="seam-line"></span><span class="seam-glow"></span><svg class="seam-mark" viewBox="0 0 40 40" focusable="false"><polyline class="ring-up" points="2,20 20,2 38,20"/><polyline class="ring-dn" points="2,20 38,20 20,38"/><polygon class="core-up" points="14,20 20,14 26,20"/><polygon class="core-dn" points="14,20 26,20 20,26"/></svg></div></div>
+
+<!-- About + animated stats -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <p class="kicker reveal">About</p>
+      <h2 class="reveal" style="--d:.1s">Aero Ventures</h2>
+      <p class="about-lede reveal" style="--d:.2s">At Aero Ventures, we offer strategic peer-level guidance tailored to the needs of ultra-high-net-worth individuals, corporations, and captains of industry. Our experienced team is committed to providing expert insights to guide you through every step of your aviation journey.</p>
+    </div>
+    <div class="stats-head reveal">
+      <p class="kicker">Track record</p>
+      <h3>Operating and trading aircraft since 2011</h3>
+    </div>
+    <div class="stats">
+      <div class="stat reveal" style="--d:0s"><span class="num" data-to="4" data-prefix="$" data-suffix="B+">$0B+</span><span class="lbl">In aircraft transactions</span></div>
+      <div class="stat reveal" style="--d:.1s"><span class="num" data-to="250" data-suffix="+">0+</span><span class="lbl">Aircraft transacted</span></div>
+      <div class="stat reveal" style="--d:.2s"><span class="num" data-to="200" data-suffix="+">0+</span><span class="lbl">Aircraft operated</span></div>
+      <div class="stat reveal" style="--d:.3s"><span class="num" data-to="250000" data-suffix="+">0+</span><span class="lbl">Hours flown</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Intro statement -->
+<section class="intro" id="gathering">
+  <div class="wrap">
+    <p class="kicker reveal">The gathering</p>
+    <p class="statement" id="statement">A two-hour afternoon in the Beverly Hills showroom: experiences chosen for you, a table prepared by a private chef, and a fireside chat.</p>
+  </div>
+</section>
+
+<!-- Details -->
+<section class="details" id="details">
+  <div class="wrap">
+    <div class="details-grid">
+      <div class="detail" style="--d:0s"><div class="kicker">Date</div><p>Wednesday<br>February 10, 2027</p></div>
+      <div class="detail" style="--d:.12s"><div class="kicker">Time</div><p>11:30 AM – 1:30 PM</p><small>Arrive when you like</small></div>
+      <div class="detail" style="--d:.24s"><div class="kicker">Venue</div><p>Beverly Hills Showroom</p><small>Beverly Hills, California</small></div>
+      <div class="detail" style="--d:.36s"><div class="kicker">Hosted by</div><p>Aero Ventures</p><small>Address sent with your confirmation</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="seam " aria-hidden="true"><div class="seam-in"><span class="seam-line"></span><span class="seam-glow"></span><svg class="seam-mark" viewBox="0 0 40 40" focusable="false"><polyline class="ring-up" points="2,20 20,2 38,20"/><polyline class="ring-dn" points="2,20 38,20 20,38"/><polygon class="core-up" points="14,20 20,14 26,20"/><polygon class="core-dn" points="14,20 26,20 20,26"/></svg></div></div>
+
+<!-- Experiences: guided chapters -->
+<section class="exp-sec" id="experiences">
+  <div class="wrap">
+    <header class="exp-head">
+      <p class="kicker reveal">Experiences</p>
+      <h2 class="reveal" style="--d:.1s">The experience</h2>
+      <p class="reveal" style="--d:.2s">The afternoon moves on its own. Choose any experience to see it in full.</p>
+    </header>
+    <div class="exp-body" id="expBody">
+      <div class="exp-media" id="expMedia">
+        <img class="on" src="images/chef.jpg" alt="A chef finishing a plated dish">
+        <img src="images/wine.jpg" alt="A glass of red wine beside a bottle on a set dining table">
+        <img src="images/aircraft-2.jpg" alt="Aircraft cabin with a cream sofa and flowers">
+        <img src="images/showroom-lounge.jpg" alt="Showroom lounge with a large display wall">
+        <span class="exp-count" id="expCount" aria-live="off">01 / 04</span>
+      </div>
+      <div class="exp-copy">
+        <div class="exp-panel" id="expPanel" aria-live="polite">
+          <span class="exp-n" id="pN">01</span>
+          <h3 id="pTitle">Chef-prepared table</h3>
+          <p id="pText">Dishes prepared on site by a private chef.</p>
+          <span class="tba" id="pTba" hidden></span>
+        </div>
+        <ol class="exp-nav" id="expNav" aria-label="Experiences"></ol>
+        <div class="exp-ctrl">
+          <button type="button" id="expPrev" aria-label="Previous experience">←</button>
+          <button type="button" id="expPlay" aria-pressed="false" aria-label="Pause the sequence">Pause</button>
+          <button type="button" id="expNext" aria-label="Next experience">→</button>
+          <span class="hint">Select any experience</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="seam dd" aria-hidden="true"><div class="seam-in"><span class="seam-line"></span><span class="seam-glow"></span><svg class="seam-mark" viewBox="0 0 40 40" focusable="false"><polyline class="ring-up" points="2,20 20,2 38,20"/><polyline class="ring-dn" points="2,20 38,20 20,38"/><polygon class="core-up" points="14,20 20,14 26,20"/><polygon class="core-dn" points="14,20 26,20 20,26"/></svg></div></div>
+
+<!-- Parallax showroom -->
+<section class="band" id="showroom">
+  <img class="band-img" data-parallax="0.14" src="images/showroom-wide.jpg" alt="The Aero Ventures showroom in Beverly Hills" loading="lazy">
+  <div class="wrap band-caption">
+    <p class="kicker reveal">The venue</p>
+    <h2 class="reveal" style="--d:.1s">The Beverly Hills showroom</h2>
+    <p class="reveal" style="--d:.2s">Where the afternoon takes place. Arrival details are sent with your confirmation.</p>
+  </div>
+</section>
+
+<div class="seam dl" aria-hidden="true"><div class="seam-in"><span class="seam-line"></span><span class="seam-glow"></span><svg class="seam-mark" viewBox="0 0 40 40" focusable="false"><polyline class="ring-up" points="2,20 20,2 38,20"/><polyline class="ring-dn" points="2,20 38,20 20,38"/><polygon class="core-up" points="14,20 20,14 26,20"/><polygon class="core-dn" points="14,20 26,20 20,26"/></svg></div></div>
+
+<!-- Reserve -->
+<section class="reserve" id="reserve">
+  <div class="wrap reserve-grid">
+    <div>
+      <p class="kicker reveal" style="color:var(--steel)">Register</p>
+      <h2 class="reveal" style="--d:.1s">Your seat</h2>
+      <p class="lede reveal" style="--d:.2s">Seats are limited to a small group. We confirm every reservation by email with the arrival details.</p>
+      <p class="fine reveal" style="--d:.3s">Experiences are subject to venue approval, availability and applicable law. Medical services are provided only by licensed practitioners.</p>
+
+      <div class="reveal" style="--d:.15s;margin-top:40px">
+        <button class="btn btn-solid magnetic" type="button" id="lumaOpen" aria-haspopup="dialog" aria-controls="lumaModal">Register for the event <span class="arrow">→</span></button>
+      </div>
+
+      <div class="others reveal" style="--d:.35s">
+        <span class="kicker">Upcoming gatherings</span>
+        <div class="other"><div><h3>San Francisco</h3><small>Date to be announced</small></div></div>
+        <div class="other"><div><h3>San Diego</h3><small>Date to be announced</small></div></div>
+        <div class="other"><div><h3>Monterey</h3><small>Date to be announced</small></div></div>
+      </div>
+    </div>
+
+    <figure class="reserve-art reveal" style="--d:.2s"><div class="logo-panel"><img src="images/logo-aero-white.png" alt="Aero Ventures" width="340"></div></figure>
+  </div>
+</section>
+
+<!-- Reservation popup (Luma) -->
+<div class="luma-modal" id="lumaModal" role="dialog" aria-modal="true" aria-labelledby="lumaTitle" hidden>
+  <div class="luma-box">
+    <div class="luma-bar">
+      <span id="lumaTitle">Register · Aero Ventures</span>
+      <span style="display:flex;align-items:center;gap:18px">
+        <a href="https://luma.com/event/evt-21clK38Hh4VPvRz" target="_blank" rel="noopener">Open on Luma</a>
+        <button type="button" class="luma-close" id="lumaClose" aria-label="Close">×</button>
+      </span>
+    </div>
+    <iframe src="https://luma.com/embed/event/evt-21clK38Hh4VPvRz/simple" title="Register · Aero Ventures" allow="fullscreen; payment"></iframe>
+  </div>
+</div>
+
+<div class="seam " aria-hidden="true"><div class="seam-in"><span class="seam-line"></span><span class="seam-glow"></span><svg class="seam-mark" viewBox="0 0 40 40" focusable="false"><polyline class="ring-up" points="2,20 20,2 38,20"/><polyline class="ring-dn" points="2,20 38,20 20,38"/><polygon class="core-up" points="14,20 20,14 26,20"/><polygon class="core-dn" points="14,20 26,20 20,26"/></svg></div></div>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="images/logo-aero-white.png" alt="Aero Ventures">
+      <p class="host">Hosted by Aero Ventures</p>
+    </div>
+    <div class="legal">
+      <p>Invitation only. Seats are limited. Experiences are subject to venue approval, availability and applicable law.</p>
+      <p>[Sender name and postal address: required before sending]</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const STOPS = {
+  bh: {
+    city:'Beverly Hills', title:'Beverly Hills', when:'Wednesday, February 10, 2027', time:'11:30 AM – 1:30 PM',
+    lede:'An afternoon of experiences, a chef’s table and a fireside chat, for principals and their guests.',
+    media:'video', cta:'Get Access Now', calendar:true
+  },
+  sf: {
+    city:'San Francisco', title:'San Francisco', when:'Date to be announced', time:'Time to be announced',
+    lede:'The next gathering on the route. Request an invitation and we will send the date and venue to you first.',
+    media:'img', img:'images/river.jpg', cta:'Get Access Now', calendar:false
+  },
+  sd: {
+    city:'San Diego', title:'San Diego', when:'Date to be announced', time:'Time to be announced',
+    lede:'The next gathering on the route. Request an invitation and we will send the date and venue to you first.',
+    media:'img', img:'images/fleet.jpg', cta:'Get Access Now', calendar:false
+  },
+  mon: {
+    city:'Monterey', title:'Monterey', when:'Date to be announced', time:'Time to be announced',
+    lede:'The next gathering on the route. Request an invitation and we will send the date and venue to you first.',
+    media:'img', img:'images/hero-jet.jpg', cta:'Get Access Now', calendar:false
+  }
+};
+
+const $ = id => document.getElementById(id);
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hero = document.querySelector('.hero');
+const heroVideo = $('heroVideo');
+const heroImg = $('heroImg');
+const heroContent = $('heroContent');
+const stopButtons = [...document.querySelectorAll('.stop-chip')];
+const ind = $('stopInd');
+let current = 'bh';
+let swapTimer = null;
+
+// ---------- Intro ----------
+requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('loaded'), 60));
+document.body.classList.add('loaded');
+
+// ---------- Split statement into words for scroll-linked reveal ----------
+(function splitStatement(){
+  const el = $('statement');
+  const words = el.textContent.trim().split(/\s+/);
+  el.textContent = '';
+  words.forEach((w, i) => {
+    const span = document.createElement('span');
+    span.className = 'w';
+    span.textContent = w;
+    el.appendChild(span);
+    if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+  });
+})();
+const statementWords = [...document.querySelectorAll('#statement .w')];
+
+// ---------- Hero stop selection ----------
+function moveIndicator(btn){
+  ind.style.width = btn.offsetWidth + 'px';
+  ind.style.transform = `translateX(${btn.offsetLeft}px)`;
+}
+function paintHero(key){
+  const s = STOPS[key];
+  $('hTitle').textContent = s.title;
+  $('hWhen').textContent = s.when;
+  $('hTime').textContent = s.time;
+  $('hLede').textContent = s.lede;
+  $('hCta').firstChild.textContent = s.cta + ' ';
+  $('hCal').hidden = !s.calendar;
+  if (s.media === 'video') {
+    hero.classList.add('is-video'); hero.classList.remove('is-img');
+    if (!reduceMotion) heroVideo.play().catch(() => {});
+    heroVideo.currentTime = heroVideo.currentTime || 0;
+  } else {
+    hero.classList.add('is-img'); hero.classList.remove('is-video');
+    heroVideo.pause();
+    heroImg.src = s.img;
+  }
+  stopButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stop === key)));
+  moveIndicator(stopButtons.find(b => b.dataset.stop === key));
+  fitBig();
+}
+// Size "ABOVE THE ORDINARY" so it is exactly as wide as the title, edge to edge.
+function fitBig(){
+  const big = document.querySelector('.hero-big');
+  const phrase = $('hBig');
+  const target = $('hTitle').getBoundingClientRect().width;
+  if (!big || !phrase || !target) return;
+  big.style.fontSize = '100px';
+  const natural = phrase.getBoundingClientRect().width;
+  if (natural) big.style.fontSize = (100 * target / natural) + 'px';
+}
+window.addEventListener('resize', fitBig);
+if (document.fonts) document.fonts.ready.then(fitBig);
+function selectStop(key){
+  if (key === current) return;
+  current = key;
+  if (reduceMotion) { paintHero(key); return; }
+  heroContent.classList.add('out');
+  clearTimeout(swapTimer);
+  swapTimer = setTimeout(() => {
+    paintHero(key);
+    setTimeout(() => heroContent.classList.remove('out'), 40);
+  }, 420);
+}
+stopButtons.forEach(b => b.addEventListener('click', () => selectStop(b.dataset.stop)));
+window.addEventListener('resize', () => moveIndicator(stopButtons.find(b => b.getAttribute('aria-pressed') === 'true')));
+paintHero('bh');
+
+// ---------- Calendar (.ics) ----------
+$('hCal').addEventListener('click', () => {
+  const ics = [
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Private Invitation//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    'UID:beverly-hills-2027-02-10@privateinvestorcircle.com',
+    'DTSTAMP:20261223T000000Z',
+    'DTSTART;TZID=America/Los_Angeles:20270210T113000',
+    'DTEND;TZID=America/Los_Angeles:20270210T133000',
+    'SUMMARY:A private afternoon · Beverly Hills',
+    'LOCATION:Beverly Hills Showroom\\, Beverly Hills\\, California',
+    'DESCRIPTION:Invitation only. The address is sent with your confirmation.',
+    'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
+  const url = URL.createObjectURL(new Blob([ics], { type:'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a');
+  a.href = url; a.download = 'beverly-hills-invitation.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// ---------- Reveal on scroll ----------
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: .18, rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('.reveal, .details, .split, .air-title').forEach(el => io.observe(el));
+
+// ---------- Experiences: guided chapters ----------
+const EXPS = [
+  { t:'Chef-prepared table', d:'Dishes prepared on site by a private chef.', tba:'' },
+  { t:'Wine tasting', d:'A guided tasting with a sommelier.', tba:'' },
+  { t:'Athlete & celebrity lounge', d:'Unhurried time with guests from sport and entertainment.', tba:'Guests to be announced' },
+  { t:'Fireside chat', d:'A seated conversation on a theme that will be announced, on the showroom stage.', tba:'Speaker and topic to be announced' }
+];
+const expSec = $('experiences');
+const expBody = $('expBody');
+const expMedia = $('expMedia');
+const expImgs = [...expMedia.querySelectorAll('img')];
+const expNav = $('expNav');
+const expPanel = $('expPanel');
+const expPlay = $('expPlay');
+const EXP_DUR = 6500;
+expSec.style.setProperty('--dur', EXP_DUR + 'ms');
+let eIdx = 0, eTimer = null, eUserPaused = false, eHover = false, eFocus = false, eInView = false, eSwapTimer = null;
+const eReduce = reduceMotion;
+
+expNav.innerHTML = EXPS.map((x, i) => `
+  <li><button type="button" aria-pressed="${i === 0}" data-i="${i}">
+    <span class="nn">${String(i + 1).padStart(2, '0')}</span>
+    <span class="nt">${x.t}</span>
+    <span class="bar"><i></i></span>
+  </button></li>`).join('');
+const navBtns = [...expNav.querySelectorAll('button')];
+
+function paintPanel(i){
+  const x = EXPS[i];
+  $('pN').textContent = String(i + 1).padStart(2, '0');
+  $('pTitle').textContent = x.t;
+  $('pText').textContent = x.d;
+  const tba = $('pTba');
+  tba.textContent = x.tba; tba.hidden = !x.tba;
+  $('expCount').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(EXPS.length).padStart(2, '0');
+}
+function resetBar(){
+  navBtns.forEach(b => b.classList.remove('run'));
+  void navBtns[eIdx].offsetWidth;
+  if (!eReduce && eInView && !eUserPaused && !eHover && !eFocus) navBtns[eIdx].classList.add('run');
+}
+function eIsPaused(){ return eUserPaused || eHover || eFocus || document.hidden || !eInView; }
+function restartTimer(){
+  clearTimeout(eTimer);
+  expNav.classList.toggle('paused', eIsPaused());
+  if (eReduce || eIsPaused()) return;
+  eTimer = setTimeout(() => go(eIdx + 1), EXP_DUR);
+  resetBar();
+}
+function go(i){
+  eIdx = (i + EXPS.length) % EXPS.length;
+  expImgs.forEach((im, k) => im.classList.toggle('on', k === eIdx));
+  navBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === eIdx)));
+  clearTimeout(eSwapTimer);
+  expPanel.classList.add('out');
+  eSwapTimer = setTimeout(() => { paintPanel(eIdx); expPanel.classList.remove('out'); }, 260);
+  restartTimer();
+}
+navBtns.forEach(b => b.addEventListener('click', () => go(Number(b.dataset.i))));
+$('expPrev').addEventListener('click', () => go(eIdx - 1));
+$('expNext').addEventListener('click', () => go(eIdx + 1));
+expPlay.addEventListener('click', () => {
+  eUserPaused = !eUserPaused;
+  expPlay.textContent = eUserPaused ? 'Play' : 'Pause';
+  expPlay.setAttribute('aria-label', eUserPaused ? 'Play the sequence' : 'Pause the sequence');
+  expPlay.setAttribute('aria-pressed', String(eUserPaused));
+  restartTimer();
+});
+document.addEventListener('visibilitychange', restartTimer);
+expSec.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(eIdx + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(eIdx - 1); }
+});
+// Swipe on touch screens
+let swipeX = null;
+expMedia.addEventListener('pointerdown', e => { swipeX = e.clientX; });
+expMedia.addEventListener('pointerup', e => {
+  if (swipeX === null) return;
+  const dx = e.clientX - swipeX; swipeX = null;
+  if (Math.abs(dx) > 40) go(eIdx + (dx < 0 ? 1 : -1));
+});
+// Run only while the section is on screen
+new IntersectionObserver(entries => {
+  entries.forEach(en => { eInView = en.isIntersecting; restartTimer(); });
+}, { threshold: .35 }).observe(expSec);
+
+paintPanel(0);
+expNav.classList.toggle('paused', true);
+
+// ---------- Aircraft banner: repeat the photos so the loop is seamless ----------
+(function aircraftBanner(){
+  const track = document.querySelector('.marquee-track');
+  if (!track) return;
+  const copy = track.querySelector('.marquee-set').cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.querySelectorAll('img').forEach(im => im.alt = '');
+  track.appendChild(copy);
+})();
+
+// ---------- Scroll: progress, header, parallax, statement ----------
+const header = $('siteHeader');
+const progress = $('progress');
+const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
+const statementEl = $('statement');
+let ticking = false;
+function onScroll(){
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  header.classList.toggle('scrolled', y > 40);
+  if (!reduceMotion) {
+    parallaxEls.forEach(el => {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const center = r.top + r.height / 2 - innerHeight / 2;
+      el.style.transform = `translate3d(0, ${(-center * parseFloat(el.dataset.parallax)).toFixed(1)}px, 0)`;
+    });
+  }
+  const sr = statementEl.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, (innerHeight * .85 - sr.top) / (sr.height + innerHeight * .35)));
+  const lit = Math.round(p * statementWords.length);
+  statementWords.forEach((w, i) => w.classList.toggle('lit', i < lit));
+  ticking = false;
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
+
+// ---------- Magnetic buttons (fine pointers only) ----------
+if (matchMedia('(pointer:fine)').matches && !reduceMotion) {
+  document.querySelectorAll('.magnetic').forEach(btn => {
+    btn.addEventListener('pointermove', e => {
+      const r = btn.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) * .18;
+      const y = (e.clientY - (r.top + r.height / 2)) * .28;
+      btn.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
+    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+  });
+}
+
+// ---------- Reserve: Luma popup ----------
+const lumaModal = $('lumaModal');
+let lumaReturnFocus = null;
+function openLuma(){
+  lumaReturnFocus = document.activeElement;
+  lumaModal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('lumaClose').focus({ preventScroll: true });
+}
+function closeLuma(){
+  lumaModal.hidden = true;
+  document.body.style.overflow = '';
+  if (lumaReturnFocus) lumaReturnFocus.focus({ preventScroll: true });
+}
+$('lumaOpen').addEventListener('click', openLuma);
+// Every "Reserve" link in the header, hero and aircraft block opens the popup too.
+document.querySelectorAll('a[href="#reserve"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openLuma(); }));
+$('lumaClose').addEventListener('click', closeLuma);
+lumaModal.addEventListener('click', e => { if (e.target === lumaModal) closeLuma(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lumaModal.hidden) closeLuma(); });
+
+// ---------- Aero Ventures: animated stats ----------
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = n => n.toLocaleString('en-US');
+  document.querySelectorAll('.num[data-to]').forEach(n => { n.textContent = (n.dataset.prefix||'') + '0' + (n.dataset.suffix||''); });
+  function run(n){
+    const to = +n.dataset.to, pre = n.dataset.prefix||'', suf = n.dataset.suffix||'';
+    if (reduce) { n.textContent = pre + fmt(to) + suf; return; }
+    const dur = 1900, t0 = performance.now(), ease = t => 1 - Math.pow(1 - t, 3);
+    (function tick(now){
+      const p = Math.min((now - t0) / dur, 1);
+      n.textContent = pre + fmt(Math.round(to * ease(p))) + suf;
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const n = e.target.querySelector('.num[data-to]');
+    if (n) run(n);
+    io.unobserve(e.target);
+  }), { threshold: .3 });
+  document.querySelectorAll('.stat').forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>
