@@ -402,13 +402,6 @@ footer .legal p+p{margin-top:12px}
   </div>
 
   <div class="stops">
-    <div class="stops-bar" role="group" aria-label="Choose a gathering">
-      <span class="stops-ind" id="stopInd" aria-hidden="true"></span>
-      <button class="stop-chip" type="button" aria-pressed="true" data-stop="bh"><span>Beverly Hills</span><small>Feb 10, 2027</small></button>
-      <button class="stop-chip" type="button" aria-pressed="false" data-stop="sf"><span>San Francisco</span><small>Date TBA</small></button>
-      <button class="stop-chip" type="button" aria-pressed="false" data-stop="sd"><span>San Diego</span><small>Date TBA</small></button>
-      <button class="stop-chip" type="button" aria-pressed="false" data-stop="mon"><span>Monterey</span><small>Date TBA</small></button>
-    </div>
   </div>
 </section>
 
@@ -638,10 +631,6 @@ const heroVideo = $('heroVideo');
 heroVideo.addEventListener('ended', () => { heroVideo.currentTime = 0; heroVideo.play().catch(() => {}); });
 const heroImg = $('heroImg');
 const heroContent = $('heroContent');
-const stopButtons = [...document.querySelectorAll('.stop-chip')];
-const ind = $('stopInd');
-let current = 'bh';
-let swapTimer = null;
 
 // ---------- Intro ----------
 requestAnimationFrame(() => setTimeout(() => document.documentElement.classList.add('loaded'), 60));
@@ -662,11 +651,6 @@ document.body.classList.add('loaded');
 })();
 const statementWords = [...document.querySelectorAll('#statement .w')];
 
-// ---------- Hero stop selection ----------
-function moveIndicator(btn){
-  ind.style.width = btn.offsetWidth + 'px';
-  ind.style.transform = `translateX(${btn.offsetLeft}px)`;
-}
 function paintHero(key){
   const s = STOPS[key];
   $('hTitle').textContent = s.title;
@@ -684,8 +668,6 @@ function paintHero(key){
     heroVideo.pause();
     heroImg.src = s.img;
   }
-  stopButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stop === key)));
-  moveIndicator(stopButtons.find(b => b.dataset.stop === key));
   fitBig();
 }
 // Size "ABOVE THE ORDINARY" so it is exactly as wide as the title, edge to edge.
@@ -700,19 +682,6 @@ function fitBig(){
 }
 window.addEventListener('resize', fitBig);
 if (document.fonts) document.fonts.ready.then(fitBig);
-function selectStop(key){
-  if (key === current) return;
-  current = key;
-  if (reduceMotion) { paintHero(key); return; }
-  heroContent.classList.add('out');
-  clearTimeout(swapTimer);
-  swapTimer = setTimeout(() => {
-    paintHero(key);
-    setTimeout(() => heroContent.classList.remove('out'), 40);
-  }, 420);
-}
-stopButtons.forEach(b => b.addEventListener('click', () => selectStop(b.dataset.stop)));
-window.addEventListener('resize', () => moveIndicator(stopButtons.find(b => b.getAttribute('aria-pressed') === 'true')));
 paintHero('bh');
 
 // ---------- Calendar (.ics) ----------
