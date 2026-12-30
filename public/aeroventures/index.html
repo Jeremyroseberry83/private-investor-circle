@@ -111,7 +111,7 @@ em{font-style:italic}
 .seam.ll{--up:#0D0E11;--dn:#0D0E11}
 .seam.dd{--up:#F4F1EA;--dn:#F4F1EA}
 .seam.dl{--up:#F4F1EA;--dn:#0D0E11}
-.seam-in{position:absolute;left:0;right:0;top:-60px;height:120px;pointer-events:none}
+.seam-in{position:absolute;left:0;right:0;top:-60px;height:120px;pointer-events:none;overflow:hidden}
 .seam-line{position:absolute;left:0;right:0;top:60px;height:1px;background:linear-gradient(90deg,transparent,rgba(91,100,116,.6) 22%,rgba(91,100,116,.6) 78%,transparent)}
 .seam-glow{position:absolute;left:50%;top:60px;width:460px;height:150px;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(185,198,216,.3),transparent 70%)}
 .seam-mark{position:absolute;left:50%;top:60px;width:40px;height:40px;transform:translate(-50%,-50%);overflow:visible}
@@ -256,7 +256,7 @@ em{font-style:italic}
 .reserve-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:90px;align-items:center;position:relative;max-width:1180px}
 .reserve-art{margin:0;position:relative}
 .reserve-art img{display:block;width:100%;height:auto;border:1px solid rgba(13,14,17,.08);box-shadow:0 40px 80px -30px rgba(7,16,28,.5)}
-@media (max-width:900px){.reserve-grid{grid-template-columns:1fr;gap:56px}.reserve-art{max-width:520px}}
+@media (max-width:900px){.reserve-grid{grid-template-columns:1fr;gap:56px}.reserve-art{max-width:520px}.reserve{background:#FBFAF6}}
 .reserve h2{font-size:clamp(48px,5.6vw,84px);margin:18px 0 22px}
 .reserve .btn-solid{background:var(--navy);color:var(--cloud)}
 /* fine grain over the section */
@@ -306,9 +306,11 @@ footer .legal p+p{margin-top:12px}
 @media (max-width:760px){
   body{font-size:16px}
   .wrap{padding:0 22px}
-  .site-header{padding:18px 22px}
+  .site-header{padding:18px 22px;gap:12px}
   .site-header.scrolled{padding:12px 22px}
+  .brand img{height:17px}
   .nav a:not(.nav-cta){display:none}
+  .nav-cta{padding:9px 14px!important;font-size:10.5px;letter-spacing:.14em}
   .hero-content{padding:0 22px 150px}
   .hero-title{font-size:clamp(60px,21vw,110px)}
   .hero-sub{font-size:12.5px;letter-spacing:.14em}
