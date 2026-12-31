@@ -538,7 +538,7 @@ p{color:var(--ink-2)}
         <p class="eyebrow reveal">Use of funds</p>
         <h2 class="reveal" style="--d:.1s;margin-top:18px">Every dollar<br>builds value.</h2>
       </div>
-      <div class="funds-total reveal" style="--d:.15s"><span class="count" data-to="2500000" data-prefix="$">$0</span></div>
+      <div class="funds-total reveal" style="--d:.15s"><span class="funds-count">$0</span></div>
     </div>
     <p class="lede reveal" style="--d:.2s">Proving the concept means making gear before sponsors pay, so Rotten America carries upfront manufacturing costs itself. Every line adds something the next investor or a future buyer would pay for.</p>
     <div class="stack" id="stack" aria-hidden="true">
@@ -924,6 +924,22 @@ p{color:var(--ink-2)}
   window.addEventListener('resize',()=>{ if(radius()!==builtFor) build(); moveKnob(); });
 
   build(); moveKnob(); restart();
+})();
+
+/* use of funds: step the total up in chunks */
+(function(){
+  const el=document.querySelector('.funds-count'); if(!el) return;
+  const steps=[100,1000,10000,100000,500000,1000000,1500000,2000000,2500000];
+  const fmt=n=>'$'+n.toLocaleString('en-US');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ran=false;
+  function run(){
+    if(ran) return; ran=true;
+    if(reduce){ el.textContent=fmt(steps[steps.length-1]); return; }
+    steps.forEach((n,i)=>setTimeout(()=>{ el.textContent=fmt(n); }, 700 + i*650));
+  }
+  const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ run(); io.disconnect(); } }); },{threshold:.5});
+  io.observe(el);
 })();
 </script>
 </body>
