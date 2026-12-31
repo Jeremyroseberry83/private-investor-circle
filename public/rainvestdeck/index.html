@@ -318,23 +318,6 @@ p{color:var(--ink-2)}
 .section.tint-lilac .vert{background:#FFFFFF}
 .v-note{color:var(--mute)}
 
-/* interactive play section */
-.play-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
-.play-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
-.play-card h3{font-family:var(--display);font-size:26px;text-transform:uppercase;margin-bottom:16px}
-.g-items{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.g-item{font:600 14px var(--sans);padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:grab;touch-action:none;user-select:none}
-.g-item.sel{background:var(--ink);color:var(--paper)}
-.g-cash{background:#E4EDE2;border-color:#2E7A39}
-.g-zone{border:1.5px dashed #9A93A8;border-radius:12px;padding:18px;min-height:70px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 14px var(--sans);color:var(--ink-2);background:transparent;margin-bottom:10px;transition:background .2s,border-color .2s}
-.g-zone.hot{background:#ECE7FA;border-color:var(--purple)}
-.g-causes .g-zone{min-height:54px}
-.g-out{margin-top:14px;min-height:64px;font-size:15px;line-height:1.5;color:var(--ink-2)}
-.g-out .big{font-family:var(--display);font-size:1.6em;line-height:1;color:var(--purple)}
-.g-out .cname{display:block;font-family:var(--display);font-size:24px;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
-.g-ghost{position:fixed;left:0;top:0;pointer-events:none;z-index:999;transform:translate(-50%,-50%);font:600 14px var(--sans);padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--paper);box-shadow:0 10px 24px rgba(0,0,0,.25)}
-.fine{margin-top:22px;font-size:13px;color:var(--ink-2)}
-@media (max-width:900px){.play-grid{grid-template-columns:1fr}}
 
 /* leadership card */
 .lead-card{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:48px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:40px}
@@ -345,6 +328,57 @@ p{color:var(--ink-2)}
 .lead-body .name{font-family:var(--display);font-size:clamp(40px,5vw,62px);text-transform:uppercase;line-height:1;margin:10px 0 18px;font-weight:400}
 .lead-body .bio{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:52ch}
 @media (max-width:900px){.lead-card{grid-template-columns:1fr;gap:0}.lead-photo img{min-height:0;aspect-ratio:4/5;height:auto}.lead-body{padding:28px}}
+
+/* ----- Try Civic Tap ----- */
+.tap-stage{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center;margin-top:44px;position:relative}
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+.phone{width:300px;height:616px;border-radius:52px;padding:11px;background:linear-gradient(150deg,#4a4852 0%,#15141a 38%,#2c2a32 62%,#0d0c11 100%);box-shadow:0 46px 80px -32px rgba(22,20,26,.6),inset 0 0 0 1.5px #5a5762;position:relative}
+.phone::after{content:"";position:absolute;inset:11px;border-radius:42px;background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 35%);pointer-events:none}
+.p-screen{position:relative;width:100%;height:100%;border-radius:42px;overflow:hidden;background:radial-gradient(120% 70% at 18% 0%,#ECE7FA 0%,#E4EDE2 48%,#F5E3DF 100%)}
+.p-island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:94px;height:28px;border-radius:20px;background:#000;z-index:2}
+.p-status{position:absolute;top:16px;left:30px;right:30px;display:flex;justify-content:space-between;font:600 13px var(--sans);color:var(--ink)}
+.p-time{position:absolute;top:72px;left:0;right:0;text-align:center;font-family:var(--display);font-size:86px;line-height:1;color:var(--ink)}
+.p-time small{display:block;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-top:6px}
+.p-card{position:absolute;top:262px;left:16px;right:16px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:22px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 24px -14px rgba(22,20,26,.25)}
+.p-card img{width:52px;height:auto;flex:none}
+.p-card b{display:block;font:600 14px var(--sans);color:var(--ink)}
+.p-card span{display:block;font:400 12.5px/1.4 var(--sans);color:var(--ink-2);margin-top:2px}
+.p-slide{position:absolute;left:16px;right:16px;bottom:56px;height:60px;border-radius:999px;background:rgba(22,20,26,.9);overflow:hidden}
+.p-label{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:600 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#F6F3EE;pointer-events:none;transition:opacity .2s}
+.p-knob{position:absolute;left:6px;top:6px;width:48px;height:48px;border-radius:50%;background:#F6F3EE;box-shadow:0 4px 12px rgba(0,0,0,.3);pointer-events:none;transition:transform .05s linear}
+.p-knob::after{content:"";position:absolute;left:19px;top:17px;width:8px;height:8px;border-top:2px solid var(--purple);border-right:2px solid var(--purple);transform:rotate(45deg)}
+.p-slide input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;z-index:3}
+.p-home{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:5px;background:var(--ink)}
+.p-cap{font:500 13px var(--sans);color:var(--ink-2);text-align:center}
+.ring-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:440px}
+.ring-stage{position:relative;width:100%;height:300px;perspective:1100px}
+.ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ring-item{position:absolute;left:-100px;top:-125px;width:200px;height:250px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 40px -22px rgba(22,20,26,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer;padding:16px;transition:box-shadow .4s,border-color .4s}
+.ring-item svg{width:124px;height:124px}
+.ring-item span{font:600 14px var(--sans);color:var(--ink)}
+.ring-item.front{border-color:var(--purple);box-shadow:0 30px 60px -20px rgba(106,73,201,.5)}
+.ring-name{margin-top:12px;font-family:var(--display);font-size:30px;text-transform:uppercase;color:var(--ink);text-align:center}
+.ring-dots{display:flex;gap:9px;margin-top:16px;justify-content:center}
+.ring-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#CFC8DC;cursor:pointer;transition:background .3s,transform .3s}
+.ring-dots button.on{background:var(--purple);transform:scale(1.25)}
+.tap-pop{position:absolute;left:50%;top:50%;width:min(400px,92%);background:var(--ink);color:var(--paper);border-radius:24px;padding:30px 30px 26px;box-shadow:0 50px 90px -30px rgba(22,20,26,.7);opacity:0;pointer-events:none;transform:translate(-50%,-46%) scale(.94);transition:opacity .35s,transform .45s cubic-bezier(.2,.7,.2,1);z-index:30}
+.tap-pop.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.pop-x{position:absolute;top:12px;right:14px;background:none;border:0;color:#CFC8E4;font-size:26px;line-height:1;cursor:pointer;padding:6px}
+.pop-k{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#BBB3E8}
+.tap-pop h3{font-family:var(--display);font-size:40px;text-transform:uppercase;line-height:1;margin:12px 0 14px;font-weight:400;color:var(--paper)}
+.pop-body{font-size:16px;line-height:1.6;color:#E6E1F2}
+.pop-note{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:#BDB6D2}
+.cf{position:fixed;width:9px;height:13px;border-radius:2px;pointer-events:none;z-index:999;animation:cf 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes cf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (max-width:900px){
+  .tap-stage{grid-template-columns:1fr;gap:34px}
+  .phone{width:270px;height:556px}
+  .p-time{font-size:74px;top:64px}
+  .ring-stage{height:260px}
+  .ring-item{width:170px;height:220px;left:-85px;top:-110px}
+  .ring-item svg{width:100px;height:100px}
+}
+@media (prefers-reduced-motion:reduce){.ring,.ring-item,.tap-pop,.cf{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -409,34 +443,45 @@ p{color:var(--ink-2)}
   </div>
 </section>
 
-<section class="section" id="play">
+<section class="section" id="tap">
   <div class="wrap">
-    <p class="eyebrow reveal">Try it</p>
-    <h2 class="reveal" style="--d:.1s;margin-top:18px">Drag it. Tap it.<br>See where it lands.</h2>
-    <p class="lede reveal" style="--d:.2s">A quick taste of the supporter experience. Drag an item onto its target, or tap the item and then tap the target.</p>
-    <div class="play-grid">
-      <div class="play-card reveal" style="--d:.05s">
-        <h3>What goes on the plate?</h3>
-        <div class="g-items">
-          <button class="g-item" data-item data-game="plate" data-food="soda">Soda</button>
-          <button class="g-item" data-item data-game="plate" data-food="chips">Chips</button>
-          <button class="g-item" data-item data-game="plate" data-food="apples">Apples</button>
-          <button class="g-item" data-item data-game="plate" data-food="oatmeal">Oatmeal</button>
+    <p class="eyebrow reveal">Try Civic Tap</p>
+    <h2 class="reveal" style="--d:.1s;margin-top:18px">Slide to tap.<br>See what it powers.</h2>
+    <p class="lede reveal" style="--d:.2s">Civic Tap works with any phone and nothing to download. Pick an item, slide the phone to tap it, and see the campaign that tap supports.</p>
+    <div class="tap-stage reveal" id="tapStage" style="--d:.25s">
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="p-screen">
+            <div class="p-island"></div>
+            <div class="p-status"><span>9:41</span><span>100%</span></div>
+            <div class="p-time">9:41<small>Civic Tap</small></div>
+            <div class="p-card">
+              <img src="images/rotten-america-logo.png" alt="">
+              <div><b>Ready to tap</b><span>Hold your phone to any RA item.</span></div>
+            </div>
+            <div class="p-slide" id="slideBar">
+              <span class="p-label" id="slideLabel">Slide to tap</span>
+              <span class="p-knob" id="slideKnob" aria-hidden="true"></span>
+              <input type="range" id="slide" min="0" max="100" step="5" value="0" aria-label="Slide to tap the featured item">
+            </div>
+            <div class="p-home"></div>
+          </div>
         </div>
-        <div class="g-zone" data-drop="plate">The plate</div>
-        <div class="g-out" id="plateOut" aria-live="polite">Put something on the plate.</div>
+        <p class="p-cap">Nothing to download. Any phone works.</p>
       </div>
-      <div class="play-card reveal" style="--d:.15s">
-        <h3>Where does a dollar go?</h3>
-        <div class="g-items">
-          <button class="g-item g-cash" data-item data-game="cause">$1 bill</button>
+      <div class="ring-wrap">
+        <div class="ring-stage" id="ringStage">
+          <div class="ring" id="ring"></div>
         </div>
-        <div class="g-causes">
-          <div class="g-zone" data-drop="cause" data-cause="hospital">Heal the Hospital</div>
-          <div class="g-zone" data-drop="cause" data-cause="cafeteria">Clean the Cafeteria</div>
-          <div class="g-zone" data-drop="cause" data-cause="campus">Plastic-Free Campus</div>
-        </div>
-        <div class="g-out" id="causeOut" aria-live="polite">Send the dollar to a campaign.</div>
+        <p class="ring-name" id="ringName">Wristband</p>
+        <div class="ring-dots" id="ringDots"></div>
+      </div>
+      <div class="tap-pop" id="tapPop" role="dialog" aria-live="polite" aria-labelledby="popTitle">
+        <button class="pop-x" id="popX" type="button" aria-label="Close">&times;</button>
+        <p class="pop-k">Tap registered &middot; <span id="popItem">Wristband</span></p>
+        <h3 id="popTitle">Heal the Hospital</h3>
+        <p class="pop-body" id="popBody"></p>
+        <p class="pop-note">Every tap is a verified count for the cause and the sponsor.</p>
       </div>
     </div>
     <p class="fine reveal">Illustration only. No money is collected or moved on this page.</p>
@@ -776,80 +821,106 @@ p{color:var(--ink-2)}
   vio.observe(document.getElementById('venn'));
 })();
 
-/* interactive play: drag or tap */
+
+/* Try Civic Tap: slide the phone to tap a rotating item */
 (function(){
-  const FOOD={
-    soda:'Soda is ultra-processed. Ultra-processed food makes up <span class="big">55%</span> of American calories (CDC, 2021–23).',
-    chips:'Chips are ultra-processed. Ultra-processed food makes up <span class="big">55%</span> of American calories (CDC, 2021–23).',
-    apples:'Apples are whole food. Yet <span class="big">55%</span> of American calories still come from ultra-processed food (CDC, 2021–23).',
-    oatmeal:'Plain oatmeal is minimally processed. Yet <span class="big">55%</span> of American calories still come from ultra-processed food (CDC, 2021–23).'
-  };
-  const CAUSE={
-    hospital:'<span class="cname">Heal the Hospital</span>Challenge hospitals to remove fast food, end seed-oil cafeterias and phase out toxic packaging.',
-    cafeteria:'<span class="cname">Clean the Cafeteria</span>Reform school and university lunch programs, ban specific additives and partner with clean-food suppliers.',
-    campus:'<span class="cname">Plastic-Free Campus</span>Eliminate single-use plastics from major institutions, replaced with compostable or reusable options.'
-  };
-  const OUT={plate:document.getElementById('plateOut'), cause:document.getElementById('causeOut')};
-  let selected=null, drag=null;
+  const ITEMS=[
+    {name:'Wristband',svg:'<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="8" y="46" width="104" height="28" rx="14" fill="#6A49C9"/><circle cx="60" cy="60" r="11" fill="#F6F3EE"/><path d="M55 60a5 5 0 0 1 10 0M52 60a8 8 0 0 1 16 0" fill="none" stroke="#6A49C9" stroke-width="2"/></svg>'},
+    {name:'Keychain',svg:'<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="24" r="11" fill="none" stroke="#16141A" stroke-width="4"/><path d="M60 35v19" stroke="#16141A" stroke-width="4"/><rect x="40" y="54" width="40" height="52" rx="10" fill="#2E7A39"/><circle cx="60" cy="72" r="5" fill="#F6F3EE"/></svg>'},
+    {name:'Wearable',svg:'<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="26" width="76" height="68" rx="16" fill="#C1272D"/><rect x="46" y="48" width="28" height="22" rx="4" fill="#F6F3EE"/><path d="M52 54h16M52 60h16" stroke="#C1272D" stroke-width="2"/><path d="M84 58a10 10 0 0 1 0 12" fill="none" stroke="#F6F3EE" stroke-width="2"/></svg>'},
+    {name:'Hoodie',svg:'<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M46 20Q60 30 74 20L92 30L108 50L98 62L88 56L88 104L32 104L32 56L22 62L12 50L28 30Z" fill="#16141A"/><path d="M46 20Q60 40 74 20" fill="none" stroke="#3A3840" stroke-width="3"/><path d="M52 66h16" stroke="#3A3840" stroke-width="3" stroke-linecap="round"/><rect x="50" y="72" width="20" height="14" rx="3" fill="#2E2C35"/></svg>'},
+    {name:'T-shirt',svg:'<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M44 20Q60 32 76 20L100 32L110 54L96 62L88 52L88 104L32 104L32 52L24 62L10 54L20 32Z" fill="#ECE7FA" stroke="#6A49C9" stroke-width="2.5" stroke-linejoin="round"/><rect x="48" y="66" width="24" height="6" rx="3" fill="#6A49C9"/></svg>'},
+    {name:'Water bottle',svg:'<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="50" y="10" width="20" height="14" rx="3" fill="#16141A"/><rect x="42" y="22" width="36" height="84" rx="14" fill="#2E7A39"/><rect x="46" y="54" width="28" height="30" rx="4" fill="#F6F3EE"/><rect x="50" y="62" width="20" height="3" fill="#2E7A39"/><rect x="50" y="70" width="14" height="3" fill="#2E7A39"/></svg>'}
+  ];
+  const INIT=[
+    {t:'Heal the Hospital',b:'Challenge hospitals to remove fast food, end seed-oil cafeterias and phase out toxic packaging.'},
+    {t:'Clean the Cafeteria',b:'Reform school and university lunch programs, ban specific additives and partner with clean-food suppliers.'},
+    {t:'Plastic-Free Campus',b:'Eliminate single-use plastics from major institutions, replaced with compostable or reusable options.'},
+    {t:'Protect the Watershed',b:'Local campaigns holding industrial polluters accountable for waterway and soil contamination.'},
+    {t:'The Clean List',b:'A transparent, constantly updated registry of brands doing right. Inclusion is earned through audit, not bought.'},
+    {t:'Civic Duty Challenges',b:'Monthly individual challenges. Completion earns points and community recognition.'},
+    {t:'Better Matchday',b:'Work with venues to bring real, clean food and less single-use plastic to the stands.'}
+  ];
+  const ring=document.getElementById('ring'), dots=document.getElementById('ringDots'),
+        nameEl=document.getElementById('ringName'), stage=document.getElementById('ringStage'),
+        slide=document.getElementById('slide'), knob=document.getElementById('slideKnob'),
+        label=document.getElementById('slideLabel'), pop=document.getElementById('tapPop'),
+        tapStage=document.getElementById('tapStage');
+  if(!ring||!slide) return;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N=ITEMS.length, STEP=360/N;
+  let R=0, cur=0, popI=-1, timer=null, builtFor=null;
 
-  function drop(zone, item){
-    if(item.dataset.game==='plate'){ OUT.plate.innerHTML=FOOD[item.dataset.food]; }
-    else { OUT.cause.innerHTML=CAUSE[zone.dataset.cause]; }
-    setSel(null);
+  function radius(){ return window.innerWidth<900 ? 150 : 230; }
+  function show(i,user){
+    cur=(i+N)%N;
+    ring.style.transform='rotateY('+(-cur*STEP)+'deg)';
+    [].forEach.call(ring.children,(b,k)=>b.classList.toggle('front',k===cur));
+    [].forEach.call(dots.children,(d,k)=>d.classList.toggle('on',k===cur));
+    nameEl.textContent=ITEMS[cur].name;
+    if(user) restart();
   }
-  function setSel(item){
-    selected=item;
-    document.querySelectorAll('[data-item]').forEach(i=>i.classList.toggle('sel', i===item));
-    document.querySelectorAll('[data-drop]').forEach(z=>z.classList.toggle('hot', !!item && z.dataset.drop===item.dataset.game));
+  function restart(){ if(reduce) return; clearInterval(timer); timer=setInterval(()=>show(cur+1,false),3400); }
+  function build(){
+    R=radius(); builtFor=R;
+    ring.innerHTML=''; dots.innerHTML='';
+    ITEMS.forEach((it,i)=>{
+      const b=document.createElement('button');
+      b.type='button'; b.className='ring-item';
+      b.style.transform='rotateY('+(i*STEP)+'deg) translateZ('+R+'px)';
+      b.setAttribute('aria-label', it.name);
+      b.innerHTML=it.svg+'<span>'+it.name+'</span>';
+      b.addEventListener('click',()=>{ if(i===cur) doTap(); else show(i,true); });
+      ring.appendChild(b);
+      const d=document.createElement('button');
+      d.type='button'; d.setAttribute('aria-label','Show '+it.name);
+      d.addEventListener('click',()=>show(i,true));
+      dots.appendChild(d);
+    });
+    show(cur,false);
   }
-  function zoneFor(x,y){
-    const el=document.elementFromPoint(x,y);
-    return el ? el.closest('[data-drop]') : null;
+  function confetti(el){
+    if(reduce) return;
+    const r=el.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+    const cols=['#6A49C9','#2E7A39','#C1272D','#16141A','#BBB3E8','#E4EDE2','#F5E3DF'];
+    for(let k=0;k<56;k++){
+      const p=document.createElement('span'); p.className='cf';
+      const a=Math.random()*Math.PI*2, d=120+Math.random()*190;
+      p.style.left=cx+'px'; p.style.top=cy+'px'; p.style.background=cols[k%cols.length];
+      p.style.setProperty('--dx',(Math.cos(a)*d)+'px');
+      p.style.setProperty('--dy',(Math.sin(a)*d+150)+'px');
+      p.style.setProperty('--r',(Math.random()*720-360)+'deg');
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),1500);
+    }
+  }
+  function doTap(){
+    confetti(ring.children[cur]);
+    popI=(popI+1)%INIT.length;
+    document.getElementById('popItem').textContent=ITEMS[cur].name;
+    document.getElementById('popTitle').textContent=INIT[popI].t;
+    document.getElementById('popBody').textContent=INIT[popI].b;
+    pop.classList.add('on');
+  }
+  function moveKnob(){
+    const w=document.getElementById('slideBar').clientWidth;
+    const v=+slide.value;
+    knob.style.transform='translateX('+(v/100*(w-60))+'px)';
+    label.style.opacity=String(Math.max(0,1-v/60));
   }
 
-  document.querySelectorAll('[data-item]').forEach(item=>{
-    item.addEventListener('pointerdown', e=>{
-      drag={item, x:e.clientX, y:e.clientY, moved:false, ghost:null};
-      item.setPointerCapture(e.pointerId);
-    });
-    item.addEventListener('pointermove', e=>{
-      if(!drag || drag.item!==item) return;
-      if(!drag.moved && Math.hypot(e.clientX-drag.x, e.clientY-drag.y)>6){
-        drag.moved=true;
-        const g=document.createElement('div');
-        g.className='g-ghost'; g.textContent=item.textContent;
-        document.body.appendChild(g); drag.ghost=g;
-        setSel(item);
-      }
-      if(drag.ghost){
-        drag.ghost.style.left=e.clientX+'px'; drag.ghost.style.top=e.clientY+'px';
-        const z=zoneFor(e.clientX,e.clientY);
-        document.querySelectorAll('[data-drop]').forEach(n=>n.classList.toggle('hot', n===z && z.dataset.drop===item.dataset.game));
-      }
-    });
-    item.addEventListener('pointerup', e=>{
-      if(!drag || drag.item!==item) return;
-      if(drag.moved){
-        const z=zoneFor(e.clientX,e.clientY);
-        if(z && z.dataset.drop===item.dataset.game) drop(z,item);
-        else setSel(null);
-        if(drag.ghost) drag.ghost.remove();
-      } else {
-        setSel(selected===item ? null : item);
-      }
-      drag=null;
-    });
-    item.addEventListener('pointercancel', ()=>{ if(drag && drag.ghost) drag.ghost.remove(); drag=null; setSel(null); });
-    // keyboard: Enter/Space toggles selection (keyboard clicks have detail 0)
-    item.addEventListener('click', e=>{ if(e.detail===0) setSel(selected===item ? null : item); });
-  });
+  stage.addEventListener('pointerenter',()=>clearInterval(timer));
+  stage.addEventListener('pointerleave',()=>restart());
+  stage.addEventListener('focusin',()=>clearInterval(timer));
+  stage.addEventListener('focusout',()=>restart());
+  document.getElementById('popX').addEventListener('click',()=>pop.classList.remove('on'));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') pop.classList.remove('on'); });
+  slide.addEventListener('input',moveKnob);
+  slide.addEventListener('change',()=>{ if(+slide.value>=95) doTap(); slide.value=0; moveKnob(); });
+  slide.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); doTap(); } });
+  window.addEventListener('resize',()=>{ if(radius()!==builtFor) build(); moveKnob(); });
 
-  document.querySelectorAll('[data-drop]').forEach(zone=>{
-    zone.setAttribute('role','button'); zone.tabIndex=0;
-    const act=()=>{ if(selected && selected.dataset.game===zone.dataset.drop) drop(zone, selected); };
-    zone.addEventListener('click', act);
-    zone.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
-  });
+  build(); moveKnob(); restart();
 })();
 </script>
 </body>
