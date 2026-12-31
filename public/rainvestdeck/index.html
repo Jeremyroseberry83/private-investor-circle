@@ -382,6 +382,16 @@ p{color:var(--ink-2)}
   .ring-item svg{width:100px;height:100px}
 }
 @media (prefers-reduced-motion:reduce){.ring,.ring-item,.tap-pop,.cf{transition:none!important;animation:none!important}}
+
+/* 12-month milestones */
+.milestones{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1.5px solid var(--ink)}
+.ms{padding:26px 26px 8px 0;position:relative}
+.ms + .ms{padding-left:26px;border-left:1px solid var(--line)}
+.ms-n{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--purple)}
+.ms h3{font-family:var(--display);font-size:28px;text-transform:uppercase;line-height:1;margin:14px 0 12px;font-weight:400;color:var(--ink)}
+.ms p{font-size:15.5px;line-height:1.55;color:var(--ink-2)}
+@media (max-width:900px){.milestones{grid-template-columns:1fr 1fr}.ms:nth-child(3){border-left:0;padding-left:0}.ms:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:560px){.milestones{grid-template-columns:1fr}.ms,.ms + .ms{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 </style>
 </head>
 <body>
@@ -625,18 +635,15 @@ p{color:var(--ink-2)}
 
 <section class="section" id="stage">
   <div class="wrap">
-    <div class="two" style="grid-template-columns:1fr">
-      <div class="panel reveal" style="--d:.1s">
-        <h3>12-month goals</h3>
-        <ul>
-          <li>4 paid sponsor activations, with renewal pricing tested</li>
-          <li>Verified taps across <span class="tbc">X</span> causes</li>
-          <li>Provisional patent converted to a full filing, with licensing conversations open</li>
-          <li>Ready for a next round based on revenue</li>
-        </ul>
-        <p class="note">These are targets, not promises or predictions of results.</p>
-      </div>
-    </div>
+    <p class="eyebrow reveal">Next 12 months</p>
+    <h2 class="reveal" style="--d:.1s;margin-top:18px">Four milestones<br>for the next round.</h2>
+    <ol class="milestones">
+      <li class="ms reveal" style="--d:.05s"><span class="ms-n">01</span><h3>Paid sponsors</h3><p>4 paid sponsor activations, with renewal pricing tested.</p></li>
+      <li class="ms reveal" style="--d:.12s"><span class="ms-n">02</span><h3>Verified reach</h3><p>Verified taps across <span class="tbc">X</span> causes.</p></li>
+      <li class="ms reveal" style="--d:.19s"><span class="ms-n">03</span><h3>Protected IP</h3><p>Provisional patent converted to a full filing, with licensing conversations open.</p></li>
+      <li class="ms reveal" style="--d:.26s"><span class="ms-n">04</span><h3>Next round</h3><p>Ready for a next round based on revenue.</p></li>
+    </ol>
+    <p class="fine reveal">These are targets, not promises or predictions of results.</p>
   </div>
 </section>
 
