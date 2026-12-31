@@ -394,6 +394,26 @@ p{color:var(--ink-2)}
 @media (max-width:900px){.milestones{grid-template-columns:1fr 1fr}.ms:nth-child(3){border-left:0;padding-left:0}.ms:nth-child(n+3){border-top:1px solid var(--line)}}
 @media (max-width:560px){.milestones{grid-template-columns:1fr}.ms,.ms + .ms{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 
+
+/* ----- mobile QA ----- */
+.swipe-hint{display:none;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#BBB3E8;margin-top:22px}
+.disc-h{cursor:pointer;list-style:none;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);font-weight:500;position:relative;padding-right:28px}
+.disc-h::-webkit-details-marker{display:none}
+.disc-h::after{content:"+";position:absolute;right:0;top:-2px;font-size:18px;color:var(--purple)}
+details[open].disc .disc-h::after{content:"−"}
+details.disc{display:block}
+details.disc > p{margin-top:12px}
+@media (min-width:561px){.disc-h{pointer-events:none}.disc-h::after{display:none}}
+@media (max-width:560px){
+  .swipe-hint{display:block}
+  .init{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:28px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .init::-webkit-scrollbar{display:none}
+  .init div{flex:0 0 84%;scroll-snap-align:start;min-height:0;padding:26px 22px}
+  .row>div:first-child{grid-column:1/-1}
+  .row{padding:16px 20px}
+}
+
+.pop-not{color:var(--red)}
 </style>
 </head>
 <body>
@@ -509,6 +529,7 @@ p{color:var(--ink-2)}
     <p class="eyebrow reveal">The movement</p>
     <h2 class="reveal" style="--d:.1s;margin-top:18px">Named campaigns.<br>Coordinated leverage.</h2>
     <p class="lede reveal" style="--d:.2s">Every campaign turns supporters into pressure on the institutions that shape what we eat, where we go and what we are exposed to.</p>
+    <p class="swipe-hint">Swipe to see all eight</p>
     <div class="init">
       
       <div class="reveal" style="--d:.05s"><h3>Heal the Hospital</h3><p>Challenge hospitals to remove fast food, end seed-oil cafeterias and phase out toxic packaging.</p></div>
@@ -577,7 +598,7 @@ p{color:var(--ink-2)}
   <div class="wrap who">
     <div>
       <p class="eyebrow reveal">Who we are</p>
-      <h2 class="reveal" style="--d:.1s;margin-top:18px">A movement, not<br>just a brand.</h2>
+      <h2 class="reveal" style="--d:.1s;margin-top:18px">A movement, <span class="pop-not">not</span><br>just a brand.</h2>
     </div>
     <p class="who-copy reveal" style="--d:.2s">We are a movement driving health and environmental reform in America. We are building at the intersection of sustainable apparel, accessories and civic technology. A new way to interact, engage and advocate for legislative change. Our goal is to empower Americans to take seamless, measurable and verifiable action that can’t be ignored.</p>
   </div>
@@ -746,13 +767,13 @@ p{color:var(--ink-2)}
 
 <section class="section" id="disclosures" style="padding-top:90px;padding-bottom:90px">
   <div class="wrap">
-    <div class="disc">
-      <h3>Important information for investors</h3>
+    <details class="disc" open>
+      <summary class="disc-h">Important information for investors</summary>
       <p>This page is for information only. It is not an offer to sell, or a request for an offer to buy, any security. Any investment will be made only through final legal documents. It is expected to be a private placement to accredited investors under Regulation D, Rule 506(b); the exemption is to be confirmed by counsel.</p>
       <p><strong>All investments carry risk.</strong> Investing in an early-stage, pre-revenue company is highly speculative, and you could lose your entire investment. A SAFE is not stock until it converts, carries no voting rights, and may never convert. It cannot easily be sold, and you should expect to hold it for an indefinite time.</p>
       <p>Goals, projections and market figures are forward-looking estimates, not guarantees. Each investor is responsible for their own due diligence and should consult their own legal, tax and financial advisors before investing.</p>
       <p>“Vote” refers to civic action, not a ballot. Rotten America is non-partisan.</p>
-    </div>
+    </details>
   </div>
 </section>
 
@@ -952,6 +973,9 @@ p{color:var(--ink-2)}
   const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ run(); io.disconnect(); } }); },{threshold:.5});
   io.observe(el);
 })();
+
+/* mobile: start with the investor disclosures collapsed */
+(function(){ const d=document.querySelector('details.disc'); if(d && window.innerWidth<=560) d.removeAttribute('open'); })();
 </script>
 </body>
 </html>
