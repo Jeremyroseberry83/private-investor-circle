@@ -317,6 +317,24 @@ p{color:var(--ink-2)}
 .vert:nth-child(3){border-top:4px solid var(--red)}
 .section.tint-lilac .vert{background:#FFFFFF}
 .v-note{color:var(--mute)}
+
+/* interactive play section */
+.play-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.play-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.play-card h3{font-family:var(--display);font-size:26px;text-transform:uppercase;margin-bottom:16px}
+.g-items{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.g-item{font:600 14px var(--sans);padding:10px 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:grab;touch-action:none;user-select:none}
+.g-item.sel{background:var(--ink);color:var(--paper)}
+.g-cash{background:#E4EDE2;border-color:#2E7A39}
+.g-zone{border:1.5px dashed #9A93A8;border-radius:12px;padding:18px;min-height:70px;display:flex;align-items:center;justify-content:center;text-align:center;font:600 14px var(--sans);color:var(--ink-2);background:transparent;margin-bottom:10px;transition:background .2s,border-color .2s}
+.g-zone.hot{background:#ECE7FA;border-color:var(--purple)}
+.g-causes .g-zone{min-height:54px}
+.g-out{margin-top:14px;min-height:64px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.g-out .big{font-family:var(--display);font-size:1.6em;line-height:1;color:var(--purple)}
+.g-out .cname{display:block;font-family:var(--display);font-size:24px;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.g-ghost{position:fixed;left:0;top:0;pointer-events:none;z-index:999;transform:translate(-50%,-50%);font:600 14px var(--sans);padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--paper);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.fine{margin-top:22px;font-size:13px;color:var(--ink-2)}
+@media (max-width:900px){.play-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -378,6 +396,40 @@ p{color:var(--ink-2)}
       <div class="stat reveal" style="--d:.35s"><div class="n"><span class="count" data-to="80" data-suffix="%">0%</span></div><p>of Americans consider whether a food is processed before buying it.</p><a href="https://ific.org/wp-content/uploads/2025-IFIC-Food-Health-Survey-Full-Report.pdf" target="_blank" rel="noopener">IFIC, 2025</a></div>
     </div>
     <p class="quote reveal">But people are waking up. Yet the causes and companies fighting back can’t show it’s working.</p>
+  </div>
+</section>
+
+<section class="section" id="play">
+  <div class="wrap">
+    <p class="eyebrow reveal">Try it</p>
+    <h2 class="reveal" style="--d:.1s;margin-top:18px">Drag it. Tap it.<br>See where it lands.</h2>
+    <p class="lede reveal" style="--d:.2s">A quick taste of the supporter experience. Drag an item onto its target, or tap the item and then tap the target.</p>
+    <div class="play-grid">
+      <div class="play-card reveal" style="--d:.05s">
+        <h3>What goes on the plate?</h3>
+        <div class="g-items">
+          <button class="g-item" data-item data-game="plate" data-food="soda">Soda</button>
+          <button class="g-item" data-item data-game="plate" data-food="chips">Chips</button>
+          <button class="g-item" data-item data-game="plate" data-food="apples">Apples</button>
+          <button class="g-item" data-item data-game="plate" data-food="oatmeal">Oatmeal</button>
+        </div>
+        <div class="g-zone" data-drop="plate">The plate</div>
+        <div class="g-out" id="plateOut" aria-live="polite">Put something on the plate.</div>
+      </div>
+      <div class="play-card reveal" style="--d:.15s">
+        <h3>Where does a dollar go?</h3>
+        <div class="g-items">
+          <button class="g-item g-cash" data-item data-game="cause">$1 bill</button>
+        </div>
+        <div class="g-causes">
+          <div class="g-zone" data-drop="cause" data-cause="hospital">Heal the Hospital</div>
+          <div class="g-zone" data-drop="cause" data-cause="cafeteria">Clean the Cafeteria</div>
+          <div class="g-zone" data-drop="cause" data-cause="campus">Plastic-Free Campus</div>
+        </div>
+        <div class="g-out" id="causeOut" aria-live="polite">Send the dollar to a campaign.</div>
+      </div>
+    </div>
+    <p class="fine reveal">Illustration only. No money is collected or moved on this page.</p>
   </div>
 </section>
 
@@ -706,6 +758,82 @@ p{color:var(--ink-2)}
     if (e.isIntersecting) { e.target.classList.add('in'); vio.unobserve(e.target); }
   }), { threshold: .35 });
   vio.observe(document.getElementById('venn'));
+})();
+
+/* interactive play: drag or tap */
+(function(){
+  const FOOD={
+    soda:'Soda is ultra-processed. Ultra-processed food makes up <span class="big">55%</span> of American calories (CDC, 2021–23).',
+    chips:'Chips are ultra-processed. Ultra-processed food makes up <span class="big">55%</span> of American calories (CDC, 2021–23).',
+    apples:'Apples are whole food. Yet <span class="big">55%</span> of American calories still come from ultra-processed food (CDC, 2021–23).',
+    oatmeal:'Plain oatmeal is minimally processed. Yet <span class="big">55%</span> of American calories still come from ultra-processed food (CDC, 2021–23).'
+  };
+  const CAUSE={
+    hospital:'<span class="cname">Heal the Hospital</span>Challenge hospitals to remove fast food, end seed-oil cafeterias and phase out toxic packaging.',
+    cafeteria:'<span class="cname">Clean the Cafeteria</span>Reform school and university lunch programs, ban specific additives and partner with clean-food suppliers.',
+    campus:'<span class="cname">Plastic-Free Campus</span>Eliminate single-use plastics from major institutions, replaced with compostable or reusable options.'
+  };
+  const OUT={plate:document.getElementById('plateOut'), cause:document.getElementById('causeOut')};
+  let selected=null, drag=null;
+
+  function drop(zone, item){
+    if(item.dataset.game==='plate'){ OUT.plate.innerHTML=FOOD[item.dataset.food]; }
+    else { OUT.cause.innerHTML=CAUSE[zone.dataset.cause]; }
+    setSel(null);
+  }
+  function setSel(item){
+    selected=item;
+    document.querySelectorAll('[data-item]').forEach(i=>i.classList.toggle('sel', i===item));
+    document.querySelectorAll('[data-drop]').forEach(z=>z.classList.toggle('hot', !!item && z.dataset.drop===item.dataset.game));
+  }
+  function zoneFor(x,y){
+    const el=document.elementFromPoint(x,y);
+    return el ? el.closest('[data-drop]') : null;
+  }
+
+  document.querySelectorAll('[data-item]').forEach(item=>{
+    item.addEventListener('pointerdown', e=>{
+      drag={item, x:e.clientX, y:e.clientY, moved:false, ghost:null};
+      item.setPointerCapture(e.pointerId);
+    });
+    item.addEventListener('pointermove', e=>{
+      if(!drag || drag.item!==item) return;
+      if(!drag.moved && Math.hypot(e.clientX-drag.x, e.clientY-drag.y)>6){
+        drag.moved=true;
+        const g=document.createElement('div');
+        g.className='g-ghost'; g.textContent=item.textContent;
+        document.body.appendChild(g); drag.ghost=g;
+        setSel(item);
+      }
+      if(drag.ghost){
+        drag.ghost.style.left=e.clientX+'px'; drag.ghost.style.top=e.clientY+'px';
+        const z=zoneFor(e.clientX,e.clientY);
+        document.querySelectorAll('[data-drop]').forEach(n=>n.classList.toggle('hot', n===z && z.dataset.drop===item.dataset.game));
+      }
+    });
+    item.addEventListener('pointerup', e=>{
+      if(!drag || drag.item!==item) return;
+      if(drag.moved){
+        const z=zoneFor(e.clientX,e.clientY);
+        if(z && z.dataset.drop===item.dataset.game) drop(z,item);
+        else setSel(null);
+        if(drag.ghost) drag.ghost.remove();
+      } else {
+        setSel(selected===item ? null : item);
+      }
+      drag=null;
+    });
+    item.addEventListener('pointercancel', ()=>{ if(drag && drag.ghost) drag.ghost.remove(); drag=null; setSel(null); });
+    // keyboard: Enter/Space toggles selection (keyboard clicks have detail 0)
+    item.addEventListener('click', e=>{ if(e.detail===0) setSel(selected===item ? null : item); });
+  });
+
+  document.querySelectorAll('[data-drop]').forEach(zone=>{
+    zone.setAttribute('role','button'); zone.tabIndex=0;
+    const act=()=>{ if(selected && selected.dataset.game===zone.dataset.drop) drop(zone, selected); };
+    zone.addEventListener('click', act);
+    zone.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); act(); } });
+  });
 })();
 </script>
 </body>
