@@ -458,6 +458,52 @@ p{color:var(--ink-2)}
   </div>
 </section>
 
+
+<section class="section" id="tap">
+  <div class="wrap">
+    <p class="eyebrow reveal">Try Civic Tap</p>
+    <h2 class="reveal" style="--d:.1s;margin-top:18px">Slide to tap.<br>See what it powers.</h2>
+    <p class="lede reveal" style="--d:.2s">Civic Tap works with any phone and nothing to download. Pick an item, slide the phone to tap it, and see the campaign that tap supports.</p>
+    <div class="tap-stage reveal" id="tapStage" style="--d:.25s">
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="p-screen">
+            <div class="p-island"></div>
+            <div class="p-status"><span>9:41</span><span>100%</span></div>
+            <div class="p-time">9:41<small>Civic Tap</small></div>
+            <div class="p-card">
+              <img src="images/rotten-america-logo.png" alt="">
+              <div><b>Ready to tap</b><span>Hold your phone to any RA item.</span></div>
+            </div>
+            <div class="p-slide" id="slideBar">
+              <span class="p-label" id="slideLabel">Slide to tap</span>
+              <span class="p-knob" id="slideKnob" aria-hidden="true"></span>
+              <input type="range" id="slide" min="0" max="100" step="5" value="0" aria-label="Slide to tap the featured item">
+            </div>
+            <div class="p-home"></div>
+          </div>
+        </div>
+        <p class="p-cap">Nothing to download. Any phone works.</p>
+      </div>
+      <div class="ring-wrap">
+        <div class="ring-stage" id="ringStage">
+          <div class="ring" id="ring"></div>
+        </div>
+        <p class="ring-name" id="ringName">Wristband</p>
+        <div class="ring-dots" id="ringDots"></div>
+      </div>
+      <div class="tap-pop" id="tapPop" role="dialog" aria-live="polite" aria-labelledby="popTitle">
+        <button class="pop-x" id="popX" type="button" aria-label="Close">&times;</button>
+        <p class="pop-k">Tap registered &middot; <span id="popItem">Wristband</span></p>
+        <h3 id="popTitle">Heal the Hospital</h3>
+        <p class="pop-body" id="popBody"></p>
+        <p class="pop-note">Every tap is a verified count for the cause and the sponsor.</p>
+      </div>
+    </div>
+    <p class="fine reveal">Illustration only. No money is collected or moved on this page.</p>
+  </div>
+</section>
+
 <section class="section dark" id="movement">
   <div class="wrap">
     <p class="eyebrow reveal">The movement</p>
@@ -661,51 +707,6 @@ p{color:var(--ink-2)}
   </div>
 </section>
 
-
-<section class="section" id="tap">
-  <div class="wrap">
-    <p class="eyebrow reveal">Try Civic Tap</p>
-    <h2 class="reveal" style="--d:.1s;margin-top:18px">Slide to tap.<br>See what it powers.</h2>
-    <p class="lede reveal" style="--d:.2s">Civic Tap works with any phone and nothing to download. Pick an item, slide the phone to tap it, and see the campaign that tap supports.</p>
-    <div class="tap-stage reveal" id="tapStage" style="--d:.25s">
-      <div class="phone-wrap">
-        <div class="phone">
-          <div class="p-screen">
-            <div class="p-island"></div>
-            <div class="p-status"><span>9:41</span><span>100%</span></div>
-            <div class="p-time">9:41<small>Civic Tap</small></div>
-            <div class="p-card">
-              <img src="images/rotten-america-logo.png" alt="">
-              <div><b>Ready to tap</b><span>Hold your phone to any RA item.</span></div>
-            </div>
-            <div class="p-slide" id="slideBar">
-              <span class="p-label" id="slideLabel">Slide to tap</span>
-              <span class="p-knob" id="slideKnob" aria-hidden="true"></span>
-              <input type="range" id="slide" min="0" max="100" step="5" value="0" aria-label="Slide to tap the featured item">
-            </div>
-            <div class="p-home"></div>
-          </div>
-        </div>
-        <p class="p-cap">Nothing to download. Any phone works.</p>
-      </div>
-      <div class="ring-wrap">
-        <div class="ring-stage" id="ringStage">
-          <div class="ring" id="ring"></div>
-        </div>
-        <p class="ring-name" id="ringName">Wristband</p>
-        <div class="ring-dots" id="ringDots"></div>
-      </div>
-      <div class="tap-pop" id="tapPop" role="dialog" aria-live="polite" aria-labelledby="popTitle">
-        <button class="pop-x" id="popX" type="button" aria-label="Close">&times;</button>
-        <p class="pop-k">Tap registered &middot; <span id="popItem">Wristband</span></p>
-        <h3 id="popTitle">Heal the Hospital</h3>
-        <p class="pop-body" id="popBody"></p>
-        <p class="pop-note">Every tap is a verified count for the cause and the sponsor.</p>
-      </div>
-    </div>
-    <p class="fine reveal">Illustration only. No money is collected or moved on this page.</p>
-  </div>
-</section>
 
 <section class="section" id="questions">
   <div class="wrap">
