@@ -335,6 +335,16 @@ p{color:var(--ink-2)}
 .g-ghost{position:fixed;left:0;top:0;pointer-events:none;z-index:999;transform:translate(-50%,-50%);font:600 14px var(--sans);padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--paper);box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .fine{margin-top:22px;font-size:13px;color:var(--ink-2)}
 @media (max-width:900px){.play-grid{grid-template-columns:1fr}}
+
+/* leadership card */
+.lead-card{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:48px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:40px}
+.lead-photo{margin:0;min-height:100%}
+.lead-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;min-height:380px}
+.lead-body{padding:48px 48px 48px 0;align-self:center}
+.lead-body .role{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--purple)}
+.lead-body .name{font-family:var(--display);font-size:clamp(40px,5vw,62px);text-transform:uppercase;line-height:1;margin:10px 0 18px;font-weight:400}
+.lead-body .bio{font-size:18px;line-height:1.6;color:var(--ink-2);max-width:52ch}
+@media (max-width:900px){.lead-card{grid-template-columns:1fr;gap:0}.lead-photo img{min-height:0;aspect-ratio:4/5;height:auto}.lead-body{padding:28px}}
 </style>
 </head>
 <body>
@@ -625,10 +635,16 @@ p{color:var(--ink-2)}
 
 <section class="section tint-blush" id="team">
   <div class="wrap">
-    <p class="eyebrow reveal">Team</p>
-    <div class="team">
-      <div class="person reveal"><b>Myah White</b><span>Founder &amp; CEO</span></div>
-    </div>
+    <p class="eyebrow reveal">Leadership</p>
+    <h2 class="reveal" style="--d:.1s;margin-top:18px">The person<br>behind the movement.</h2>
+    <article class="lead-card reveal" style="--d:.15s">
+      <figure class="lead-photo"><img src="images/myah-white.jpg" alt="Myah White, Founder and CEO of Rotten America" loading="lazy"></figure>
+      <div class="lead-body">
+        <p class="role">Founder &amp; CEO</p>
+        <h3 class="name">Myah White</h3>
+        <p class="bio">Former Division 1 track and field athlete and multimedia communications graduate of the Academy of Art University, San Francisco. Acting and modeling career in Los Angeles, including <em>Dear White People</em> and <em>Lethal Weapon</em>. Founded Rotten America and leads its vision, brand and partnerships.</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -648,7 +664,7 @@ p{color:var(--ink-2)}
       <details class="qa-item"><summary><span class="qn">09</span>How will you spend the $2,500,000?</summary><p>Manufacturing proof-of-concept gear and NFC tags (30%), sponsor sales and first paid pilots (24%), brand launch and partnerships (14%), platform (12%), IP filing (12%), and legal, accounting and reserve (8%). Every line is aimed at a result a future investor or buyer would pay for.</p></details>
       <details class="qa-item"><summary><span class="qn">10</span>What do you need to hit in the next 12 months?</summary><p>Four paid sponsor activations with renewal pricing tested, verified taps across causes, the provisional patent converted to a full filing, and a clear revenue record for the next round. These are targets, not promises.</p></details>
       <details class="qa-item"><summary><span class="qn">11</span>Am I going to be diluted, and what's the exit?</summary><p>Yes. A SAFE converts when the company raises a priced round or is sold, so future investors will dilute early holders. [Exit path and future round assumptions to be added from the updated terms.]</p></details>
-      <details class="qa-item"><summary><span class="qn">12</span>Why is this team the right one?</summary><p>Myah White, Founder and CEO, leads the movement and the partnerships. [Team background and track record to be added.]</p></details>
+      <details class="qa-item"><summary><span class="qn">12</span>Why is this team the right one?</summary><p>Myah White, Founder and CEO, is a former Division 1 track and field athlete with a multimedia communications education and a screen career in Los Angeles. She leads the movement’s vision, brand and partnerships. Advisors and a technical lead are <span class="tbc">TBC</span>.</p></details>
       <details class="qa-item"><summary><span class="qn">13</span>Is this political?</summary><p>No. Rotten America is non-partisan. It does not support or oppose any candidate or party. 'Vote' means voting with your actions, through counted, verified supporter engagement on food, health and environmental issues.</p></details>
       <details class="qa-item"><summary><span class="qn">14</span>What's the worst case?</summary><p>You could lose your full investment. The company is early and pre-revenue, and a SAFE may never convert. Invest only what you can afford to lose, and talk to your own advisors first.</p></details>
     </div>
