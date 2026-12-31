@@ -414,6 +414,8 @@ details.disc > p{margin-top:12px}
 }
 
 .pop-not{color:var(--red)}
+
+.count,.tick .val{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -815,7 +817,7 @@ details.disc > p{margin-top:12px}
     const to = parseFloat(el.dataset.to), dec = +(el.dataset.dec || 0);
     const pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
     if (reduce) { el.textContent = pre + fmt(to, dec) + suf; return; }
-    const dur = 1900, t0 = performance.now(), ease = t => 1 - Math.pow(1 - t, 3);
+    const dur = 2800, t0 = performance.now(), ease = t => (1 - Math.cos(Math.PI * t)) / 2;
     (function tick(now){
       const p = Math.min((now - t0) / dur, 1);
       el.textContent = pre + fmt(to * ease(p), dec) + suf;
