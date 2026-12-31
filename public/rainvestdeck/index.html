@@ -282,6 +282,9 @@ p{color:var(--ink-2)}
 .status-group li:last-child::after{display:none}
 @keyframes status-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.status-track{animation:none}}
+.fit .fit-item .sn{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--purple-ink);margin-bottom:12px}
+.fit{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.fit{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -462,13 +465,13 @@ p{color:var(--ink-2)}
 
 <section class="section" id="fit">
   <div class="wrap">
-    <p class="eyebrow reveal">Where Rotten America fits</p>
-    <h2 class="reveal" style="--d:.1s;margin-top:18px">It upgrades the<br>spend sponsors already make.</h2>
+    <p class="eyebrow reveal">How Rotten America earns</p>
+    <h2 class="reveal" style="--d:.1s;margin-top:18px">One tap,<br>three revenue streams.</h2>
+    <p class="lede reveal" style="--d:.2s">Brands already spend <strong>$27.7B a year</strong> on branded giveaways in North America. Rotten America makes that same spend report back. <a href="https://asicentral.com/press-releases/north-america-promo-industry-grows-4-percent-in-2025/" target="_blank" rel="noopener">ASI, 2025</a></p>
     <div class="fit">
-      <div class="fit-item reveal"><h3>It upgrades the giveaway budget.</h3><p>Brands already spend $27.7B a year on branded giveaways in North America. Rotten America makes that same spend report back.</p><a href="https://asicentral.com/press-releases/north-america-promo-industry-grows-4-percent-in-2025/" target="_blank" rel="noopener">ASI, 2025</a></div>
-      <div class="fit-item reveal" style="--d:.05s"><h3>It gives sponsors proof.</h3><p>Nonprofit hospitals alone gave about $150B in community benefits and must document the impact. A tap count is documentation.</p><a href="https://www.aha.org/press-releases/2025-09-09-tax-exempt-hospitals-provided-nearly-150-billion-total-benefits-their-communities" target="_blank" rel="noopener">American Hospital Association, 2025</a></div>
-      <div class="fit-item reveal" style="--d:.1s"><h3>Nothing to download.</h3><p>A Rotten America tap works on any phone, straight away. No app, and no extra step between the supporter and the cause.</p></div>
-      <div class="fit-item reveal" style="--d:.15s"><h3>Low cost, high-value item.</h3><p>Standard NFC chips sell for under 50¢ each at 10,000 units. The value sits in the platform, the data and the licensable method. <span class="tbc">Cost per item to verify</span></p><a href="https://store.gototags.com/simple-nfc-inlay-ntag213-18-mm-circle/" target="_blank" rel="noopener">GoToTags</a></div>
+      <div class="fit-item reveal"><span class="sn">01</span><h3>Civic Tap licensing</h3><p>Causes, brands and campaigns license the Civic Tap method for their own products. Platform and reporting fees are charged per campaign or per month, and the patent-pending wearable chip method is offered to other apparel brands later.</p></div>
+      <div class="fit-item reveal" style="--d:.08s"><span class="sn">02</span><h3>Data activations</h3><p>Every tap is a verified, anonymized count by item, day and region. Sponsors pay for reporting that shows their community impact. Aggregated only, never personal data.</p></div>
+      <div class="fit-item reveal" style="--d:.16s"><span class="sn">03</span><h3>Fashion &amp; merch</h3><p>Co-branded team gear, cause and event merch, and Rotten America apparel sold direct, with 10% of profits pledged to causes. Every item carries the tap, so every sale starts an activation.</p></div>
     </div>
   </div>
 </section>
