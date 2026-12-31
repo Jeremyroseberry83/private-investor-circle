@@ -285,6 +285,38 @@ p{color:var(--ink-2)}
 .fit .fit-item .sn{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--purple-ink);margin-bottom:12px}
 .fit{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.fit{grid-template-columns:1fr}}
+
+/* ----- colour blocks ----- */
+.section.tint-lilac{background:#ECE7FA;border-top:0}
+.section.tint-sage{background:#E4EDE2;border-top:0}
+.section.tint-blush{background:#F5E3DF;border-top:0}
+.section.dark{background:var(--ink);color:var(--paper);border-top:0}
+.section.dark h2{color:var(--paper)}
+.section.dark p,.section.dark .lede{color:#CFC8E4}
+.section.dark .eyebrow{color:#BBB3E8}
+.section + .section.tint-lilac,.section + .section.tint-sage,.section + .section.tint-blush,.section + .section.dark{border-top:0}
+.tint-blush .quote{color:#7A1F27}
+.tint-blush .stat{border-top-color:#7A1F27}
+.dark .init{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.14)}
+.dark .init div{background:var(--ink)}
+.dark .init div:hover{background:#221F2A}
+.dark .init h3{color:var(--paper)}
+.dark .init p{color:#CFC8E4}
+.status{background:var(--purple);border-bottom:0}
+.status-group li{color:#FFFFFF}
+.status-group li::before{background:#FFFFFF}
+.status-group li::after{background:rgba(255,255,255,.45)}
+.fit .fit-item:nth-child(1){border-top-color:var(--purple)}
+.fit .fit-item:nth-child(2){border-top-color:var(--green)}
+.fit .fit-item:nth-child(3){border-top-color:var(--red)}
+.fit .fit-item:nth-child(1) .sn{color:var(--purple)}
+.fit .fit-item:nth-child(2) .sn{color:var(--green)}
+.fit .fit-item:nth-child(3) .sn{color:var(--red)}
+.vert:nth-child(1){border-top:4px solid var(--purple)}
+.vert:nth-child(2){border-top:4px solid var(--green)}
+.vert:nth-child(3){border-top:4px solid var(--red)}
+.section.tint-lilac .vert{background:#FFFFFF}
+.v-note{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -354,7 +386,7 @@ p{color:var(--ink-2)}
   </div>
 </section>
 
-<section class="section" id="funds">
+<section class="section tint-sage" id="funds">
   <div class="wrap">
     <div class="funds-top">
       <div>
@@ -393,7 +425,7 @@ p{color:var(--ink-2)}
   </div>
 </section>
 
-<section class="section" id="problem">
+<section class="section tint-blush" id="problem">
   <div class="wrap">
     <p class="eyebrow reveal">The problem</p>
     <h2 class="reveal" style="--d:.1s;margin-top:18px">The American diet<br>is making us sick.</h2>
@@ -445,7 +477,7 @@ p{color:var(--ink-2)}
   </div>
 </section>
 
-<section class="section" id="verticals">
+<section class="section tint-lilac" id="verticals">
   <div class="wrap">
     <p class="eyebrow reveal">Verticals</p>
     <h2 class="reveal" style="--d:.1s;margin-top:18px">Where the movement<br>shows up.</h2>
@@ -491,7 +523,7 @@ p{color:var(--ink-2)}
   </div>
 </section>
 
-<section class="section" id="movement">
+<section class="section dark" id="movement">
   <div class="wrap">
     <p class="eyebrow reveal">The movement</p>
     <h2 class="reveal" style="--d:.1s;margin-top:18px">Named campaigns.<br>Coordinated leverage.</h2>
@@ -505,7 +537,6 @@ p{color:var(--ink-2)}
       <div class="reveal" style="--d:.1s"><h3>Protect the Watershed</h3><p>Local campaigns holding industrial polluters accountable for waterway and soil contamination.</p></div>
       <div class="reveal" style="--d:.15s"><h3>The Clean List</h3><p>A transparent, constantly updated registry of brands doing right. Inclusion is earned through audit, not bought.</p></div>
       <div class="reveal" style="--d:.2s"><h3>Civic Duty Challenges</h3><p>Monthly individual challenges. Completion earns points and community recognition.</p></div>
-    </div>
       <div class="reveal" style="--d:.2s"><h3>Better Matchday</h3><p>Work with venues to bring real, clean food and less single-use plastic to the stands.</p></div>
     </div>
   </div>
@@ -539,7 +570,7 @@ p{color:var(--ink-2)}
   </div>
 </section>
 
-<section class="section" id="team">
+<section class="section tint-blush" id="team">
   <div class="wrap">
     <p class="eyebrow reveal">Team</p>
     <div class="team">
@@ -571,7 +602,7 @@ p{color:var(--ink-2)}
   </div>
 </section>
 
-<section class="section" id="next">
+<section class="section tint-lilac" id="next">
   <div class="wrap">
     <p class="eyebrow reveal">What happens next</p>
     <h2 class="reveal" style="--d:.1s;margin-top:18px">How to<br>invest.</h2>
