@@ -115,17 +115,21 @@ p{color:var(--ink-2)}
 /* ----- solution / tap ----- */
 .sol{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
 .sol-copy p{margin-top:20px;font-size:18px;line-height:1.6}
-.venn{width:100%;max-width:560px;margin:0 auto}
-.venn .c{fill-opacity:.14;stroke-width:2;transform-box:fill-box;transform-origin:center;transform:scale(.4);opacity:0;transition:transform 1.2s var(--ease),opacity 1s var(--ease)}
-.venn.in .c{transform:scale(1);opacity:1}
-.venn .c1{fill:#2E7A39;stroke:#2E7A39;transition-delay:.1s}
-.venn .c2{fill:#C1272D;stroke:#C1272D;transition-delay:.35s}
-.venn .c3{fill:#6A49C9;stroke:#6A49C9;transition-delay:.6s}
-.venn text{font-family:var(--sans);fill:var(--ink-2);font-size:13px;opacity:0;transition:opacity 1s var(--ease) 1.1s}
-.venn.in text{opacity:1}
+.venn{width:100%;max-width:560px;margin:0 auto;overflow:visible}
+.venn .c{fill-opacity:0;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transform-box:fill-box;transform-origin:50% 50%;transform:scale(.55);transition:stroke-dashoffset 1.8s var(--ease),transform 1.8s var(--ease),fill-opacity 1.2s var(--ease) .9s}
+.venn.in .c{stroke-dashoffset:0;transform:scale(1);fill-opacity:.16}
+.venn .c1{fill:#2E7A39;stroke:#2E7A39;transition-delay:0s,0s,.9s}
+.venn .c2{fill:#C1272D;stroke:#C1272D;transition-delay:.7s,.7s,1.5s}
+.venn .c3{fill:#6A49C9;stroke:#6A49C9;transition-delay:1.4s,1.4s,2.2s}
+.venn .lab{opacity:0;transition:opacity 1s var(--ease)}
+.venn .l1{transition-delay:1.9s}.venn .l2{transition-delay:2.6s}.venn .l3{transition-delay:3.3s}
+.venn.in .lab{opacity:1}
+.venn text{font-family:var(--sans);fill:var(--ink-2);font-size:14px}
 .venn .t{font-family:var(--display);font-size:24px;fill:var(--ink);text-transform:uppercase}
-.venn .hub{fill:var(--card);stroke:var(--ink);stroke-width:2}
-.venn .hub-t{font-family:var(--display);font-size:22px;fill:var(--ink)}
+.venn .hub{fill:var(--card);stroke:var(--ink);stroke-width:2;transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);transition:transform .9s var(--ease) 3.6s}
+.venn.in .hub{transform:scale(1)}
+.venn .hub-t{font-family:var(--display);font-size:22px;fill:var(--ink);opacity:0;transition:opacity .8s var(--ease) 3.9s}
+.venn.in .hub-t{opacity:1}
 @media (max-width:900px){.sol{grid-template-columns:1fr;gap:44px}}
 
 /* ----- visual / voice / vote ----- */
@@ -233,8 +237,8 @@ p{color:var(--ink-2)}
   .reveal{opacity:1;transform:none}
   .hero h1 .w{transform:none}
   .hero-sub,.hero-actions{opacity:1;transform:none}
-  .venn .c{transform:none;opacity:1}
-  .venn text{opacity:1}
+  .venn .c{transform:none;stroke-dashoffset:0;fill-opacity:.16}
+  .venn .lab,.venn .hub,.venn .hub-t{opacity:1;transform:none;transition:none}
 }
 @media (max-width:760px){
   body{font-size:16px}
@@ -366,20 +370,27 @@ p{color:var(--ink-2)}
     <div>
       <svg class="venn reveal" id="venn" viewBox="0 0 600 520" role="img" aria-labelledby="vennT vennD">
         <title id="vennT">The Rotten America ecosystem</title>
-        <desc id="vennD">Three overlapping circles: sponsors who fund production and gain marketing exposure, causes that receive donated custom NFC tags and merch, and supporters who engage in reform, tap, earn rewards and contribute. Rotten America sits where all three meet.</desc>
-        <circle class="c c1" cx="200" cy="190" r="150"/>
-        <circle class="c c2" cx="400" cy="190" r="150"/>
-        <circle class="c c3" cx="300" cy="330" r="150"/>
-        <text class="t" x="128" y="88" text-anchor="middle">Sponsors</text>
-        <text x="128" y="112" text-anchor="middle">fund production and</text>
-        <text x="128" y="128" text-anchor="middle">distribution</text>
-        <text class="t" x="472" y="88" text-anchor="middle">Causes</text>
-        <text x="472" y="112" text-anchor="middle">receive donated custom</text>
-        <text x="472" y="128" text-anchor="middle">NFC tags and merch</text>
-        <text class="t" x="300" y="478" text-anchor="middle">Supporters</text>
-        <text x="300" y="500" text-anchor="middle">engage, tap, earn rewards and contribute</text>
-        <circle class="hub" cx="300" cy="250" r="48"/>
-        <text class="hub-t" x="300" y="256" text-anchor="middle">RA</text>
+        <desc id="vennD">Three overlapping circles: sponsors who fund production and distribution, causes that receive donated custom NFC tags and merch, and supporters who engage, tap, earn rewards and contribute. Rotten America sits where all three meet.</desc>
+        <circle class="c c1" pathLength="1" cx="200" cy="190" r="150"/>
+        <circle class="c c2" pathLength="1" cx="400" cy="190" r="150"/>
+        <circle class="c c3" pathLength="1" cx="300" cy="330" r="150"/>
+        <g class="lab l1">
+          <text class="t" x="125" y="168" text-anchor="middle">SPONSORS</text>
+          <text x="125" y="192" text-anchor="middle">fund production</text>
+          <text x="125" y="210" text-anchor="middle">&amp; distribution</text>
+        </g>
+        <g class="lab l2">
+          <text class="t" x="475" y="168" text-anchor="middle">CAUSES</text>
+          <text x="475" y="192" text-anchor="middle">receive donated</text>
+          <text x="475" y="210" text-anchor="middle">NFC tags &amp; merch</text>
+        </g>
+        <g class="lab l3">
+          <text class="t" x="300" y="392" text-anchor="middle">SUPPORTERS</text>
+          <text x="300" y="414" text-anchor="middle">engage, tap, earn</text>
+          <text x="300" y="432" text-anchor="middle">rewards &amp; contribute</text>
+        </g>
+        <circle class="hub" cx="300" cy="248" r="44"/>
+        <text class="hub-t" x="300" y="255" text-anchor="middle">RA</text>
       </svg>
     </div>
   </div>
