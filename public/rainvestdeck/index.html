@@ -46,8 +46,8 @@ p{color:var(--ink-2)}
 .site-header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 28px;transition:background .5s var(--ease),box-shadow .5s var(--ease)}
 .site-header.scrolled{background:rgba(246,243,238,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 .brand img{height:60px;width:auto}
-.nav{display:flex;gap:28px;align-items:center}
-.nav a{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);position:relative;padding:6px 0}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a{font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);position:relative;padding:6px 0;white-space:nowrap}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .nav .nav-cta{border:1.5px solid var(--ink);padding:9px 18px;border-radius:999px;color:var(--ink)}
@@ -369,12 +369,12 @@ p{color:var(--ink-2)}
   <div class="wrap">
     <div class="terms reveal">
       <p class="eyebrow">The raise</p>
-      <h2>$250,000 for<br>a 20% stake.</h2>
+      <h2>$2,500,000 for<br>a <span class="tbc">stake TBC</span>.</h2>
       <div class="ticker-grid">
-        <div class="tick"><div class="lbl">Round total</div><div class="val purple"><span class="count" data-to="250000" data-prefix="$">$0</span></div><div class="sub">Post-money SAFE</div></div>
-        <div class="tick"><div class="lbl">Valuation cap</div><div class="val"><span class="count" data-to="1.25" data-prefix="$" data-suffix="M" data-dec="2">$0M</span></div><div class="sub">Post-money</div></div>
+        <div class="tick"><div class="lbl">Round total</div><div class="val purple"><span class="count" data-to="2500000" data-prefix="$">$0</span></div><div class="sub">Post-money SAFE</div></div>
+        <div class="tick"><div class="lbl">Valuation cap</div><div class="val"><span class="tbc">TBC</span></div><div class="sub">Post-money</div></div>
         <div class="tick"><div class="lbl">Minimum check</div><div class="val"><span class="count" data-to="50000" data-prefix="$">$0</span></div><div class="sub">Per investor</div></div>
-        <div class="tick"><div class="lbl">Equity offered</div><div class="val"><span class="count" data-to="20" data-suffix="%">0%</span></div><div class="sub">Of the company</div></div>
+        <div class="tick"><div class="lbl">Equity offered</div><div class="val"><span class="tbc">TBC</span></div><div class="sub">Of the company</div></div>
       </div>
       <div class="terms-facts">
         <div><b>Instrument</b><span>Post-money SAFE</span></div>
@@ -393,7 +393,7 @@ p{color:var(--ink-2)}
         <p class="eyebrow reveal">Use of funds</p>
         <h2 class="reveal" style="--d:.1s;margin-top:18px">Every dollar<br>builds value.</h2>
       </div>
-      <div class="funds-total reveal" style="--d:.15s"><span class="count" data-to="250000" data-prefix="$">$0</span></div>
+      <div class="funds-total reveal" style="--d:.15s"><span class="count" data-to="2500000" data-prefix="$">$0</span></div>
     </div>
     <p class="lede reveal" style="--d:.2s">Proving the concept means making gear before sponsors pay, so Rotten America carries upfront manufacturing costs itself. Every line adds something the next investor or a future buyer would pay for.</p>
     <div class="stack" id="stack" aria-hidden="true">
@@ -404,13 +404,13 @@ p{color:var(--ink-2)}
     </div>
     <div class="tbl">
       <div class="row head"><div>Use</div><div class="num">Amount</div><div class="num">Share</div><div>What it builds</div></div>
-      <div class="row"><div><span class="dot" style="background:#6A49C9"></span>Manufacturing: proof-of-concept gear, NFC tags, fulfillment</div><div class="num">$75,000</div><div class="num">30%</div><div class="what">Real gear in supporters’ hands. Paid upfront, not dependent on sponsor payment.</div></div>
-      <div class="row"><div><span class="dot" style="background:#2E7A39"></span>Sponsor sales and first paid pilots</div><div class="num">$60,000</div><div class="num">24%</div><div class="what">Signed revenue and proven pricing.</div></div>
-      <div class="row"><div><span class="dot" style="background:#C1272D"></span>Brand launch and strategic partnerships</div><div class="num">$35,000</div><div class="num">14%</div><div class="what">An owned audience, supporter list and partner network.</div></div>
-      <div class="row"><div><span class="dot" style="background:#8A847D"></span>Platform: sponsor dashboard, secure chips</div><div class="num">$30,000</div><div class="num">12%</div><div class="what">The high-margin recurring fee.</div></div>
-      <div class="row"><div><span class="dot" style="background:#16141A"></span>IP: full patent filing and claims strategy</div><div class="num">$30,000</div><div class="num">12%</div><div class="what">Protects the method that makes the wearable chip licensable.</div></div>
-      <div class="row"><div><span class="dot" style="background:#D8D1C6"></span>Legal, accounting, reserve</div><div class="num">$20,000</div><div class="num">8%</div><div class="what">A clean, fundable company.</div></div>
-      <div class="row total"><div>Total</div><div class="num">$250,000</div><div class="num">100%</div><div></div></div>
+      <div class="row"><div><span class="dot" style="background:#6A49C9"></span>Manufacturing: proof-of-concept gear, NFC tags, fulfillment</div><div class="num">$750,000</div><div class="num">30%</div><div class="what">Real gear in supporters’ hands. Paid upfront, not dependent on sponsor payment.</div></div>
+      <div class="row"><div><span class="dot" style="background:#2E7A39"></span>Sponsor sales and first paid pilots</div><div class="num">$600,000</div><div class="num">24%</div><div class="what">Signed revenue and proven pricing.</div></div>
+      <div class="row"><div><span class="dot" style="background:#C1272D"></span>Brand launch and strategic partnerships</div><div class="num">$350,000</div><div class="num">14%</div><div class="what">An owned audience, supporter list and partner network.</div></div>
+      <div class="row"><div><span class="dot" style="background:#8A847D"></span>Platform: sponsor dashboard, secure chips</div><div class="num">$300,000</div><div class="num">12%</div><div class="what">The high-margin recurring fee.</div></div>
+      <div class="row"><div><span class="dot" style="background:#16141A"></span>IP: full patent filing and claims strategy</div><div class="num">$300,000</div><div class="num">12%</div><div class="what">Protects the method that makes the wearable chip licensable.</div></div>
+      <div class="row"><div><span class="dot" style="background:#D8D1C6"></span>Legal, accounting, reserve</div><div class="num">$200,000</div><div class="num">8%</div><div class="what">A clean, fundable company.</div></div>
+      <div class="row total"><div>Total</div><div class="num">$2,500,000</div><div class="num">100%</div><div></div></div>
     </div>
   </div>
 </section>
@@ -585,14 +585,14 @@ p{color:var(--ink-2)}
     <h2 class="reveal" style="--d:.1s;margin-top:18px">Your questions,<br>answered.</h2>
     <div class="qa">
       <details class="qa-item" open><summary><span class="qn">01</span>What do you do, in one sentence?</summary><p>Rotten America puts a chip in gear people already carry. A tap with any phone opens a cause or company's page, rewards the supporter, and gives the sponsor a verified count of who engaged.</p></details>
-      <details class="qa-item"><summary><span class="qn">02</span>What exactly are you asking for, and what do I get?</summary><p>$250,000 in a post-money SAFE for a 20% stake, at a $1.25M post-money cap. The minimum check is $50,000. A SAFE converts into equity later, usually at a priced round or sale; it has no voting rights until then and may never convert. The final terms will be set in the legal documents.</p></details>
+      <details class="qa-item"><summary><span class="qn">02</span>What exactly are you asking for, and what do I get?</summary><p>$2,500,000 in a post-money SAFE. The stake and post-money cap are <span class="tbc">TBC</span> pending final terms. The minimum check is $50,000. A SAFE converts into equity later, usually at a priced round or sale; it has no voting rights until then and may never convert. The final terms will be set in the legal documents.</p></details>
       <details class="qa-item"><summary><span class="qn">03</span>Who pays you, and who uses the product?</summary><p>Sponsors pay for activation packages and platform fees. Causes and 501(c)(3)s get donated custom gear and the Civic Tap page. Supporters wear the gear and tap it, and get rewards. Sponsors that pass the Rotten Test are the paying customers.</p></details>
       <details class="qa-item"><summary><span class="qn">04</span>Do you have revenue today?</summary><p>We are pre-revenue. The first paid sponsor pilots are a 12-month goal and are funded by this round. The company has bootstrapped to date with no outside capital. [Figure to reconcile with updated terms.]</p></details>
       <details class="qa-item"><summary><span class="qn">05</span>Why would a sponsor pay for this when they already buy giveaways?</summary><p>Because the same giveaway budget starts reporting back. Brands already spend heavily on branded giveaways. Rotten America does not add a new budget line; it makes the existing spend countable, so sponsors can show impact to their own customers and communities.</p></details>
       <details class="qa-item"><summary><span class="qn">06</span>How big can this get?</summary><p>The giveaway market alone is large: branded promotional spend in North America was about $27.7B in 2025. Nonprofit hospitals report about $150B a year in community benefits that they must document. We are not claiming a share of either yet; we are showing the budgets this product can sit inside. [Sizing to be completed with the updated plan.]</p></details>
       <details class="qa-item"><summary><span class="qn">07</span>What stops someone from copying the chip?</summary><p>Nothing about the chip alone. A tap that opens a link is common to all NFC tags, so we do not claim the tag is the moat. The defensibility is the movement and the network: signed causes, sponsors that pass the Rotten Test, and the count of verified supporters. The patent is pending, not granted, and its claims have not been examined yet.</p></details>
       <details class="qa-item"><summary><span class="qn">08</span>Is the patent real protection?</summary><p>Not yet. A provisional application is filed and gives us a priority date and the right to say 'patent pending.' It becomes a full application within 12 months. Claims are only examined after that, and until then we do not represent the patent as enforceable.</p></details>
-      <details class="qa-item"><summary><span class="qn">09</span>How will you spend the $250,000?</summary><p>Manufacturing proof-of-concept gear and NFC tags (30%), sponsor sales and first paid pilots (24%), brand launch and partnerships (14%), platform (12%), IP filing (12%), and legal, accounting and reserve (8%). Every line is aimed at a result a future investor or buyer would pay for.</p></details>
+      <details class="qa-item"><summary><span class="qn">09</span>How will you spend the $2,500,000?</summary><p>Manufacturing proof-of-concept gear and NFC tags (30%), sponsor sales and first paid pilots (24%), brand launch and partnerships (14%), platform (12%), IP filing (12%), and legal, accounting and reserve (8%). Every line is aimed at a result a future investor or buyer would pay for.</p></details>
       <details class="qa-item"><summary><span class="qn">10</span>What do you need to hit in the next 12 months?</summary><p>Four paid sponsor activations with renewal pricing tested, verified taps across causes, the provisional patent converted to a full filing, and a clear revenue record for the next round. These are targets, not promises.</p></details>
       <details class="qa-item"><summary><span class="qn">11</span>Am I going to be diluted, and what's the exit?</summary><p>Yes. A SAFE converts when the company raises a priced round or is sold, so future investors will dilute early holders. [Exit path and future round assumptions to be added from the updated terms.]</p></details>
       <details class="qa-item"><summary><span class="qn">12</span>Why is this team the right one?</summary><p>Myah White, Founder and CEO, leads the movement and the partnerships. [Team background and track record to be added.]</p></details>
